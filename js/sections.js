@@ -4,37 +4,37 @@
     hero = document.getElementById("work"),
     q = false;
   var sp = [0.12, -0.06, 0.16, -0.1];
+
+  function seq(folder, files, prefix) {
+    return files.map(function (f, i) {
+      return {
+        src: "images/" + folder + "/" + f,
+        caption: prefix + " \u00b7 " + String(i + 1).padStart(2, "0"),
+      };
+    });
+  }
+
   // Add your photos here. Leave a list empty to keep the placeholders for that section.
   var PHOTOS = {
-    album: [
-      { src: "images/album/1.webp", caption: "Caption \u00b7 2026" },
-      { src: "images/album/2.webp", caption: "Caption \u00b7 2026" },
-      { src: "images/album/3.webp", caption: "Caption \u00b7 2026" },
-      { src: "images/album/4.webp", caption: "Caption \u00b7 2026" },
-      { src: "images/album/5.webp", caption: "Caption \u00b7 2026" },
-      { src: "images/album/6.webp", caption: "Caption \u00b7 2026" },
-      { src: "images/album/7.webp", caption: "Caption \u00b7 2026" },
-      { src: "images/album/8.webp", caption: "Caption \u00b7 2026" },
-      { src: "images/album/9.webp", caption: "Caption \u00b7 2026" },
-    ],
-    photography: [
-      { src: "images/photography/2.webp", caption: "Caption \u00b7 2026" },
-      { src: "images/photography/3.webp", caption: "Caption \u00b7 2026" },
-      { src: "images/photography/4.webp", caption: "Caption \u00b7 2026" },
-      { src: "images/photography/5.webp", caption: "Caption \u00b7 2026" },
-      { src: "images/photography/6.webp", caption: "Caption \u00b7 2026" },
-      { src: "images/photography/7.webp", caption: "Caption \u00b7 2026" },
-      { src: "images/photography/8.webp", caption: "Caption \u00b7 2026" },
-      { src: "images/photography/9.webp", caption: "Caption \u00b7 2026" },
-      { src: "images/photography/10.webp", caption: "Caption \u00b7 2026" },
-      { src: "images/photography/11.webp", caption: "Caption \u00b7 2026" },
-      { src: "images/photography/12.webp", caption: "Caption \u00b7 2026" },
-      { src: "images/photography/13.webp", caption: "Caption \u00b7 2026" },
-    ],
+    album: seq("album", [
+      "1.webp", "2.webp", "3.webp", "4.webp", "5.webp",
+      "6.webp", "7.webp", "8.webp", "9.webp",
+    ], "Album"),
+    photography: seq("photography", [
+      "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp",
+      "8.webp", "9.webp", "10.webp", "11.webp", "12.webp", "13.webp",
+      "14.webp", "15.webp", "16.webp", "17.webp", "18.webp", "19.webp",
+      "20.webp", "21.webp", "22.webp", "23.webp", "24.webp", "25.webp",
+      "26.webp", "27.webp", "28.webp", "29.webp", "30.webp", "31.webp",
+      "32.webp",
+    ], "Frame"),
   };
+  window.__portfolioPhotos = PHOTOS;
+
   document.querySelectorAll(".car").forEach(function (c) {
     var tr = c.querySelector(".track"),
-      list = PHOTOS[c.closest("section").id] || [],
+      secId = c.closest("section").id,
+      list = PHOTOS[secId] || [],
       n = list.length || +c.dataset.n,
       loop = c.classList.contains("wide"), // photography scrolls continuously
       sets = loop ? 3 : 1,
@@ -48,7 +48,15 @@
         if (s) d.setAttribute("aria-hidden", "true");
         if (list.length) {
           d.innerHTML =
-            '<div class="ph has"><img src="' +
+            '<div class="ph has" data-group="' +
+            secId +
+            '" data-idx="' +
+            i +
+            '" role="button" tabindex="' +
+            (s ? -1 : 0) +
+            '" aria-label="Open ' +
+            (list[i].caption || "image") +
+            '"><img src="' +
             list[i].src +
             '" alt="' +
             (list[i].caption || "") +
@@ -86,6 +94,16 @@
       n: n,
     });
   });
+
+  // Keyboard support (Enter / Space) on gallery cards
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var ph = e.target && e.target.closest && e.target.closest(".ph.has[data-group]");
+    if (!ph) return;
+    e.preventDefault();
+    ph.click();
+  });
+
   // ---------- Continuous scroll for looping carousels ----------
   var SPEED = 45, // px per second
     lastT = performance.now();

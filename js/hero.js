@@ -90,9 +90,8 @@
     new THREE.TorusGeometry(0.9, 0.35, 24, 64),
     new THREE.OctahedronGeometry(1.25, 0),
     new THREE.DodecahedronGeometry(1.15, 0),
-    new THREE.TorusKnotGeometry(0.75, 0.22, 160, 16, 3, 7),
   ];
-  var palette = [0x9ad0ff, 0xff7ad9, 0x7dffe6, 0xc3a3ff, 0xffe17a, 0x8fb0ff];
+  var palette = [0x9ad0ff, 0xff7ad9, 0x7dffe6, 0xc3a3ff, 0xffe17a];
   var items = geos.map(function (g, i) {
     var mat = new THREE.MeshStandardMaterial({
       color: palette[i],
@@ -417,12 +416,37 @@
   // Edit this list: one entry per shape, in wheel order. Set url to "" to hide the link.
   // Optional repo: "https://github.com/you/project" is where the zoom redirects to (falls back to url).
   var PROJECTS = [
-    { title: "Project one", text: "A short description of this project.", linkText: "View project", url: "#" },
-    { title: "Project two", text: "A short description of this project.", linkText: "View project", url: "#" },
-    { title: "Project three", text: "A short description of this project.", linkText: "View project", url: "#" },
-    { title: "Project four", text: "A short description of this project.", linkText: "View project", url: "#" },
-    { title: "Project five", text: "A short description of this project.", linkText: "View project", url: "#" },
-    { title: "Project six", text: "A short description of this project.", linkText: "View project", url: "#" },
+    {
+      title: "Fieldnotes",
+      text: "Offline-first nature journal powered by local Gemma 4 vision via Ollama—zero cloud uploads, code-enforced uncertainty guardrails, and guided field quests. Built with React & Vite.",
+      linkText: "View on GitHub",
+      url: "https://github.com/prakulchandragit/fieldnotes",
+      repo: "https://github.com/prakulchandragit/fieldnotes",
+    },
+    {
+      title: "Darkroom Local",
+      text: "Offline photo library and semantic search using open-weight vision embeddings (SigLIP / CLIP)—cull, tag, and caption shoots locally with zero cloud uploads. Open-source concept.",
+      linkText: "",
+      url: "",
+    },
+    {
+      title: "Shaderpad Local",
+      text: "Browser GLSL & Three.js sketchbook paired with a local open-weight coder model via Ollama—prompt, tweak uniforms, and render live shaders offline. Open-source concept.",
+      linkText: "",
+      url: "",
+    },
+    {
+      title: "Whisperlog",
+      text: "Private voice-to-Markdown scratchpad powered by open-weight Whisper running directly in the browser via WebGPU & Transformers.js—no servers or API keys. Open-source concept.",
+      linkText: "",
+      url: "",
+    },
+    {
+      title: "Meshcraft",
+      text: "Open-source Three.js & GLTF scene inspector with local open-weight lighting presets, material overrides, and one-click turntable exports. Open-source concept.",
+      linkText: "",
+      url: "",
+    },
   ];
   var panelsEl = document.getElementById("panels");
   var panels = items.map(function (it, i) {
@@ -438,13 +462,46 @@
     if (d.url) {
       var a = document.createElement("a");
       a.href = d.url;
+      if (/^https?:\/\//i.test(d.url)) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
       a.textContent = (d.linkText || "View") + " \u2192";
       el.appendChild(a);
     }
     panelsEl.appendChild(el);
     return el;
   });
+  // Vertical 01..05 rail on the right of the hero wheel
+  var rail = document.createElement("nav");
+  rail.className = "hero-rail";
+  rail.setAttribute("aria-label", "Projects");
+  var railBtns = PROJECTS.map(function (d, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", "Go to " + (d.title || "Project " + (i + 1)));
+    b.innerHTML =
+      '<span class="hr-num">' +
+      String(i + 1).padStart(2, "0") +
+      '</span><span class="hr-dot"></span>';
+    b.addEventListener("click", function () {
+      target = i;
+      if (zoomedIndex() >= 0) exitZoom();
+    });
+    rail.appendChild(b);
+    return b;
+  });
+  var workEl = document.getElementById("work");
+  if (workEl) workEl.appendChild(rail);
+  var lastRail = -1;
   function positionPanels() {
+    var act = activeIndex();
+    if (act !== lastRail) {
+      lastRail = act;
+      railBtns.forEach(function (b, idx) {
+        b.classList.toggle("on", idx === act);
+      });
+    }
     var narrow = W < 720,
       zmax = Math.max.apply(
         null,

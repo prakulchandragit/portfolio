@@ -98,11 +98,13 @@
     var a = e.target.closest && e.target.closest('a[href^="#"]');
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
     var h = a.getAttribute("href");
-    if (h === "#" || h === "#about" || document.body.classList.contains("about-open")) return;
+    if (h === "#" || document.body.classList.contains("about-open")) return;
     var el = h === "#work" ? null : document.querySelector(h);
     if (h !== "#work" && !el) return;
     e.preventDefault();
-    go(h === "#work" ? 0 : clamp(el.getBoundingClientRect().top + window.scrollY));
+    var hdr = document.querySelector("header");
+    var offset = hdr ? hdr.getBoundingClientRect().height + 12 : 80;
+    go(h === "#work" ? 0 : clamp(el.getBoundingClientRect().top + window.scrollY - offset));
     try {
       history.pushState(null, "", h);
     } catch (err) {}

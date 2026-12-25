@@ -46,15 +46,6 @@
 :root[data-theme="light"] .foot-copy {
   color: rgba(87, 81, 132, 0.9);
 }
-/* The About page keeps its own dark look in both themes */
-#about-page {
-  color: #f2f0ff;
-  --fg: #f2f0ff;
-  --dim: #a99fd0;
-}
-body.about-open .theme-btn {
-  display: none;
-}
 
 /* ---------- Toggle button ---------- */
 .theme-btn {
@@ -108,7 +99,7 @@ body.about-open .theme-btn {
   transform: rotate(90deg) scale(0.4);
 }
 
-/* ---------- Circular reveal from the button (View Transitions) ---------- */
+/* ---------- Water droplet ripple reveal (View Transitions) ---------- */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -122,10 +113,120 @@ body.about-open .theme-btn {
   clip-path: circle(var(--r, 0px) at var(--tx, 50%) var(--ty, 50%));
 }
 
-/* ---------- Chromatic aberration + wave on EVERYTHING during the switch ---------- */
-/* The #ca-wave SVG filter (in index.html) is animated by theme.js */
-::view-transition-image-pair(root) {
-  filter: url(#ca-wave);
+/* ---------- Full-page radial water refraction + glossy ripple rings ---------- */
+/* The #water-ripple SVG filter (in index.html) is animated by theme.js */
+:root.water-vt::view-transition-image-pair(root) {
+  filter: url(#water-ripple);
+}
+
+/* ---------- Live falling droplet overlay canvas ---------- */
+#water-fx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  display: none;
+}
+
+/* ---------- Empty button socket while the button itself falls ---------- */
+header .tools.empty {
+  box-shadow:
+    inset 0 2px 10px rgba(0, 0, 0, 0.35),
+    0 0 18px rgba(150, 110, 255, 0.22);
+  border-color: rgba(176, 120, 255, 0.32);
+}
+:root[data-theme="light"] header .tools.empty {
+  box-shadow:
+    inset 0 2px 10px rgba(60, 40, 140, 0.16),
+    0 0 16px rgba(120, 150, 255, 0.28);
+  border-color: rgba(80, 70, 160, 0.28);
+}
+header .tools.empty .theme-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+.theme-btn.refill {
+  animation: drop-refill 0.48s cubic-bezier(0.34, 1.48, 0.5, 1) forwards;
+}
+@keyframes drop-refill {
+  0% {
+    opacity: 0;
+    transform: scale(0.18);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.12, 0.92);
+  }
+  80% {
+    transform: scale(0.96, 1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ---------- Flying button-turned-teardrop clone ---------- */
+.drop-btn {
+  position: fixed;
+  z-index: 10000;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+.drop-btn .drop-body {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(26, 26, 26, 0.85);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  transform: rotate(0deg);
+  overflow: hidden;
+  will-change: transform, border-radius, background, box-shadow;
+}
+.drop-btn .drop-body::after {
+  content: "";
+  position: absolute;
+  top: 14%;
+  left: 20%;
+  width: 34%;
+  height: 20%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0));
+  transform: rotate(-32deg);
+  opacity: var(--gloss, 0);
+  pointer-events: none;
+}
+.drop-btn svg {
+  position: relative;
+  z-index: 2;
+  width: 18px;
+  height: 18px;
+  color: var(--fg);
+  will-change: transform, opacity;
+}
+.drop-btn.to-dark svg {
+  color: #f2f0ff;
+}
+.drop-btn.to-light svg {
+  color: #14112b;
+}
+.drop-btn .sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
+}
+:root[data-theme="light"] .drop-btn .sun {
+  opacity: 1;
+  transform: none;
+}
+:root[data-theme="light"] .drop-btn .moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.4);
 }
 
 /* ---------- Floating nav: three separate glass boxes ---------- */
@@ -217,24 +318,57 @@ header .tools .theme-btn:focus-visible {
   body header,
   body.scrolled header {
     flex-wrap: wrap;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 8px;
+    gap: 6px 8px;
+    background: none;
+  }
+  body.scrolled header {
+    background: linear-gradient(
+      to bottom,
+      rgba(5, 3, 13, 0.85) 0%,
+      rgba(5, 3, 13, 0.55) 75%,
+      transparent 100%
+    );
+  }
+  :root[data-theme="light"] body.scrolled header {
+    background: linear-gradient(
+      to bottom,
+      rgba(238, 240, 248, 0.9) 0%,
+      rgba(238, 240, 248, 0.55) 75%,
+      transparent 100%
+    );
   }
   header .brand {
     flex: 1;
+    height: 44px;
+    padding: 0 14px;
   }
   header .tools {
     order: 2;
+    height: 44px;
+    width: 44px;
   }
   header nav.links {
     order: 3;
     flex: 1 1 100%;
-    height: 44px;
-    justify-content: flex-start;
-    gap: 22px;
+    height: 42px;
+    padding: 0 10px;
+    justify-content: space-between;
+    gap: 6px;
     overflow-x: auto;
     scrollbar-width: none;
   }
   header nav.links::-webkit-scrollbar {
     display: none;
+  }
+  header nav.links a {
+    height: 100%;
+    padding: 0 4px;
+    display: inline-flex;
+    align-items: center;
+  }
+  header nav.links a.active::after {
+    bottom: 5px;
   }
 }
 
@@ -351,70 +485,66 @@ header nav.links a:focus-visible {
 }
 @media (max-width: 720px) {
   header nav.links a {
-    font-size: 11px;
-    letter-spacing: 0.14em;
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
   }
   header .brand {
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 0.14em;
   }
 }
 
-/* ---------- Footer: same glass + glowing edge as the nav boxes ---------- */
+/* ---------- Minimal full-width footer (overrides old giant glass box) ---------- */
 .site-foot {
-  background: rgba(26, 26, 26, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  backdrop-filter: blur(14px) saturate(1.4);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-  transition:
-    box-shadow 0.35s,
-    border-color 0.35s;
+  margin-top: clamp(36px, 5vw, 60px);
+  padding: 24px 0 4px;
+  border: 0;
+  border-top: 1px dashed rgba(169, 159, 208, 0.28);
+  border-radius: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 28px;
 }
-.site-foot::before {
-  display: none; /* drop the old white highlight */
-}
+.site-foot::before,
 .site-foot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 1.5px;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.35s;
-  background: radial-gradient(
-    190px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(176, 120, 255, 1),
-    rgba(90, 140, 255, 0.55) 40%,
-    transparent 72%
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-}
-.site-foot:hover::after,
-.site-foot:focus-within::after {
-  opacity: 1;
+  display: none;
 }
 .site-foot:hover {
-  border-color: rgba(176, 120, 255, 0.35);
-  box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.25),
-    0 0 26px rgba(150, 90, 255, 0.3),
-    inset 0 0 20px rgba(150, 90, 255, 0.08);
+  border-color: rgba(169, 159, 208, 0.28);
+  box-shadow: none;
 }
 :root[data-theme="light"] .site-foot {
-  background: rgba(255, 255, 255, 0.7);
-  border-color: rgba(20, 17, 43, 0.12);
-  box-shadow: 0 10px 30px rgba(60, 40, 140, 0.12);
+  background: none;
+  border: 0;
+  border-top: 1px dashed rgba(40, 30, 100, 0.22);
+  box-shadow: none;
 }
 :root[data-theme="light"] .site-foot:hover {
-  box-shadow:
-    0 10px 30px rgba(60, 40, 140, 0.12),
-    0 0 22px rgba(130, 80, 255, 0.28);
+  box-shadow: none;
+}
+.foot-left {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.site-foot .foot-mark {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+.site-foot .foot-mark b {
+  color: var(--ascii);
+}
+.site-foot .foot-copy {
+  margin-top: 0;
+  font-size: 12px;
+  color: var(--dim);
 }
