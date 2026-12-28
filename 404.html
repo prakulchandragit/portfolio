@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#05030d" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <title>404 — Prakul Chandra</title>
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #05030d;
+        --fg: #f2f0ff;
+        --dim: #a99fd0;
+        --ascii: #fd400c;
+        --btn-ink: #05030d;
+      }
+      :root[data-theme="light"] {
+        --bg: #eef0f8;
+        --fg: #14112b;
+        --dim: #575184;
+        --ascii: #c42d05;
+        --btn-ink: #ffffff;
+      }
+      * { box-sizing: border-box; margin: 0; }
+      body {
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background:
+          radial-gradient(45% 40% at 70% 25%, rgba(176, 120, 255, 0.22), transparent 70%),
+          radial-gradient(40% 35% at 25% 80%, rgba(90, 140, 255, 0.16), transparent 70%),
+          var(--bg);
+        color: var(--fg);
+        font-family: "Arimo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        text-align: center;
+      }
+      .card {
+        max-width: 460px;
+        padding: 36px 28px;
+        border-radius: 20px;
+        border: 1px dashed rgba(169, 159, 208, 0.35);
+      }
+      .code {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 12px;
+        letter-spacing: 0.2em;
+        color: var(--ascii);
+        margin-bottom: 12px;
+      }
+      h1 {
+        font-size: clamp(28px, 6vw, 44px);
+        letter-spacing: -0.03em;
+        margin-bottom: 12px;
+      }
+      p {
+        color: var(--dim);
+        font-size: 14px;
+        line-height: 1.65;
+        margin-bottom: 24px;
+      }
+      a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 12px 22px;
+        border-radius: 999px;
+        background: var(--ascii);
+        color: var(--btn-ink);
+        text-decoration: none;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="code">SIGNAL LOST · 404</div>
+      <h1>Out of frame.</h1>
+      <p>The page you&rsquo;re looking for doesn&rsquo;t exist or has moved. Head back to the portfolio to keep exploring.</p>
+      <a href="/">Return Home &rarr;</a>
+    </main>
+  </body>
+</html>

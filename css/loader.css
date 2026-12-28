@@ -18,7 +18,7 @@ html.no-intro #loader {
   inset: 0;
   z-index: 10000;
   color: var(--ld-fg);
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Arimo", "Helvetica Neue", Helvetica, Arial, sans-serif;
   touch-action: none;
   user-select: none;
 }
@@ -28,7 +28,7 @@ html.no-intro #loader {
   right: 0;
   height: 50.2%;
   background: var(--ld-bg);
-  transition: transform 1.05s cubic-bezier(0.76, 0, 0.24, 1);
+  transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1);
   will-change: transform;
 }
 .ld-half::after {

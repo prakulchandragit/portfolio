@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <script>
-      var INTRO_EVERY_VISIT = true; // false = show the intro only once per browser tab
+      var INTRO_EVERY_VISIT = false; // true = show the intro on every reload
       try { if (!INTRO_EVERY_VISIT && sessionStorage.getItem("intro")) document.documentElement.classList.add("no-intro"); } catch (e) {}
-      setTimeout(function () { if (document.body) document.body.classList.add("loaded"); }, 14000);
+      setTimeout(function () { if (document.body) document.body.classList.add("loaded"); }, 8000);
     </script>
-    <link rel="stylesheet" href="css/loader.css" />
+    <link rel="stylesheet" href="css/loader.css?v=16" />
     <noscript><style>#loader{display:none}body:not(.loaded) header>*{opacity:1}</style></noscript>
     <script>
       try {
@@ -20,24 +20,51 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <meta name="theme-color" content="#05030d" />
+    <link rel="canonical" href="https://prakul.tech/" />
     <meta
       name="description"
-      content="Portfolio of Prakul Chandra — creative frontend developer building WebGL experiences, offline-first local AI tools, and photography."
+      content="Prakul Chandra — frontend developer focused on 3D / WebGL experiences, offline-first local AI tools, and photography."
     />
-    <meta property="og:title" content="Prakul Chandra" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://prakul.tech/" />
+    <meta property="og:title" content="Prakul Chandra — Frontend & WebGL Developer" />
     <meta
       property="og:description"
-      content="Creative frontend developer building WebGL experiences, offline-first local AI tools, and photography."
+      content="Frontend developer building interactive WebGL interfaces, offline-first local AI tools (Fieldnotes), and photography."
     />
+    <meta property="og:image" content="https://prakul.tech/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Prakul Chandra — Frontend & WebGL Developer" />
+    <meta
+      name="twitter:description"
+      content="Interactive WebGL interfaces, offline-first local AI tools, and photography."
+    />
+    <meta name="twitter:image" content="https://prakul.tech/og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Prakul Chandra",
+        "url": "https://prakul.tech/",
+        "email": "mailto:prakulchandra866@gmail.com",
+        "jobTitle": "Frontend Developer",
+        "sameAs": [
+          "https://github.com/prakulchandragit",
+          "https://www.linkedin.com/in/prakulchandra0101/",
+          "https://x.com/prakul0101",
+          "https://www.instagram.com/prakul0101/"
+        ]
+      }
+    </script>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <title>Prakul Chandra</title>
-    <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/sections.css" />
-    <link rel="stylesheet" href="css/about.css?v=12" />
-    <link rel="stylesheet" href="css/theme.css?v=12" />
-    <link rel="stylesheet" href="css/extras.css?v=14" />
+    <title>Prakul Chandra — Frontend &amp; WebGL Developer</title>
+    <link rel="stylesheet" href="css/base.css?v=16" />
+    <link rel="stylesheet" href="css/sections.css?v=16" />
+    <link rel="stylesheet" href="css/about.css?v=16" />
+    <link rel="stylesheet" href="css/theme.css?v=16" />
+    <link rel="stylesheet" href="css/extras.css?v=18" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -46,32 +73,37 @@
     />
   </head>
   <body>
+    <a class="skip-link" href="#about">Skip to content</a>
     <div id="scroll-bar" aria-hidden="true"></div>
     <div id="loader" aria-hidden="true">
       <div class="ld-half ld-top"></div>
       <div class="ld-half ld-bot"></div>
       <div class="ld-ui">
         <div class="ld-corner ld-tl"><span>Prakul Chandra</span><span>Creative Developer</span></div>
-        <div class="ld-corner ld-tr"><span id="ld-status">Loading assets</span><span>2026 &copy;</span></div>
+        <div class="ld-corner ld-tr"><span id="ld-status">Calibrating optics</span><span>2026 &copy;</span></div>
         <pre id="ld-donut"></pre>
         <div class="ld-corner ld-bl"><span id="ld-decode">PRAKUL CHANDRA</span></div>
         <div class="ld-count"><span id="ld-num">000</span><i>%</i></div>
       </div>
       <div class="ld-line"></div>
     </div>
-    <script src="js/loader.js"></script>
+    <script src="js/loader.js?v=16"></script>
     <div id="work">
       <div
         id="stage"
         role="application"
         tabindex="0"
-        aria-label="Scroll or use arrow keys to turn it, click a shape to toggle ASCII."
+        aria-label="Scroll or use arrow keys to turn the project wheel, press Enter or click a shape to inspect it in ASCII."
       >
-        <canvas id="bg"></canvas>
+        <canvas id="bg" aria-hidden="true"></canvas>
         <canvas id="gl"></canvas>
-        <canvas id="ascii"></canvas>
+        <canvas id="ascii" aria-hidden="true"></canvas>
       </div>
       <div id="panels"></div>
+      <div class="hero-role" aria-label="Role">
+        <i aria-hidden="true"></i>
+        <span>Frontend &middot; 3D / WebGL &middot; Local AI</span>
+      </div>
       <header>
         <h1 class="brand">Prakul Chandra</h1>
         <nav class="links" aria-label="Primary">
@@ -95,8 +127,12 @@
           </button>
         </div>
       </header>
+      <div id="zoom-bar" aria-hidden="true" role="region" aria-label="Selected project actions">
+        <span id="zb-title"></span>
+        <div id="zb-actions"></div>
+      </div>
       <footer>
-        <p id="hint">Click a shape.</p>
+        <p id="hint">Click a shape to inspect in ASCII.</p>
         <p>Scroll or drag to turn the wheel, then keep going &darr;</p>
       </footer>
     </div>
@@ -120,7 +156,9 @@
           <figure class="photo">
             <img
               src="images/me.jpeg"
-              alt="Portrait"
+              width="780"
+              height="1040"
+              alt="Portrait of Prakul Chandra"
               onerror="this.style.display = 'none'"
             />
           </figure>
@@ -131,17 +169,55 @@
           </div>
           <div class="left about-bio">
             <div class="meta mono">
-              <span>Section 01 / 04</span>
+              <span>Section 01 / 05</span>
               <hr />
               <span>About</span>
             </div>
             <h3>
               I am a frontend Web developer currently interested in 3D modelling and
-              WebGL intergrations
+              WebGL integrations
             </h3>
             <p>
-              This website might be the prime example of my capabilities maybee.
+              This website might be the prime example of my capabilities maybe.
             </p>
+          </div>
+          <div class="about-stack" aria-label="Tech stack">
+            <div class="meta mono">
+              <span>Tech Stack</span>
+              <hr />
+              <span>Tools</span>
+            </div>
+            <div class="stack-groups">
+              <div class="stack-group">
+                <span class="stack-label mono">Frontend</span>
+                <ul class="stack-list">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                  <li>React</li>
+                  <li>Vite</li>
+                </ul>
+              </div>
+              <div class="stack-group">
+                <span class="stack-label mono">3D &amp; Graphics</span>
+                <ul class="stack-list">
+                  <li>Three.js</li>
+                  <li>WebGL</li>
+                  <li>GLSL</li>
+                  <li>Canvas</li>
+                  <li>SVG Filters</li>
+                </ul>
+              </div>
+              <div class="stack-group">
+                <span class="stack-label mono">Local AI &amp; Tools</span>
+                <ul class="stack-list">
+                  <li>Ollama</li>
+                  <li>Gemma 4</li>
+                  <li>Git</li>
+                  <li>GitHub</li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -150,6 +226,10 @@
         <h2 class="big">Album</h2>
         <div class="car auto" data-n="9" data-label="Album image" data-h="250">
           <div class="track"></div>
+          <div class="ctl">
+            <button type="button" data-d="-1" aria-label="Previous album image">&larr; Prev</button>
+            <button type="button" data-d="1" aria-label="Next album image">Next &rarr;</button>
+          </div>
         </div>
       </section>
       <section id="blog">
@@ -199,41 +279,95 @@
         </article>
       </section>
       <section id="photography">
-        <div class="lbl">04 / Photography</div>
-        <h2 class="big">Photography</h2>
+        <div class="sec-head">
+          <div>
+            <div class="lbl">04 / Photography</div>
+            <h2 class="big">Photography</h2>
+          </div>
+          <div id="photo-filters" class="photo-filters" role="group" aria-label="Filter photos">
+            <button type="button" class="on" data-filter="all" aria-pressed="true">All &middot; 31</button>
+            <button type="button" data-filter="landscape" aria-pressed="false">Landscape &middot; 15</button>
+            <button type="button" data-filter="portrait" aria-pressed="false">Portrait &middot; 16</button>
+            <button type="button" data-filter="s2" aria-pressed="false">Series 02 &middot; 19</button>
+          </div>
+        </div>
         <div class="car wide" data-n="7" data-label="Photo" data-h="170">
           <div class="track"></div>
           <div class="ctl">
-            <button data-d="-1" aria-label="Previous">&larr; Prev</button
-            ><button data-d="1" aria-label="Next">Next &rarr;</button>
+            <button type="button" data-d="-1" aria-label="Previous photo">&larr; Prev</button>
+            <button type="button" data-d="1" aria-label="Next photo">Next &rarr;</button>
           </div>
         </div>
       </section>
       <section id="contact">
         <div class="lbl">05 / Contact</div>
         <h2 class="big">Get in touch</h2>
-        <div class="contact-card">
-          <div>
+        <div class="contact-card contact-grid">
+          <div class="contact-info">
             <div class="status-pill"><i aria-hidden="true"></i>Open to projects &amp; collaborations</div>
             <h3>Let&rsquo;s build something tactile on the web.</h3>
             <p>
-              Interested in creative frontend work, 3D / WebGL experiments, or
-              open-source local AI tools? Reach out or explore my code on GitHub.
+              Interested in creative frontend work, 3D / WebGL experiences, or
+              open-source local AI tools? Drop an email, send a quick note, or
+              connect on socials.
+              <!-- TODO: add Resume / CV PDF download button when supplied -->
             </p>
+            <div class="contact-actions">
+              <a class="btn-solid" href="mailto:prakulchandra866@gmail.com">Email Me &rarr;</a>
+              <button
+                class="btn-ghost"
+                type="button"
+                data-copy="prakulchandra866@gmail.com"
+              >Copy Email</button>
+            </div>
+            <div class="social-row" aria-label="Social links">
+              <a
+                href="https://github.com/prakulchandragit"
+                target="_blank"
+                rel="noopener noreferrer"
+              >GitHub</a>
+              <a
+                href="https://www.linkedin.com/in/prakulchandra0101/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >LinkedIn</a>
+              <a
+                href="https://x.com/prakul0101"
+                target="_blank"
+                rel="noopener noreferrer"
+              >X / Twitter</a>
+              <a
+                href="https://www.instagram.com/prakul0101/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Instagram</a>
+            </div>
           </div>
-          <div class="contact-actions">
-            <a
-              class="btn-solid"
-              href="https://github.com/prakulchandragit"
-              target="_blank"
-              rel="noopener noreferrer"
-            >GitHub &rarr;</a>
-            <button
-              class="btn-ghost"
-              type="button"
-              data-copy="https://github.com/prakulchandragit"
-            >Copy Link</button>
-          </div>
+          <form
+            class="contact-form"
+            name="contact"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+          >
+            <input type="hidden" name="form-name" value="contact" />
+            <p class="sr-only" hidden>
+              <label>Leave blank: <input name="bot-field" /></label>
+            </p>
+            <label>
+              <span>Name</span>
+              <input type="text" name="name" required placeholder="Your name" autocomplete="name" />
+            </label>
+            <label>
+              <span>Email</span>
+              <input type="email" name="email" required placeholder="you@domain.com" autocomplete="email" />
+            </label>
+            <label>
+              <span>Message</span>
+              <textarea name="message" rows="3" required placeholder="Tell me about the project or role..."></textarea>
+            </label>
+            <button class="btn-solid" type="submit">Send Message &rarr;</button>
+          </form>
         </div>
         <div class="site-foot" role="contentinfo">
           <div class="foot-left">
@@ -241,31 +375,44 @@
             <p class="foot-copy">&copy; 2026 Prakul Chandra</p>
           </div>
           <nav class="foot-links" aria-label="Footer">
-            <a href="#about">About</a>
-            <a href="#album">Album</a>
-            <a href="#blog">Blog</a>
-            <a href="#photography">Photos</a>
+            <a href="mailto:prakulchandra866@gmail.com">Email</a>
             <a
               href="https://github.com/prakulchandragit"
               target="_blank"
               rel="noopener noreferrer"
             >GitHub</a>
+            <a
+              href="https://www.linkedin.com/in/prakulchandra0101/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >LinkedIn</a>
+            <a
+              href="https://x.com/prakul0101"
+              target="_blank"
+              rel="noopener noreferrer"
+            >X</a>
+            <a
+              href="https://www.instagram.com/prakul0101/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Instagram</a>
             <button class="foot-top" type="button" data-scroll-top>&uarr; Top</button>
           </nav>
         </div>
       </section>
     </main>
 
-    <div id="lightbox" class="modal-overlay" aria-hidden="true" role="dialog" aria-label="Image viewer">
+    <div id="lightbox" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image viewer">
       <button id="lb-close" class="modal-close" type="button" aria-label="Close image viewer">&times;</button>
       <div class="lb-inner">
         <div class="lb-frame">
           <button id="lb-prev" class="lb-nav lb-prev" type="button" aria-label="Previous image">&larr;</button>
-          <img id="lb-img" class="lb-img" src="" alt="" />
+          <img id="lb-img" class="lb-img" alt="" />
           <button id="lb-next" class="lb-nav lb-next" type="button" aria-label="Next image">&rarr;</button>
         </div>
         <div class="lb-bar">
           <span id="lb-cap"></span>
+          <span id="lb-meta"></span>
           <span id="lb-count"></span>
         </div>
       </div>
@@ -284,6 +431,67 @@
       </article>
     </div>
 
+    <div id="case-study" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cs-title">
+      <button id="cs-close" class="modal-close" type="button" aria-label="Close case study">&times;</button>
+      <article class="reader-card">
+        <div class="reader-meta">
+          <span class="rm-tag">Case Study</span>
+          <span>Offline-First PWA</span>
+          <span>Open Source</span>
+        </div>
+        <h2 id="cs-title">Fieldnotes</h2>
+        <div class="reader-body">
+          <div class="cs-grid">
+            <div class="cs-stat"><span>Model</span><strong>Gemma 4 E4B (Ollama)</strong></div>
+            <div class="cs-stat"><span>Stack</span><strong>React 18 &middot; Vite 5</strong></div>
+            <div class="cs-stat"><span>Privacy</span><strong>Zero cloud uploads</strong></div>
+            <div class="cs-stat"><span>Tests</span><strong>guardrails.test.mjs</strong></div>
+          </div>
+          <h3>The problem</h3>
+          <p>Trails rarely have cell signal, personal photos should stay on-device, and small vision-language models frequently sound confident when guessing look-alike species.</p>
+          <h3>How it works</h3>
+          <ul>
+            <li><strong>Observe:</strong> capture or select a photo, add a short note, and answer up to three plain-language questions.</li>
+            <li><strong>Analyze locally:</strong> sends the image to <code>gemma4:e4b</code> running on Ollama via Vite&rsquo;s <code>/ollama</code> proxy—no external API keys or cloud calls.</li>
+            <li><strong>Code-enforced guardrails:</strong> <code>src/services/ai/schema.js</code> enforces strict JSON output, caps likelihoods to <code>unlikely</code> / <code>possible</code> / <code>probable</code> (never <em>certain</em>), strips absolute claims, requires visible features for species names, and adds standing plant/fungi safety notices.</li>
+            <li><strong>Offline journal:</strong> quests and entries persist on-device; the service worker deliberately never caches Ollama responses.</li>
+          </ul>
+          <p><a class="btn-solid" href="https://github.com/prakulchandragit/fieldnotes" target="_blank" rel="noopener noreferrer">View Repo on GitHub &rarr;</a></p>
+          <p class="cs-todo"><strong>Owner TODO:</strong> add screenshots/GIF, your role, and real-world test results (what you photographed, latency, and hardware) from the README&rsquo;s Real-world test section.</p>
+        </div>
+      </article>
+    </div>
+
+    <div id="donut-lab" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dl-title">
+      <button id="dl-close" class="modal-close" type="button" aria-label="Close ASCII Donut Lab">&times;</button>
+      <article class="reader-card">
+        <div class="reader-meta">
+          <span class="rm-tag">Live Lab</span>
+          <span>Parametric Torus</span>
+          <span>Vanilla JS</span>
+        </div>
+        <h2 id="dl-title">ASCII Donut Lab</h2>
+        <pre id="dl-out" class="donut-out" aria-label="Interactive ASCII torus"></pre>
+        <div class="donut-controls">
+          <label>Speed
+            <input id="dl-speed" type="range" min="0" max="2.5" step="0.1" value="1" />
+          </label>
+          <label>Light Angle
+            <input id="dl-light" type="range" min="-180" max="180" step="5" value="0" />
+          </label>
+          <label>Character Ramp
+            <select id="dl-ramp">
+              <option value=".,-~:;=!*#$@">Classic (.,-~:;=!*#$@)</option>
+              <option value=" .:-=+*#%@">Minimal (.:-=+*#%@)</option>
+              <option value=" ░▒▓█">Blocks (░▒▓█)</option>
+              <option value=" ·+×◆■">Geometric (·+×◆■)</option>
+            </select>
+          </label>
+          <button id="dl-toggle" class="btn-ghost" type="button">Pause</button>
+        </div>
+      </article>
+    </div>
+
     <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
       <filter id="water-ripple" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080" color-interpolation-filters="sRGB">
         <feFlood flood-color="#808080" flood-opacity="1" result="neutral" />
@@ -295,12 +503,16 @@
         <feComposite in="crest" in2="refracted" operator="over" />
       </filter>
     </svg>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="js/hero.js?v=10"></script>
-    <script src="js/sections.js?v=10"></script>
-    <script src="js/about.js?v=6"></script>
-    <script src="js/theme.js?v=5"></script>
-    <script src="js/smooth.js?v=12"></script>
-    <script src="js/extras.js?v=10"></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+      integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu"
+      crossorigin="anonymous"
+    ></script>
+    <script src="js/hero.js?v=16"></script>
+    <script src="js/sections.js?v=16"></script>
+    <script src="js/about.js?v=16"></script>
+    <script src="js/theme.js?v=16"></script>
+    <script src="js/smooth.js?v=16"></script>
+    <script src="js/extras.js?v=16"></script>
   </body>
 </html>

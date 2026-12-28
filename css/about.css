@@ -2,6 +2,8 @@
 #about {
   position: relative;
   overflow: hidden;
+  padding-top: clamp(56px, 6vw, 82px);
+  padding-bottom: clamp(56px, 6vw, 82px);
   --accent: var(--ascii);
   --violet: #b078ff;
   --blue: #5a8cff;
@@ -113,7 +115,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 16px;
-  margin-bottom: clamp(24px, 4vw, 44px);
+  margin-bottom: clamp(18px, 2.6vw, 28px);
 }
 .about-head .big {
   margin-bottom: 0;
@@ -185,7 +187,7 @@
 /* Portrait frame */
 #about .photo {
   margin: 0;
-  aspect-ratio: 3/2;
+  aspect-ratio: 16/10;
   width: 100%;
   height: 100%;
   border-radius: 18px;
@@ -208,12 +210,66 @@
   display: block;
 }
 
-/* Bio sits cleanly underneath the matched frame row */
+/* Bio sits cleanly under the photo frame, Tech Stack pairs beside it under the 3D stage */
 #about .left.about-bio {
-  grid-column: 1 / -1;
   position: relative;
   min-width: 0;
-  max-width: 780px;
+  max-width: none;
+}
+.about-stack {
+  position: relative;
+  min-width: 0;
+}
+.stack-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.stack-group {
+  display: grid;
+  grid-template-columns: 122px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px 14px;
+}
+.stack-label {
+  color: var(--dim);
+  padding-top: 7px;
+  font-size: 10px !important;
+  opacity: 0.85;
+}
+.stack-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.stack-list li {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--fg);
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(26, 26, 26, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color 0.25s, transform 0.25s, background 0.25s;
+}
+.stack-list li:hover {
+  border-color: var(--accent);
+  background: rgba(253, 64, 12, 0.12);
+  transform: translateY(-1px);
+}
+:root[data-theme="light"] .stack-list li {
+  border-color: rgba(40, 30, 100, 0.16);
+  background: rgba(255, 255, 255, 0.65);
+}
+:root[data-theme="light"] .stack-list li:hover {
+  border-color: var(--accent);
+  background: rgba(229, 56, 10, 0.08);
 }
 #about .meta {
   display: flex;
@@ -316,15 +372,15 @@
   transform: translate(-50%, -50%);
   white-space: nowrap;
   font-size: 10px !important;
-  color: rgba(169, 159, 208, 0.48);
+  color: rgba(210, 202, 240, 0.8);
   pointer-events: none;
   transition: color 0.3s, text-shadow 0.3s;
 }
 :root[data-theme="light"] .tag {
-  color: rgba(87, 81, 132, 0.58);
+  color: rgba(52, 44, 102, 0.86);
 }
 .tag.on {
-  color: var(--accent);
+  color: var(--ascii-text);
   text-shadow: 0 0 10px rgba(253, 64, 12, 0.45);
 }
 :root[data-theme="light"] .tag.on {
@@ -335,7 +391,7 @@
   left: 16px;
   right: 16px;
   bottom: 14px;
-  color: rgba(169, 159, 208, 0.55);
+  color: rgba(210, 202, 240, 0.84);
   font-size: 10px !important;
   display: flex;
   flex-wrap: wrap;
@@ -344,7 +400,7 @@
   pointer-events: none;
 }
 :root[data-theme="light"] #about .tele {
-  color: rgba(87, 81, 132, 0.72);
+  color: rgba(52, 44, 102, 0.88);
 }
 
 @media (max-width: 860px) {
@@ -359,11 +415,21 @@
     max-width: none;
     order: 2;
   }
+  .about-stack {
+    order: 3;
+  }
   .about-stage {
     aspect-ratio: 3/2;
     height: auto;
     min-height: 260px;
-    order: 3;
+    order: 4;
+  }
+  .stack-group {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .stack-label {
+    padding-top: 0;
   }
   .tag {
     font-size: 9px !important;

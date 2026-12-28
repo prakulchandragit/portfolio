@@ -11,8 +11,8 @@
     return;
   }
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches,
-    k = reduce ? 0.3 : 1,
-    MIN = reduce ? 700 : 2800; // shortest time the intro stays up (ms)
+    k = reduce ? 0.25 : 1,
+    MIN = reduce ? 350 : 1550; // snappy intro timeline (ms), never blocks on lazy gallery images
   root.classList.add("loading");
   ld.addEventListener("wheel", function (e) { e.preventDefault(); e.stopPropagation(); }, { passive: false });
 
@@ -62,16 +62,22 @@
     return s;
   }
 
-  // ---- progress: real loading, but never faster than the intro timeline ----
+  // ---- progress: wait for DOM + fonts (NOT heavy lazy gallery photos) ----
   var loaded = false, finishing = false, shown = 0, A = 1.2, B = 0.4,
-    t0 = performance.now(), last = t0, lastDec = 0, raf = 0,
+    t0 = null, last = null, lastDec = 0, raf = 0,
     WORD = "PRAKUL CHANDRA", GLYPHS = "!<>-_/[]{}=+*^?#01";
   var waits = [new Promise(function (res) {
-    if (document.readyState === "complete") res(); else addEventListener("load", res);
+    if (document.readyState !== "loading") res();
+    else document.addEventListener("DOMContentLoaded", res, { once: true });
   })];
-  if (document.fonts && document.fonts.ready) waits.push(document.fonts.ready);
+  if (document.fonts && document.fonts.ready) {
+    waits.push(Promise.race([
+      document.fonts.ready,
+      new Promise(function (res) { setTimeout(res, 1500); }),
+    ]));
+  }
   Promise.all(waits).then(function () { loaded = true; });
-  setTimeout(function () { loaded = true; }, 10000); // failsafe
+  setTimeout(function () { loaded = true; }, 2600); // hard cap so the intro never hangs
 
   function decode(p, now) {
     if (!finishing && now - lastDec < 45) return;
@@ -85,30 +91,31 @@
   function finish() {
     finishing = true;
     ld.classList.add("is-exit");
-    setTimeout(function () { ld.classList.add("is-split"); }, 950 * k);
-    setTimeout(function () { body.classList.add("loaded"); }, 1150 * k);
+    setTimeout(function () { ld.classList.add("is-split"); }, 520 * k);
+    setTimeout(function () { body.classList.add("loaded"); }, 680 * k);
     setTimeout(function () {
       cancelAnimationFrame(raf);
       ld.remove();
       root.classList.remove("loading");
       try { sessionStorage.setItem("intro", "1"); } catch (e) {}
-    }, 2500 * k);
+    }, 1550 * k);
   }
 
   function frame(now) {
-    var dt = Math.min((now - last) / 1000, 0.05);
+    if (t0 === null) { t0 = now; last = now; }
+    var dt = Math.min(Math.max(0, (now - last) / 1000), 0.05);
     last = now;
-    if (!reduce) { A += dt * 0.9; B += dt * 0.55; }
-    var tp = Math.min(1, (now - t0) / MIN),
+    if (!reduce) { A += dt * 1.05; B += dt * 0.62; }
+    var tp = Math.max(0, Math.min(1, (now - t0) / MIN)),
       te = tp < 0.5 ? 2 * tp * tp : 1 - Math.pow(-2 * tp + 2, 2) / 2,
       target = Math.min(te, loaded ? 1 : 0.92);
-    shown += (target - shown) * (1 - Math.exp(-dt * 7));
-    if (!finishing && loaded && tp >= 1 && shown > 0.995) { shown = 1; finish(); }
+    shown += (target - shown) * (1 - Math.exp(-dt * 8.5));
+    if (!finishing && loaded && tp >= 1 && shown > 0.985) { shown = 1; finish(); }
     numEl.textContent = ("00" + Math.round(shown * 100)).slice(-3);
-    var label = shown < 0.35 ? "Loading assets" : shown < 0.7 ? "Compiling shaders" : shown < 1 ? "Warming up" : "Ready";
+    var label = shown < 0.35 ? "Calibrating optics" : shown < 0.7 ? "Compiling shaders" : shown < 1 ? "Syncing field" : "Ready";
     if (statusEl.textContent !== label) statusEl.textContent = label;
     decode(shown, now);
-    donutEl.textContent = drawDonut(A, B, finishing ? 1 : Math.max(0.04, shown));
+    donutEl.textContent = drawDonut(A, B, finishing ? 1 : Math.max(0.06, shown));
     raf = requestAnimationFrame(frame);
   }
   raf = requestAnimationFrame(frame);

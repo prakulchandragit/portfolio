@@ -1,8 +1,10 @@
 (function () {
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var bar = document.getElementById("scroll-bar");
   var lb = document.getElementById("lightbox");
   var lbImg = document.getElementById("lb-img");
   var lbCap = document.getElementById("lb-cap");
+  var lbMeta = document.getElementById("lb-meta");
   var lbCount = document.getElementById("lb-count");
   var lbPrev = document.getElementById("lb-prev");
   var lbNext = document.getElementById("lb-next");
@@ -16,70 +18,95 @@
   var rdBody = document.getElementById("rd-body");
   var rdClose = document.getElementById("rd-close");
 
-  // ---------- Scroll progress hairline ----------
-  function updBar() {
-    if (!bar) return;
-    var h = document.documentElement.scrollHeight - innerHeight;
-    var p = h > 0 ? Math.max(0, Math.min(1, scrollY / h)) : 0;
-    bar.style.transform = "scaleX(" + p.toFixed(4) + ")";
-  }
-  addEventListener("scroll", updBar, { passive: true });
-  addEventListener("resize", updBar, { passive: true });
-  updBar();
+  var cs = document.getElementById("case-study");
+  var csClose = document.getElementById("cs-close");
+  var dl = document.getElementById("donut-lab");
+  var dlClose = document.getElementById("dl-close");
 
-  // ---------- Active navbar link scroll-spy ----------
+  // ---------- Scroll progress hairline + accurate Scroll-Spy ----------
   var navLinks = Array.prototype.slice.call(
     document.querySelectorAll('header nav.links a[href^="#"]'),
   );
   var spyTargets = navLinks
     .map(function (a) {
       var id = a.getAttribute("href").slice(1);
-      return { a: a, el: document.getElementById(id) };
+      return { id: id, a: a, el: document.getElementById(id) };
     })
     .filter(function (x) {
       return !!x.el;
     });
 
-  function setActive(id) {
+  function updScrollUI() {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    if (bar) {
+      var p = h > 0 ? Math.max(0, Math.min(1, scrollY / h)) : 0;
+      bar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+    }
+    // Accurate section spy based on viewport upper-third trigger line
+    var line = scrollY + Math.min(innerHeight * 0.32, 220);
+    var active = spyTargets.length ? spyTargets[0].id : "work";
+    if (scrollY >= h - 4 && spyTargets.length) {
+      active = spyTargets[spyTargets.length - 1].id;
+    } else {
+      for (var i = 0; i < spyTargets.length; i++) {
+        var top = spyTargets[i].el.getBoundingClientRect().top + scrollY;
+        if (top <= line) active = spyTargets[i].id;
+      }
+    }
     navLinks.forEach(function (a) {
-      a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+      a.classList.toggle("active", a.getAttribute("href") === "#" + active);
     });
   }
-  if ("IntersectionObserver" in window && spyTargets.length) {
-    var visMap = {};
-    var spy = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (en) {
-          visMap[en.target.id] = en.isIntersecting ? en.intersectionRatio : 0;
-        });
-        var best = null,
-          bestR = 0;
-        spyTargets.forEach(function (x) {
-          var r = visMap[x.el.id] || 0;
-          if (r > bestR) {
-            bestR = r;
-            best = x.el.id;
-          }
-        });
-        if (best) setActive(best);
-      },
-      { threshold: [0.15, 0.35, 0.6], rootMargin: "-15% 0px -35% 0px" },
-    );
-    spyTargets.forEach(function (x) {
-      spy.observe(x.el);
-    });
-  }
-  setActive("work");
+  addEventListener("scroll", updScrollUI, { passive: true });
+  addEventListener("resize", updScrollUI, { passive: true });
+  updScrollUI();
 
   // ---------- Back to top buttons ----------
   document.querySelectorAll("[data-scroll-top]").forEach(function (el) {
     el.addEventListener("click", function () {
       if (window.__smoothScrollTo) window.__smoothScrollTo(0);
-      else window.scrollTo({ top: 0, behavior: "smooth" });
+      else window.scrollTo({ top: 0, behavior: reduce ? "instant" : "smooth" });
     });
   });
 
-  // ---------- Lightbox for Album & Photography ----------
+  // ---------- Shared accessible modal focus trap & return-focus ----------
+  var lastFocused = null;
+  var activeModal = null;
+
+  function focusables(container) {
+    return Array.prototype.slice.call(
+      container.querySelectorAll(
+        'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      ),
+    ).filter(function (el) {
+      return el.offsetParent !== null;
+    });
+  }
+
+  function showModal(el) {
+    if (!el) return;
+    lastFocused = document.activeElement;
+    activeModal = el;
+    el.classList.add("open");
+    el.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    var fs = focusables(el);
+    if (fs.length) setTimeout(function () { fs[0].focus(); }, 30);
+  }
+
+  function hideModal(el) {
+    if (!el) return;
+    el.classList.remove("open");
+    el.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+    if (activeModal === el) activeModal = null;
+    if (lastFocused && lastFocused.focus) {
+      lastFocused.focus();
+      lastFocused = null;
+    }
+  }
+
+  // ---------- Lightbox (with touch-swipe + dimensions readout) ----------
   var lbList = [],
     lbIdx = 0;
 
@@ -89,14 +116,15 @@
     lbImg.src = item.src;
     lbImg.alt = item.caption || "";
     lbCap.textContent = item.caption || "";
+    if (lbMeta) lbMeta.textContent = item.meta || "";
     lbCount.textContent =
       String(lbIdx + 1).padStart(2, "0") +
       " / " +
       String(lbList.length).padStart(2, "0");
-    // Preload neighbors for instant switching
-    var nextItem = lbList[(lbIdx + 1) % lbList.length];
-    var prevItem = lbList[(lbIdx - 1 + lbList.length) % lbList.length];
-    [nextItem, prevItem].forEach(function (it) {
+    [
+      lbList[(lbIdx + 1) % lbList.length],
+      lbList[(lbIdx - 1 + lbList.length) % lbList.length],
+    ].forEach(function (it) {
       if (it) {
         var pre = new Image();
         pre.src = it.src;
@@ -110,16 +138,12 @@
     if (!lbList.length || !lb) return;
     lbIdx = (idx + lbList.length) % lbList.length;
     renderLb();
-    lb.classList.add("open");
-    lb.setAttribute("aria-hidden", "false");
-    document.body.classList.add("modal-open");
+    showModal(lb);
   }
 
   function closeLb() {
-    if (!lb) return;
-    lb.classList.remove("open");
-    lb.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("modal-open");
+    hideModal(lb);
+    if (lbImg) lbImg.removeAttribute("src");
   }
 
   function stepLb(d) {
@@ -140,6 +164,39 @@
     lb.addEventListener("click", function (e) {
       if (e.target === lb) closeLb();
     });
+    // Touch swipe left / right inside lightbox
+    var swX = null,
+      swY = null;
+    lb.addEventListener("pointerdown", function (e) {
+      if (e.target.closest("button")) return;
+      swX = e.clientX;
+      swY = e.clientY;
+    });
+    lb.addEventListener("pointerup", function (e) {
+      if (swX === null) return;
+      var dx = e.clientX - swX;
+      var dy = e.clientY - swY;
+      swX = null;
+      swY = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        stepLb(dx < 0 ? 1 : -1);
+      }
+    });
+  }
+
+  // ---------- Photography Filter Tabs ----------
+  var filterBar = document.getElementById("photo-filters");
+  if (filterBar) {
+    filterBar.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("button[data-filter]");
+      if (!b) return;
+      filterBar.querySelectorAll("button").forEach(function (btn) {
+        var on = btn === b;
+        btn.classList.toggle("on", on);
+        btn.setAttribute("aria-pressed", String(on));
+      });
+      if (window.__filterPhotos) window.__filterPhotos(b.dataset.filter);
+    });
   }
 
   // ---------- Blog Reader modal ----------
@@ -158,7 +215,7 @@
         "<h3>3. Shade with a luminance ramp</h3>",
         "<p>Take the dot product of each surface normal against a fixed light vector. Negative values sit in shadow; positive values index straight into an ordered character ramp from dimmest to densest:</p>",
         "<pre><code>const ramp = '.,-~:;=!*#$@';\nconst ch = ramp[Math.min(ramp.length - 1, Math.floor(lum * ramp.length))];</code></pre>",
-        "<p>That same idea powers the hero wheel on this site—rendering real Three.js meshes to an offscreen canvas and sampling luminance into live ASCII characters whenever you click a shape.</p>",
+        "<p>Want to experiment live? Open <strong>ASCII Donut Lab</strong> straight from Project 02 on the hero wheel.</p>",
       ].join(""),
     },
     fieldnotes: {
@@ -205,16 +262,7 @@
     rdTime.textContent = post.time;
     rdTitle.textContent = post.title;
     rdBody.innerHTML = post.html;
-    rd.classList.add("open");
-    rd.setAttribute("aria-hidden", "false");
-    document.body.classList.add("modal-open");
-  }
-
-  function closeReader() {
-    if (!rd) return;
-    rd.classList.remove("open");
-    rd.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("modal-open");
+    showModal(rd);
   }
 
   document.addEventListener("click", function (e) {
@@ -223,35 +271,222 @@
     e.preventDefault();
     openReader(btn.dataset.post);
   });
-  if (rdClose) rdClose.addEventListener("click", closeReader);
-  if (rd) {
-    rd.addEventListener("click", function (e) {
-      if (e.target === rd) closeReader();
+  if (rdClose) rdClose.addEventListener("click", function () { hideModal(rd); });
+  if (rd) rd.addEventListener("click", function (e) { if (e.target === rd) hideModal(rd); });
+
+  // ---------- Fieldnotes Case Study modal ----------
+  window.__openCaseStudy = function () {
+    if (cs) showModal(cs);
+  };
+  if (csClose) csClose.addEventListener("click", function () { hideModal(cs); });
+  if (cs) {
+    cs.addEventListener("click", function (e) {
+      if (e.target === cs) hideModal(cs);
     });
   }
 
-  // ---------- Copy GitHub handle button ----------
+  // ---------- Live Interactive ASCII Donut Lab ----------
+  var dlRaf = 0,
+    dlRunning = false,
+    dlA = 1.1,
+    dlB = 0.5,
+    dlLast = null;
+  var dlOut = document.getElementById("dl-out");
+  var dlSpeed = document.getElementById("dl-speed");
+  var dlLight = document.getElementById("dl-light");
+  var dlRamp = document.getElementById("dl-ramp");
+  var dlToggle = document.getElementById("dl-toggle");
+  var dlPaused = reduce;
+
+  function renderDonutLab(A, B) {
+    if (!dlOut) return;
+    var COLS = 56,
+      ROWS = 24,
+      K1 = (COLS * 5 * 3) / (8 * 3),
+      ramp = (dlRamp && dlRamp.value) || ".,-~:;=!*#$@",
+      lAng = ((dlLight ? +dlLight.value : 0) * Math.PI) / 180,
+      lx = Math.sin(lAng),
+      ly = Math.cos(lAng),
+      out = new Array(COLS * ROWS).fill(" "),
+      zb = new Float32Array(COLS * ROWS),
+      sA = Math.sin(A),
+      cA = Math.cos(A),
+      sB = Math.sin(B),
+      cB = Math.cos(B);
+    for (var th = 0; th < 6.2832; th += 0.08) {
+      var ct = Math.cos(th),
+        st = Math.sin(th),
+        cx = 2 + ct,
+        cy = st;
+      for (var ph = 0; ph < 6.2832; ph += 0.032) {
+        var cp = Math.cos(ph),
+          sp = Math.sin(ph),
+          x = cx * (cB * cp + sA * sB * sp) - cy * cA * sB,
+          y = cx * (sB * cp - sA * cB * sp) + cy * cA * cB,
+          z = 5 + cA * cx * sp + cy * sA,
+          ooz = 1 / z,
+          xp = (COLS / 2 + K1 * ooz * x) | 0,
+          yp = (ROWS / 2 - K1 * ooz * y * 0.5) | 0;
+        var nx = ct * (cB * cp + sA * sB * sp) - st * cA * sB,
+          ny = ct * (sB * cp - sA * cB * sp) + st * cA * cB,
+          nz = cA * ct * sp + st * sA,
+          L = nx * (lx * 0.7) + ny * (ly * 0.7) - nz * 0.7;
+        if (L > 0 && xp >= 0 && xp < COLS && yp >= 0 && yp < ROWS) {
+          var idx = yp * COLS + xp;
+          if (ooz > zb[idx]) {
+            zb[idx] = ooz;
+            var ci = Math.min(ramp.length - 1, Math.max(0, Math.floor(L * ramp.length)));
+            out[idx] = ramp[ci];
+          }
+        }
+      }
+    }
+    var s = "";
+    for (var r = 0; r < ROWS; r++) s += out.slice(r * COLS, (r + 1) * COLS).join("") + "\n";
+    dlOut.textContent = s;
+  }
+
+  function dlTick(t) {
+    if (!dlRunning) return;
+    if (dlLast === null) dlLast = t;
+    var dt = Math.min(Math.max(0, (t - dlLast) / 1000), 0.05);
+    dlLast = t;
+    var spd = dlSpeed ? +dlSpeed.value : 1;
+    if (!dlPaused) {
+      dlA += dt * 1.1 * spd;
+      dlB += dt * 0.65 * spd;
+    }
+    renderDonutLab(dlA, dlB);
+    dlRaf = requestAnimationFrame(dlTick);
+  }
+
+  function openDonutLab() {
+    if (!dl) return;
+    showModal(dl);
+    dlRunning = true;
+    dlLast = null;
+    if (dlToggle) dlToggle.textContent = dlPaused ? "Resume" : "Pause";
+    renderDonutLab(dlA, dlB);
+    dlRaf = requestAnimationFrame(dlTick);
+  }
+  function closeDonutLab() {
+    dlRunning = false;
+    cancelAnimationFrame(dlRaf);
+    hideModal(dl);
+  }
+  window.__openDonutLab = openDonutLab;
+  if (dlClose) dlClose.addEventListener("click", closeDonutLab);
+  if (dl) dl.addEventListener("click", function (e) { if (e.target === dl) closeDonutLab(); });
+  if (dlToggle) {
+    dlToggle.addEventListener("click", function () {
+      dlPaused = !dlPaused;
+      dlToggle.textContent = dlPaused ? "Resume" : "Pause";
+    });
+  }
+  [dlLight, dlRamp].forEach(function (inp) {
+    if (inp) inp.addEventListener("input", function () { renderDonutLab(dlA, dlB); });
+  });
+
+  // ---------- Copy link button ----------
   document.querySelectorAll("[data-copy]").forEach(function (el) {
     el.addEventListener("click", function () {
       var val = el.dataset.copy;
       var orig = el.textContent;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(val).then(function () {
-          el.textContent = "Copied!";
-          setTimeout(function () { el.textContent = orig; }, 1600);
-        }).catch(function () {});
+        navigator.clipboard
+          .writeText(val)
+          .then(function () {
+            el.textContent = "Copied!";
+            setTimeout(function () { el.textContent = orig; }, 1600);
+          })
+          .catch(function () {});
       }
     });
   });
 
-  // ---------- Global keyboard shortcuts for modals ----------
+  // ---------- Global keyboard shortcuts + Focus Trap ----------
   addEventListener("keydown", function (e) {
-    if (lb && lb.classList.contains("open")) {
-      if (e.key === "Escape") closeLb();
-      else if (e.key === "ArrowRight") stepLb(1);
+    if (!activeModal) return;
+    if (e.key === "Escape") {
+      if (activeModal === lb) closeLb();
+      else if (activeModal === dl) closeDonutLab();
+      else hideModal(activeModal);
+      return;
+    }
+    if (activeModal === lb) {
+      if (e.key === "ArrowRight") stepLb(1);
       else if (e.key === "ArrowLeft") stepLb(-1);
-    } else if (rd && rd.classList.contains("open")) {
-      if (e.key === "Escape") closeReader();
+    }
+    if (e.key === "Tab") {
+      var fs = focusables(activeModal);
+      if (!fs.length) return;
+      var first = fs[0],
+        last = fs[fs.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
+
+  // ---------- Scroll-reveal entrance animations ----------
+  var revEls = document.querySelectorAll(
+    "main section .lbl, main section .big, .about-grid, .post, .contact-card",
+  );
+  if (!reduce && "IntersectionObserver" in window) {
+    revEls.forEach(function (el) { el.classList.add("reveal"); });
+    var revObs = new IntersectionObserver(
+      function (entries, obs) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.add("in");
+            obs.unobserve(en.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" },
+    );
+    revEls.forEach(function (el) { revObs.observe(el); });
+  }
+
+  // ---------- Subtle desktop optical cursor reticle ----------
+  var finePtr = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (finePtr && !reduce) {
+    var curEl = document.createElement("div");
+    curEl.id = "opt-cursor";
+    curEl.setAttribute("aria-hidden", "true");
+    document.body.appendChild(curEl);
+    var cx = -100,
+      cy = -100,
+      tx = -100,
+      ty = -100,
+      cShown = false;
+    addEventListener(
+      "pointermove",
+      function (e) {
+        tx = e.clientX;
+        ty = e.clientY;
+        if (!cShown) {
+          cShown = true;
+          curEl.style.opacity = "1";
+        }
+        var interactive = e.target.closest && e.target.closest("a, button, .ph.has, #evac");
+        curEl.classList.toggle("hover", !!interactive);
+      },
+      { passive: true },
+    );
+    document.addEventListener("pointerleave", function () {
+      curEl.style.opacity = "0";
+      cShown = false;
+    });
+    (function curLoop() {
+      cx += (tx - cx) * 0.22;
+      cy += (ty - cy) * 0.22;
+      curEl.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)";
+      requestAnimationFrame(curLoop);
+    })();
+  }
 })();
