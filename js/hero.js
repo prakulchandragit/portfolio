@@ -193,7 +193,27 @@
     return { mesh: g, r0: 1.28 };
   }
 
-  var builders = [buildFieldnotes, buildDonutLab, buildDropletLab, buildLensConcept, buildMeshcraft];
+  function buildKineticType() {
+    // Layered poster frame + staggered kinetic type bars
+    var g = new THREE.Group();
+    var frame = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(1.24, 1.56, 0.08)),
+      new THREE.LineBasicMaterial({ color: 0xf2f0ff, transparent: true, opacity: 0.6 }),
+    );
+    var b1 = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.16, 0.06), mkMat(0xfd400c, { roughness: 0.3 }));
+    b1.position.set(-0.04, 0.44, 0.12);
+    var b2 = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.14, 0.06), mkMat(0xb078ff, { roughness: 0.3 }));
+    b2.position.set(0.08, 0.12, 0.16);
+    var b3 = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.16, 0.06), mkMat(0x7dffe6, { roughness: 0.25 }));
+    b3.position.set(-0.02, -0.2, 0.2);
+    var b4 = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.1, 0.05), mkMat(0x9ad0ff, { roughness: 0.35 }));
+    b4.position.set(-0.18, -0.5, 0.14);
+    g.add(frame, b1, b2, b3, b4);
+    g.rotation.y = -0.3;
+    return { mesh: g, r0: 1.26 };
+  }
+
+  var builders = [buildFieldnotes, buildDonutLab, buildDropletLab, buildLensConcept, buildMeshcraft, buildKineticType];
   var items = builders.map(function (fn) {
     var built = fn();
     scene.add(built.mesh);
@@ -224,7 +244,7 @@
     halfH = 10 * Math.tan((20 * Math.PI) / 180);
 
   // ---------- Project Data ----------
-  // Real shipped repo first, 2 real in-page interactive labs, 2 honestly labeled Concepts (TODO).
+  // Real shipped repo first, 2 real in-page interactive labs, 3 honestly labeled Concepts (TODO).
   var PROJECTS = [
     {
       kicker: "Shipped · Open Source",
@@ -276,6 +296,17 @@
       title: "Meshcraft",
       text: "Planned open-source Three.js & GLTF scene inspector with lighting presets and turntable exports. Repo not yet public.",
       tags: ["Concept", "Three.js", "WebGL"],
+      primaryLabel: "",
+      primaryAction: "",
+      linkText: "",
+      url: "",
+    },
+    {
+      kicker: "Concept · TODO",
+      isConcept: true,
+      title: "Kinetic Type",
+      text: "Planned browser-based kinetic typography poster generator with wave, 3D extrusion, and ASCII presets plus high-res PNG / SVG export. Repo not yet public.",
+      tags: ["Concept", "Canvas", "SVG Export"],
       primaryLabel: "",
       primaryAction: "",
       linkText: "",
