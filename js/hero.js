@@ -244,7 +244,7 @@
     halfH = 10 * Math.tan((20 * Math.PI) / 180);
 
   // ---------- Project Data ----------
-  // Real shipped repo first, 2 real in-page interactive labs, 3 honestly labeled Concepts (TODO).
+  // Real shipped repos + 2 real in-page interactive labs + 2 honestly labeled Concepts (TODO).
   var PROJECTS = [
     {
       kicker: "Shipped · Open Source",
@@ -302,15 +302,15 @@
       url: "",
     },
     {
-      kicker: "Concept · TODO",
-      isConcept: true,
+      kicker: "Shipped · Open Source",
+      isConcept: false,
       title: "Kinetic Type",
-      text: "Planned browser-based kinetic typography poster generator with wave, 3D extrusion, and ASCII presets plus high-res PNG / SVG export. Repo not yet public.",
-      tags: ["Concept", "Canvas", "SVG Export"],
-      primaryLabel: "",
-      primaryAction: "",
-      linkText: "",
-      url: "",
+      text: "Browser-only editorial type poster studio using opentype.js glyph outlines—wave, distortion, 3D extrusion, pure-path ASCII fill, and 300 DPI PNG / font-free SVG export.",
+      tags: ["TypeScript", "React", "opentype.js", "Zustand"],
+      primaryLabel: "Case Study",
+      primaryAction: "case:kinetic",
+      linkText: "GitHub \u2197",
+      url: "https://github.com/prakulchandragit/kinetic-type-poster",
     },
   ];
 
@@ -483,6 +483,7 @@
   function runAction(act) {
     if (!act) return;
     if (act === "case:fieldnotes" && window.__openCaseStudy) window.__openCaseStudy("fieldnotes");
+    else if (act === "case:kinetic" && window.__openCaseStudy) window.__openCaseStudy("kinetic");
     else if (act === "lab:donut" && window.__openDonutLab) window.__openDonutLab();
     else if (act === "lab:ripple") {
       var tb = document.getElementById("theme-toggle");

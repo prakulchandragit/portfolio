@@ -7,7 +7,7 @@
       try { if (!INTRO_EVERY_VISIT && sessionStorage.getItem("intro")) document.documentElement.classList.add("no-intro"); } catch (e) {}
       setTimeout(function () { if (document.body) document.body.classList.add("loaded"); }, 8000);
     </script>
-    <link rel="stylesheet" href="css/loader.css?v=16" />
+    <link rel="stylesheet" href="css/loader.css?v=21" />
     <noscript><style>#loader{display:none}body:not(.loaded) header>*{opacity:1}</style></noscript>
     <script>
       try {
@@ -64,7 +64,7 @@
     <link rel="stylesheet" href="css/sections.css?v=16" />
     <link rel="stylesheet" href="css/about.css?v=16" />
     <link rel="stylesheet" href="css/theme.css?v=16" />
-    <link rel="stylesheet" href="css/extras.css?v=18" />
+    <link rel="stylesheet" href="css/extras.css?v=30" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -74,7 +74,6 @@
   </head>
   <body>
     <a class="skip-link" href="#about">Skip to content</a>
-    <div id="scroll-bar" aria-hidden="true"></div>
     <div id="loader" aria-hidden="true">
       <div class="ld-half ld-top"></div>
       <div class="ld-half ld-bot"></div>
@@ -83,11 +82,10 @@
         <div class="ld-corner ld-tr"><span id="ld-status">Calibrating optics</span><span>2026 &copy;</span></div>
         <pre id="ld-donut"></pre>
         <div class="ld-corner ld-bl"><span id="ld-decode">PRAKUL CHANDRA</span></div>
-        <div class="ld-count"><span id="ld-num">000</span><i>%</i></div>
       </div>
       <div class="ld-line"></div>
     </div>
-    <script src="js/loader.js?v=16"></script>
+    <script src="js/loader.js?v=21"></script>
     <div id="work">
       <div
         id="stage"
@@ -169,7 +167,7 @@
           </div>
           <div class="left about-bio">
             <div class="meta mono">
-              <span>Section 01 / 05</span>
+              <span>Section 01 / 06</span>
               <hr />
               <span>About</span>
             </div>
@@ -299,8 +297,45 @@
           </div>
         </div>
       </section>
+      <section id="log">
+        <div class="sec-head">
+          <div>
+            <div class="lbl">05 / Log</div>
+            <h2 class="big">Off the clock</h2>
+          </div>
+          <div id="log-filters" class="photo-filters" role="group" aria-label="Filter games, movies, and anime">
+            <button type="button" class="on" data-log="all" aria-pressed="true">All &middot; 46</button>
+            <button type="button" data-log="games" aria-pressed="false">Games &middot; 14</button>
+            <button type="button" data-log="playing" aria-pressed="false">Playing Now</button>
+            <button type="button" data-log="movies" aria-pressed="false">Movies &middot; 9</button>
+            <button type="button" data-log="anime" aria-pressed="false">Anime &middot; 23</button>
+          </div>
+        </div>
+        <div id="log-deck" class="deck-shell" tabindex="0" role="region" aria-label="Games, movies, and anime coverflow carousel">
+          <div class="deck-stage" id="deck-stage"></div>
+          <div class="deck-hud">
+            <div class="deck-info">
+              <div id="deck-badge"></div>
+              <h3 id="deck-title"></h3>
+              <p id="deck-sub"></p>
+            </div>
+            <div class="deck-controls">
+              <button id="deck-prev" class="lb-nav deck-arrow" type="button" aria-label="Previous title">&larr;</button>
+              <div class="deck-scrub-meta">
+                <span id="deck-count">01 / 46</span>
+                <a
+                  href="https://myanimelist.net/animelist/crudeoil0101"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Full MAL list (80) &#8599;</a>
+              </div>
+              <button id="deck-next" class="lb-nav deck-arrow" type="button" aria-label="Next title">&rarr;</button>
+            </div>
+          </div>
+        </div>
+      </section>
       <section id="contact">
-        <div class="lbl">05 / Contact</div>
+        <div class="lbl">06 / Contact</div>
         <h2 class="big">Get in touch</h2>
         <div class="contact-card contact-grid">
           <div class="contact-info">
@@ -375,6 +410,7 @@
             <p class="foot-copy">&copy; 2026 Prakul Chandra</p>
           </div>
           <nav class="foot-links" aria-label="Footer">
+            <a href="#log">Log</a>
             <a href="mailto:prakulchandra866@gmail.com">Email</a>
             <a
               href="https://github.com/prakulchandragit"
@@ -508,11 +544,11 @@
       integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu"
       crossorigin="anonymous"
     ></script>
-    <script src="js/hero.js?v=19"></script>
+    <script src="js/hero.js?v=20"></script>
     <script src="js/sections.js?v=16"></script>
     <script src="js/about.js?v=16"></script>
     <script src="js/theme.js?v=16"></script>
     <script src="js/smooth.js?v=16"></script>
-    <script src="js/extras.js?v=16"></script>
+    <script src="js/extras.js?v=30"></script>
   </body>
 </html>

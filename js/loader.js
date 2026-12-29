@@ -17,7 +17,6 @@
   ld.addEventListener("wheel", function (e) { e.preventDefault(); e.stopPropagation(); }, { passive: false });
 
   var donutEl = document.getElementById("ld-donut"),
-    numEl = document.getElementById("ld-num"),
     statusEl = document.getElementById("ld-status"),
     decEl = document.getElementById("ld-decode");
 
@@ -111,7 +110,6 @@
       target = Math.min(te, loaded ? 1 : 0.92);
     shown += (target - shown) * (1 - Math.exp(-dt * 8.5));
     if (!finishing && loaded && tp >= 1 && shown > 0.985) { shown = 1; finish(); }
-    numEl.textContent = ("00" + Math.round(shown * 100)).slice(-3);
     var label = shown < 0.35 ? "Calibrating optics" : shown < 0.7 ? "Compiling shaders" : shown < 1 ? "Syncing field" : "Ready";
     if (statusEl.textContent !== label) statusEl.textContent = label;
     decode(shown, now);

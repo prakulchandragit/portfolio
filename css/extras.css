@@ -57,21 +57,6 @@ main section {
   }
 }
 
-/* ---------- Scroll progress hairline ---------- */
-#scroll-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 2px;
-  width: 100%;
-  transform-origin: left center;
-  transform: scaleX(0);
-  background: linear-gradient(90deg, var(--violet), var(--ascii), var(--blue));
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.92;
-}
-
 /* ---------- Active nav link highlight ---------- */
 header nav.links a.active {
   color: var(--fg);
@@ -406,6 +391,226 @@ header nav.links a {
 :root[data-theme="light"] .post-read:hover,
 :root[data-theme="light"] .post-read:focus-visible {
   background: rgba(106, 66, 232, 0.1);
+}
+
+/* ---------- 05 / Log: Curved 3D Optical Coverflow Carousel ---------- */
+#log {
+  padding-top: clamp(56px, 6vw, 84px);
+  padding-bottom: clamp(56px, 6vw, 84px);
+}
+.deck-shell {
+  position: relative;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(12, 9, 26, 0.7);
+  overflow: hidden;
+  padding: clamp(22px, 3.2vw, 38px) 0 clamp(22px, 3vw, 32px);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.42);
+  outline: none;
+}
+.deck-shell:focus-visible {
+  border-color: var(--violet);
+}
+:root[data-theme="light"] .deck-shell {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(40, 30, 100, 0.14);
+  box-shadow: 0 22px 60px rgba(50, 35, 130, 0.12);
+}
+.deck-stage {
+  position: relative;
+  z-index: 1;
+  height: clamp(320px, 42vw, 410px);
+  perspective: 1400px;
+  perspective-origin: 50% 48%;
+  transform-style: preserve-3d;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+.deck-stage.dragging {
+  cursor: grabbing;
+}
+.deck-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(190px, 19vw, 248px);
+  aspect-ratio: 2 / 3;
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0d0a1c;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+  cursor: pointer;
+  backface-visibility: hidden;
+}
+:root[data-theme="light"] .deck-card {
+  border-color: rgba(40, 30, 100, 0.18);
+  background: #dfe2f2;
+  box-shadow: 0 20px 46px rgba(45, 32, 120, 0.2);
+}
+.deck-card.is-center {
+  border-color: rgba(253, 64, 12, 0.72);
+  box-shadow:
+    0 30px 76px rgba(0, 0, 0, 0.65),
+    0 0 38px rgba(176, 120, 255, 0.3),
+    0 0 18px rgba(253, 64, 12, 0.22);
+}
+.deck-card img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+/* Landscape covers (ROB RUN, Fate UBW) framed over blurred self-backdrop */
+.deck-card.is-wide::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  background-image: var(--bg-img);
+  background-size: cover;
+  background-position: center;
+  filter: blur(16px) brightness(0.65) saturate(1.25);
+  z-index: 0;
+}
+.deck-card.is-wide img {
+  object-fit: contain;
+  padding: 8px;
+}
+/* Subtle glossy sheen across center poster */
+.deck-card.is-center::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.16) 0%, transparent 38%, transparent 100%);
+}
+.deck-hud {
+  position: relative;
+  z-index: 2;
+  padding: 18px clamp(18px, 3.5vw, 40px) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+.deck-info {
+  min-height: 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.deck-info h3 {
+  font-size: clamp(20px, 2.6vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--fg);
+}
+.deck-info p {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.deck-controls {
+  width: min(460px, 100%);
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 14px;
+}
+.deck-arrow {
+  position: static;
+  transform: none;
+  flex-shrink: 0;
+}
+.deck-arrow:hover,
+.deck-arrow:focus-visible {
+  transform: scale(1.06);
+}
+.deck-scrub-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.deck-scrub-meta a {
+  font-size: 10.5px;
+  color: var(--ascii-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.deck-scrub-meta a:hover,
+.deck-scrub-meta a:focus-visible {
+  text-decoration: underline;
+}
+.poster-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(169, 159, 208, 0.38);
+  background: rgba(20, 16, 38, 0.65);
+  color: var(--dim);
+  white-space: nowrap;
+}
+:root[data-theme="light"] .poster-badge {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(40, 30, 100, 0.22);
+}
+.poster-badge.is-playing {
+  border-color: var(--ascii);
+  color: var(--ascii-text);
+  background: rgba(253, 64, 12, 0.12);
+}
+.poster-badge.is-playing i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ascii);
+  box-shadow: 0 0 8px var(--ascii);
+}
+.poster-badge.is-upcoming {
+  border-color: rgba(176, 120, 255, 0.68);
+  color: var(--violet);
+}
+@media (max-width: 600px) {
+  .deck-stage {
+    height: 300px;
+  }
+  .deck-card {
+    width: 174px;
+  }
+  .deck-scrub-meta {
+    font-size: 9.5px;
+  }
+  .deck-scrub-meta a {
+    font-size: 9.5px;
+  }
 }
 
 /* ---------- Contact section ---------- */
