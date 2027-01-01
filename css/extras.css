@@ -94,49 +94,6 @@ header nav.links a {
   color: var(--fg);
 }
 
-/* ---------- Hero positioning strip (Optical Field Instrument) ---------- */
-.hero-role {
-  position: absolute;
-  top: calc(78px + env(safe-area-inset-top, 0px));
-  left: clamp(16px, 2.4vw, 32px);
-  z-index: 5;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 12px;
-  border-radius: var(--r-control);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(5, 3, 13, 0.56);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  font-family: var(--font-sans);
-  font-size: var(--text-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--fg);
-  pointer-events: none;
-}
-.hero-role i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ascii);
-  box-shadow: 0 0 8px var(--ascii);
-}
-:root[data-theme="light"] .hero-role {
-  background: rgba(255, 255, 255, 0.72);
-  border-color: rgba(40, 30, 100, 0.16);
-}
-@media (max-width: 720px) {
-  .hero-role {
-    top: calc(114px + env(safe-area-inset-top, 0px));
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: var(--text-xs);
-    white-space: nowrap;
-  }
-}
-
 /* ---------- Cancelable Zoom Action Bar (replaces surprise auto-redirect) ---------- */
 #zoom-bar {
   position: fixed;
