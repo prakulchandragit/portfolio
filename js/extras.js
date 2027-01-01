@@ -291,7 +291,6 @@
         '<li><strong>Offline journal:</strong> quests and entries persist on-device; the service worker deliberately never caches Ollama responses.</li>',
         '</ul>',
         '<p><a class="btn-solid" href="https://github.com/prakulchandragit/fieldnotes" target="_blank" rel="noopener noreferrer">View Repo on GitHub &rarr;</a></p>',
-        '<p class="cs-todo"><strong>Owner TODO:</strong> add screenshots/GIF, your role, and real-world test results (what you photographed, latency, and hardware) from the README&rsquo;s Real-world test section.</p>',
       ].join(""),
     },
     kinetic: {
@@ -315,7 +314,6 @@
         '<li><strong>Smooth UX:</strong> Interactive quality throttling while dragging sliders and seamless 360&deg; looping preview mode.</li>',
         '</ul>',
         '<p><a class="btn-solid" href="https://github.com/prakulchandragit/kinetic-type-poster" target="_blank" rel="noopener noreferrer">View Repo on GitHub &rarr;</a></p>',
-        '<p class="cs-todo"><strong>Owner TODO:</strong> add a live Netlify demo URL and poster sample screenshots/GIFs if you deploy it.</p>',
       ].join(""),
     },
   };

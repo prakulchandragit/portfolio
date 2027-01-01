@@ -162,37 +162,6 @@
     return { mesh: g, r0: 1.32 };
   }
 
-  function buildLensConcept() {
-    // Camera aperture barrel for Darkroom Local (honest Concept slot)
-    var g = new THREE.Group();
-    var barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.92, 0.96, 0.82, 32, 1, true), mkMat(0xc3a3ff, { side: THREE.DoubleSide }));
-    var rimF = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.065, 16, 48), mkMat(0xffe17a));
-    rimF.rotation.x = Math.PI / 2;
-    rimF.position.y = 0.41;
-    var rimB = new THREE.Mesh(new THREE.TorusGeometry(0.96, 0.06, 16, 48), mkMat(0x9ad0ff));
-    rimB.rotation.x = Math.PI / 2;
-    rimB.position.y = -0.41;
-    var glass = new THREE.Mesh(new THREE.SphereGeometry(0.76, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.45), mkMat(0x7dffe6, { roughness: 0.12, metalness: 0.45, opacity: 0.72 }));
-    glass.position.y = 0.08;
-    g.add(barrel, rimF, rimB, glass);
-    g.rotation.z = 0.35;
-    return { mesh: g, r0: 1.15 };
-  }
-
-  function buildMeshcraft() {
-    // Precision faceted icosahedron inside dual gimbal rings
-    var g = new THREE.Group();
-    var core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.78, 0), mkMat(0xffe17a, { flatShading: true, roughness: 0.32 }));
-    var cage = new THREE.LineSegments(
-      new THREE.EdgesGeometry(new THREE.OctahedronGeometry(1.12, 0)),
-      new THREE.LineBasicMaterial({ color: 0xf2f0ff, transparent: true, opacity: 0.55 }),
-    );
-    var gimbal = new THREE.Mesh(new THREE.TorusGeometry(1.24, 0.028, 12, 64), mkMat(0xc3a3ff));
-    gimbal.rotation.y = Math.PI / 2.3;
-    g.add(core, cage, gimbal);
-    return { mesh: g, r0: 1.28 };
-  }
-
   function buildKineticType() {
     // Layered poster frame + staggered kinetic type bars
     var g = new THREE.Group();
@@ -213,7 +182,7 @@
     return { mesh: g, r0: 1.26 };
   }
 
-  var builders = [buildFieldnotes, buildDonutLab, buildDropletLab, buildLensConcept, buildMeshcraft, buildKineticType];
+  var builders = [buildFieldnotes, buildDonutLab, buildDropletLab, buildKineticType];
   var items = builders.map(function (fn) {
     var built = fn();
     scene.add(built.mesh);
@@ -244,7 +213,7 @@
     halfH = 10 * Math.tan((20 * Math.PI) / 180);
 
   // ---------- Project Data ----------
-  // Real shipped repos + 2 real in-page interactive labs + 2 honestly labeled Concepts (TODO).
+  // Real shipped repos + 2 real in-page interactive labs.
   var PROJECTS = [
     {
       kicker: "Shipped · Open Source",
@@ -276,28 +245,6 @@
       tags: ["View Transitions", "SVG Filter", "Canvas"],
       primaryLabel: "Trigger Ripple",
       primaryAction: "lab:ripple",
-      linkText: "",
-      url: "",
-    },
-    {
-      kicker: "Concept · TODO",
-      isConcept: true,
-      title: "Darkroom Local",
-      text: "Planned offline photo culling & semantic search tool using open-weight vision embeddings (SigLIP / CLIP). Repo not yet public.",
-      tags: ["Concept", "Vision AI", "Local-first"],
-      primaryLabel: "",
-      primaryAction: "",
-      linkText: "",
-      url: "",
-    },
-    {
-      kicker: "Concept · TODO",
-      isConcept: true,
-      title: "Meshcraft",
-      text: "Planned open-source Three.js & GLTF scene inspector with lighting presets and turntable exports. Repo not yet public.",
-      tags: ["Concept", "Three.js", "WebGL"],
-      primaryLabel: "",
-      primaryAction: "",
       linkText: "",
       url: "",
     },
@@ -351,7 +298,7 @@
       xA = -halfW + Math.min(halfW * 0.56, 2.55);
       yOff = 0.28;
       R = 5.4;
-      STEP = 0.6;
+      STEP = 0.56;
     }
     cw = isMobile ? 7 : 9;
     ch = Math.round(cw * 1.66);
@@ -714,7 +661,7 @@
     return el;
   });
 
-  // Vertical 01..05 rail on the right of the hero wheel
+  // Vertical 01..04 rail on the right of the hero wheel
   var rail = document.createElement("nav");
   rail.className = "hero-rail";
   rail.setAttribute("aria-label", "Projects");
