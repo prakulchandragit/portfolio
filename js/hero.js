@@ -82,28 +82,50 @@
   var scene = new THREE.Scene(),
     camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
   camera.position.z = 10;
-  scene.add(new THREE.AmbientLight(0xffffff, 0.42));
-  var key = new THREE.DirectionalLight(0xffffff, 1.15);
-  key.position.set(3, 4, 5);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.58));
+  var key = new THREE.DirectionalLight(0xffffff, 1.05);
+  key.position.set(3, 4.5, 6);
   scene.add(key);
-  var rim = new THREE.DirectionalLight(0xd2caf0, 0.65);
+  var fill = new THREE.DirectionalLight(0xf2f0ff, 0.42);
+  fill.position.set(-3, 1.5, 4);
+  scene.add(fill);
+  var rim = new THREE.DirectionalLight(0xd2caf0, 0.58);
   rim.position.set(-4, -2, -3);
   scene.add(rim);
 
-  // Bespoke procedural 3D forms tailored to each project (keeps existing palette)
+  // Stylized sculpted 3D Pokémon models (matte vinyl finish, zero external assets)
   function mkMat(color, opts) {
     return new THREE.MeshStandardMaterial(
       Object.assign(
         {
           color: color,
-          roughness: 0.34,
-          metalness: 0.24,
+          roughness: 0.46,
+          metalness: 0.08,
           transparent: true,
           opacity: 1,
         },
         opts || {},
       ),
     );
+  }
+
+  function addEye(parent, x, y, z, irisColor, rx, ry, rz, pupilScale) {
+    var eg = new THREE.Group();
+    eg.position.set(x, y, z);
+    if (rx || ry || rz) eg.rotation.set(rx || 0, ry || 0, rz || 0);
+    var iris = new THREE.Mesh(new THREE.SphereGeometry(0.105, 16, 12), mkMat(irisColor, { roughness: 0.18, metalness: 0.1 }));
+    iris.scale.set(0.9, 1.05, 0.55);
+    var glint = new THREE.Mesh(new THREE.SphereGeometry(0.036, 10, 8), mkMat(0xffffff, { roughness: 0.1, emissive: 0xffffff, emissiveIntensity: 0.45 }));
+    glint.position.set(-0.028, 0.035, 0.048);
+    if (pupilScale) {
+      var pup = new THREE.Mesh(new THREE.SphereGeometry(0.045 * pupilScale, 10, 8), mkMat(0x14112b, { roughness: 0.2 }));
+      pup.scale.set(0.6, 1.1, 0.5);
+      pup.position.set(0, 0, 0.045);
+      eg.add(pup);
+    }
+    eg.add(iris, glint);
+    parent.add(eg);
+    return eg;
   }
 
   function collectMats(group) {
@@ -117,76 +139,375 @@
     return arr;
   }
 
-  function buildFieldnotes() {
-    // Optical field lens + compass rings + inner glowing bio-core
+  function buildBulbasaur() {
     var g = new THREE.Group();
-    var body = new THREE.Mesh(new THREE.TorusKnotGeometry(0.68, 0.21, 140, 20), mkMat(0xc8c0e6));
-    var ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.032, 16, 64), mkMat(0xfd400c, { metalness: 0.45 }));
-    ring1.rotation.x = Math.PI / 2.4;
-    var ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.28, 0.022, 12, 64), mkMat(0xb078ff, { roughness: 0.25 }));
-    ring2.rotation.y = Math.PI / 3;
-    g.add(body, ring1, ring2);
-    return { mesh: g, r0: 1.32 };
-  }
+    var skin = mkMat(0x5eb89e);
+    var spot = mkMat(0x2d6e58);
+    var bulbMain = mkMat(0x419e5c, { roughness: 0.42 });
+    var bulbDark = mkMat(0x2e7544, { roughness: 0.45 });
+    var claw = mkMat(0xf2f0ff);
 
-  function buildDonutLab() {
-    // Dual-ring parametric ASCII torus with wireframe shell
-    var g = new THREE.Group();
-    var solid = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.33, 28, 72), mkMat(0xb078ff, { roughness: 0.28 }));
-    var wire = new THREE.Mesh(
-      new THREE.TorusGeometry(0.84, 0.345, 14, 30),
-      new THREE.MeshBasicMaterial({ color: 0xf2f0ff, wireframe: true, transparent: true, opacity: 0.25 }),
-    );
-    g.add(solid, wire);
+    // Body
+    var body = new THREE.Mesh(new THREE.SphereGeometry(0.62, 28, 22), skin);
+    body.scale.set(1.06, 0.72, 1.08);
+    body.position.set(0, -0.14, -0.04);
+    g.add(body);
+
+    // Head
+    var head = new THREE.Mesh(new THREE.SphereGeometry(0.52, 28, 22), skin);
+    head.scale.set(1.16, 0.86, 0.92);
+    head.position.set(0, 0.08, 0.52);
+    g.add(head);
+
+    // Ears
+    [-1, 1].forEach(function (s) {
+      var ear = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.34, 16), skin);
+      ear.position.set(s * 0.34, 0.46, 0.44);
+      ear.rotation.set(-0.22, 0, -s * 0.45);
+      g.add(ear);
+    });
+
+    // Forehead & body spots
+    [
+      [0.0, 0.42, 0.78, 0.11, 0.07],
+      [0.32, 0.08, 0.2, 0.1, 0.1],
+      [-0.36, 0.04, 0.08, 0.12, 0.09],
+      [0.24, -0.04, -0.45, 0.11, 0.08],
+    ].forEach(function (sp) {
+      var m = new THREE.Mesh(new THREE.SphereGeometry(sp[3], 12, 10), spot);
+      m.scale.set(1.1, 0.38, sp[4] / sp[3]);
+      m.position.set(sp[0], sp[1], sp[2]);
+      g.add(m);
+    });
+
+    // Eyes & smile
+    addEye(g, -0.27, 0.11, 0.92, 0xc82b12, 0, -0.35, 0.18, 0.8);
+    addEye(g, 0.27, 0.11, 0.92, 0xc82b12, 0, 0.35, -0.18, 0.8);
+    var smile = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.018, 8, 20, Math.PI * 0.85), mkMat(0x1f4739));
+    smile.position.set(0, -0.08, 0.94);
+    smile.rotation.set(0.2, 0, Math.PI * 1.075);
+    g.add(smile);
+
+    // Legs + claws
+    [
+      [-0.38, -0.46, 0.32],
+      [0.38, -0.46, 0.32],
+      [-0.4, -0.46, -0.32],
+      [0.4, -0.46, -0.32],
+    ].forEach(function (lp) {
+      var leg = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.18, 0.42, 16), skin);
+      leg.position.set(lp[0], lp[1], lp[2]);
+      g.add(leg);
+      [-0.06, 0, 0.06].forEach(function (cx) {
+        var c = new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.08, 8), claw);
+        c.position.set(lp[0] + cx, lp[1] - 0.18, lp[2] + 0.16);
+        c.rotation.x = Math.PI / 2;
+        g.add(c);
+      });
+    });
+
+    // Sculpted layered dorsal bulb
+    var pts = [
+      new THREE.Vector2(0.02, -0.02),
+      new THREE.Vector2(0.46, 0.08),
+      new THREE.Vector2(0.54, 0.34),
+      new THREE.Vector2(0.42, 0.62),
+      new THREE.Vector2(0.2, 0.82),
+      new THREE.Vector2(0.01, 0.94),
+    ];
+    var bulb = new THREE.Mesh(new THREE.LatheGeometry(pts, 20), bulbMain);
+    bulb.position.set(0, 0.18, -0.18);
+    bulb.rotation.x = -0.26;
+    g.add(bulb);
+    for (var p = 0; p < 4; p++) {
+      var a = (p * Math.PI) / 2 + Math.PI / 4;
+      var petal = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.68, 12), p % 2 ? bulbDark : bulbMain);
+      petal.scale.set(0.65, 1, 1.15);
+      petal.position.set(Math.sin(a) * 0.24, 0.56, -0.22 + Math.cos(a) * 0.24);
+      petal.rotation.set(Math.cos(a) * 0.36 - 0.22, a, -Math.sin(a) * 0.36);
+      g.add(petal);
+    }
+
+    g.scale.setScalar(0.96);
+    g.position.y = -0.04;
     return { mesh: g, r0: 1.24 };
   }
 
-  function buildDropletLab() {
-    // Smooth glossy liquid teardrop lathe + concentric ripple ring halo
+  function buildPikachu() {
     var g = new THREE.Group();
-    var pts = [];
-    for (var i = 0; i <= 24; i++) {
-      var t = i / 24;
-      var y = (t - 0.52) * 1.95;
-      var r = Math.sin(t * Math.PI) * Math.pow(1 - t, 0.62) * 0.88;
-      pts.push(new THREE.Vector2(Math.max(0.002, r), y));
-    }
-    var drop = new THREE.Mesh(new THREE.LatheGeometry(pts, 48), mkMat(0xd2caf0, { roughness: 0.14, metalness: 0.38 }));
-    var ripple = new THREE.Mesh(new THREE.TorusGeometry(1.06, 0.03, 12, 64), mkMat(0xb078ff));
-    ripple.rotation.x = Math.PI / 2;
-    ripple.position.y = -0.68;
-    var ripple2 = new THREE.Mesh(new THREE.TorusGeometry(1.28, 0.018, 10, 64), mkMat(0xfd400c));
-    ripple2.rotation.x = Math.PI / 2;
-    ripple2.position.y = -0.7;
-    g.add(drop, ripple, ripple2);
-    return { mesh: g, r0: 1.32 };
+    var yellow = mkMat(0xffd23f, { roughness: 0.42 });
+    var dark = mkMat(0x261c16, { roughness: 0.36 });
+    var cheek = mkMat(0xfd400c, { roughness: 0.35 });
+    var stripe = mkMat(0x7a4b24, { roughness: 0.5 });
+
+    // Body
+    var body = new THREE.Mesh(new THREE.SphereGeometry(0.5, 28, 22), yellow);
+    body.scale.set(0.96, 1.12, 0.86);
+    body.position.set(0, -0.26, 0);
+    g.add(body);
+
+    // Back stripes (hug the rounded torso contour)
+    [
+      [0.08, -0.34, 0.22],
+      [-0.14, -0.39, -0.05],
+    ].forEach(function (sp) {
+      var st = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.065, 0.05), stripe);
+      st.position.set(0, sp[0], sp[1]);
+      st.rotation.x = sp[2];
+      g.add(st);
+    });
+
+    // Head
+    var head = new THREE.Mesh(new THREE.SphereGeometry(0.46, 28, 22), yellow);
+    head.scale.set(1.06, 0.94, 0.96);
+    head.position.set(0, 0.36, 0.06);
+    g.add(head);
+
+    // Iconic tall ears with dark tips
+    [-1, 1].forEach(function (s) {
+      var earGrp = new THREE.Group();
+      earGrp.position.set(s * 0.3, 0.72, -0.02);
+      earGrp.rotation.set(-0.08, 0, -s * 0.42);
+      var base = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.135, 0.56, 16), yellow);
+      base.position.y = 0.24;
+      var tip = new THREE.Mesh(new THREE.ConeGeometry(0.086, 0.28, 16), dark);
+      tip.position.y = 0.66;
+      earGrp.add(base, tip);
+      g.add(earGrp);
+    });
+
+    // Eyes, cheeks, nose, smile
+    addEye(g, -0.19, 0.42, 0.44, 0x1a1412, 0, -0.22, 0, 0);
+    addEye(g, 0.19, 0.42, 0.44, 0x1a1412, 0, 0.22, 0, 0);
+    [-1, 1].forEach(function (s) {
+      var ch = new THREE.Mesh(new THREE.SphereGeometry(0.115, 16, 12), cheek);
+      ch.scale.set(1, 0.92, 0.4);
+      ch.position.set(s * 0.32, 0.24, 0.39);
+      ch.rotation.y = s * 0.45;
+      g.add(ch);
+    });
+    var nose = new THREE.Mesh(new THREE.SphereGeometry(0.036, 10, 8), dark);
+    nose.scale.set(1.2, 0.8, 0.8);
+    nose.position.set(0, 0.33, 0.5);
+    g.add(nose);
+    [-1, 1].forEach(function (s) {
+      var arc = new THREE.Mesh(new THREE.TorusGeometry(0.068, 0.014, 8, 14, Math.PI), dark);
+      arc.position.set(s * 0.065, 0.24, 0.48);
+      arc.rotation.z = Math.PI;
+      g.add(arc);
+    });
+
+    // Arms & feet
+    [-1, 1].forEach(function (s) {
+      var arm = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 12), yellow);
+      arm.scale.set(0.85, 1.55, 0.85);
+      arm.position.set(s * 0.46, -0.12, 0.14);
+      arm.rotation.set(-0.4, 0, s * 0.55);
+      g.add(arm);
+
+      var foot = new THREE.Mesh(new THREE.SphereGeometry(0.14, 14, 10), yellow);
+      foot.scale.set(0.95, 0.52, 1.65);
+      foot.position.set(s * 0.24, -0.78, 0.14);
+      g.add(foot);
+    });
+
+    // Lightning-bolt extruded tail angled clearly behind body
+    var ts = new THREE.Shape();
+    ts.moveTo(0, 0);
+    ts.lineTo(0.28, 0.18);
+    ts.lineTo(0.16, 0.34);
+    ts.lineTo(0.46, 0.56);
+    ts.lineTo(0.26, 0.72);
+    ts.lineTo(0.56, 1.1);
+    ts.lineTo(0.22, 1.24);
+    ts.lineTo(-0.04, 0.82);
+    ts.lineTo(0.16, 0.68);
+    ts.lineTo(-0.1, 0.44);
+    ts.lineTo(0.08, 0.28);
+    ts.lineTo(-0.08, 0.1);
+    ts.closePath();
+    var tailGeo = new THREE.ExtrudeGeometry(ts, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 2 });
+    var tail = new THREE.Mesh(tailGeo, yellow);
+    tail.position.set(0.06, -0.34, -0.52);
+    tail.rotation.set(-0.46, -0.35, 0.22);
+    g.add(tail);
+    var tBase = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.2, 0.06), stripe);
+    tBase.position.set(0.04, -0.34, -0.44);
+    tBase.rotation.set(-0.46, -0.35, 0.22);
+    g.add(tBase);
+
+    g.scale.setScalar(0.92);
+    g.position.y = -0.06;
+    return { mesh: g, r0: 1.24 };
   }
 
-  function buildKineticType() {
-    // Layered poster frame + staggered kinetic type bars
+  function buildSquirtle() {
     var g = new THREE.Group();
-    var frame = new THREE.LineSegments(
-      new THREE.EdgesGeometry(new THREE.BoxGeometry(1.24, 1.56, 0.08)),
-      new THREE.LineBasicMaterial({ color: 0xf2f0ff, transparent: true, opacity: 0.6 }),
-    );
-    var b1 = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.16, 0.06), mkMat(0xfd400c, { roughness: 0.3 }));
-    b1.position.set(-0.04, 0.44, 0.12);
-    var b2 = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.14, 0.06), mkMat(0xb078ff, { roughness: 0.3 }));
-    b2.position.set(0.08, 0.12, 0.16);
-    var b3 = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.16, 0.06), mkMat(0xd2caf0, { roughness: 0.25 }));
-    b3.position.set(-0.02, -0.2, 0.2);
-    var b4 = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.1, 0.05), mkMat(0xa99fd0, { roughness: 0.35 }));
-    b4.position.set(-0.18, -0.5, 0.14);
-    g.add(frame, b1, b2, b3, b4);
-    g.rotation.y = -0.3;
-    return { mesh: g, r0: 1.26 };
+    var blue = mkMat(0x5bb5e6, { roughness: 0.42 });
+    var belly = mkMat(0xf4e3b8, { roughness: 0.48 });
+    var shellMat = mkMat(0x94552f, { roughness: 0.46 });
+    var rimMat = mkMat(0xf2f0ff, { roughness: 0.5 });
+
+    // Body
+    var body = new THREE.Mesh(new THREE.SphereGeometry(0.46, 26, 20), blue);
+    body.scale.set(0.96, 1.08, 0.88);
+    body.position.set(0, -0.22, 0.02);
+    g.add(body);
+
+    // Cream belly plate
+    var plate = new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 18), belly);
+    plate.scale.set(0.9, 1.0, 0.52);
+    plate.position.set(0, -0.22, 0.26);
+    g.add(plate);
+
+    // Curved chestnut shell wrapping the back
+    var shell = new THREE.Mesh(new THREE.SphereGeometry(0.5, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.58), shellMat);
+    shell.scale.set(0.94, 1.08, 0.88);
+    shell.rotation.x = -Math.PI / 2;
+    shell.position.set(0, -0.2, -0.04);
+    g.add(shell);
+
+    var sRim = new THREE.Mesh(new THREE.TorusGeometry(0.44, 0.055, 12, 32), rimMat);
+    sRim.scale.set(0.94, 1.08, 1);
+    sRim.position.set(0, -0.2, -0.04);
+    g.add(sRim);
+
+    // Head
+    var head = new THREE.Mesh(new THREE.SphereGeometry(0.47, 28, 22), blue);
+    head.position.set(0, 0.46, 0.14);
+    g.add(head);
+
+    // Eyes & happy smile
+    addEye(g, -0.18, 0.5, 0.54, 0x3b1f12, 0, -0.24, 0, 0);
+    addEye(g, 0.18, 0.5, 0.54, 0x3b1f12, 0, 0.24, 0, 0);
+    var smile = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.018, 8, 20, Math.PI * 0.8), mkMat(0x1f4966));
+    smile.position.set(0, 0.34, 0.54);
+    smile.rotation.set(0.28, 0, Math.PI * 1.1);
+    g.add(smile);
+
+    // Arms & legs
+    [-1, 1].forEach(function (s) {
+      var arm = new THREE.Mesh(new THREE.SphereGeometry(0.14, 14, 12), blue);
+      arm.scale.set(0.9, 1.7, 0.9);
+      arm.position.set(s * 0.48, -0.04, 0.2);
+      arm.rotation.set(-0.65, 0, s * 0.5);
+      g.add(arm);
+
+      var leg = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 12), blue);
+      leg.scale.set(0.95, 1.15, 1.35);
+      leg.position.set(s * 0.26, -0.66, 0.14);
+      g.add(leg);
+    });
+
+    // Iconic curled spiral tail
+    var curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, -0.42, -0.46),
+      new THREE.Vector3(0, -0.34, -0.78),
+      new THREE.Vector3(0, -0.04, -0.88),
+      new THREE.Vector3(0, 0.12, -0.68),
+      new THREE.Vector3(0, -0.04, -0.58),
+      new THREE.Vector3(0, -0.1, -0.68),
+    ]);
+    var tail = new THREE.Mesh(new THREE.TubeGeometry(curve, 36, 0.12, 14, false), blue);
+    g.add(tail);
+
+    g.scale.setScalar(0.98);
+    g.position.y = -0.02;
+    return { mesh: g, r0: 1.24 };
   }
 
-  var builders = [buildFieldnotes, buildDonutLab, buildDropletLab, buildKineticType];
-  var items = builders.map(function (fn) {
+  function buildGengar() {
+    var g = new THREE.Group();
+    var vio = mkMat(0x6e40d4, { roughness: 0.44, metalness: 0.1 });
+    var eyeRed = mkMat(0xfd400c, { roughness: 0.2, emissive: 0x4d0d00, emissiveIntensity: 0.35 });
+    var grin = mkMat(0xf2f0ff, { roughness: 0.35 });
+    var lineDark = mkMat(0x1e113d, { roughness: 0.5 });
+
+    // Round chunky ghost body
+    var body = new THREE.Mesh(new THREE.SphereGeometry(0.76, 30, 24), vio);
+    body.scale.set(1.06, 0.96, 0.92);
+    body.position.set(0, -0.02, 0);
+    g.add(body);
+
+    // Tall swept ghost ears
+    [-1, 1].forEach(function (s) {
+      var ear = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.58, 16), vio);
+      ear.scale.set(1.0, 1.0, 0.58);
+      ear.position.set(s * 0.48, 0.72, -0.02);
+      ear.rotation.set(-0.18, 0, -s * 0.42);
+      g.add(ear);
+    });
+
+    // Head hair tufts & spine spikes
+    [
+      [0, 0.76, 0.08, 0.14, 0.34, -0.25],
+      [-0.14, 0.72, -0.06, 0.12, 0.28, -0.5],
+      [0.14, 0.72, -0.06, 0.12, 0.28, -0.5],
+      [0, 0.46, -0.58, 0.16, 0.36, -1.15],
+      [0, 0.16, -0.68, 0.14, 0.32, -1.45],
+      [0, -0.14, -0.64, 0.12, 0.28, -1.75],
+    ].forEach(function (sp) {
+      var spike = new THREE.Mesh(new THREE.ConeGeometry(sp[3], sp[4], 10), vio);
+      spike.position.set(sp[0], sp[1], sp[2]);
+      spike.rotation.x = sp[5];
+      g.add(spike);
+    });
+
+    // Fierce slanted red-orange eyes
+    [-1, 1].forEach(function (s) {
+      var e = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 12), eyeRed);
+      e.scale.set(1.18, 0.85, 0.35);
+      e.position.set(s * 0.28, 0.26, 0.65);
+      e.rotation.set(-0.12, s * 0.24, -s * 0.42);
+      var p = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.09, 0.04), lineDark);
+      p.position.set(s * 0.02, -0.01, 0.06);
+      e.add(p);
+      g.add(e);
+    });
+
+    // Iconic wide crescent grin with tooth dividers
+    var ms = new THREE.Shape();
+    ms.moveTo(-0.46, 0.08);
+    ms.quadraticCurveTo(0, -0.06, 0.46, 0.08);
+    ms.quadraticCurveTo(0.28, -0.34, 0, -0.34);
+    ms.quadraticCurveTo(-0.28, -0.34, -0.46, 0.08);
+    var mGeo = new THREE.ExtrudeGeometry(ms, { depth: 0.09, bevelEnabled: true, bevelThickness: 0.018, bevelSize: 0.015, bevelSegments: 2 });
+    var mouth = new THREE.Mesh(mGeo, grin);
+    mouth.position.set(0, -0.06, 0.64);
+    g.add(mouth);
+    [-0.26, -0.1, 0.1, 0.26].forEach(function (tx) {
+      var div = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.22, 0.11), lineDark);
+      div.position.set(tx, -0.18, 0.72);
+      g.add(div);
+    });
+
+    // Stubby arms & chunky feet + short tail
+    [-1, 1].forEach(function (s) {
+      var arm = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.5, 14), vio);
+      arm.position.set(s * 0.84, -0.04, 0.08);
+      arm.rotation.set(0.2, 0, -s * 1.18);
+      g.add(arm);
+
+      var foot = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 12), vio);
+      foot.scale.set(0.95, 0.72, 1.32);
+      foot.position.set(s * 0.34, -0.7, 0.18);
+      g.add(foot);
+    });
+    var tail = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.52, 12), vio);
+    tail.position.set(0, -0.48, -0.68);
+    tail.rotation.x = -2.05;
+    g.add(tail);
+
+    g.scale.setScalar(0.94);
+    return { mesh: g, r0: 1.28 };
+  }
+
+  var builders = [buildBulbasaur, buildPikachu, buildSquirtle, buildGengar];
+  var items = builders.map(function (fn, idx) {
     var built = fn();
     scene.add(built.mesh);
-    built.mesh.rotation.set(0.35 + Math.random() * 0.6, Math.random() * 3, 0);
+    // Start each Pokémon upright facing slightly toward the viewer (3/4 hero angle)
+    built.mesh.rotation.set(0.06, -0.32 + (idx % 2) * 0.64, 0);
     return {
       mesh: built.mesh,
       mats: collectMats(built.mesh),
@@ -199,11 +520,7 @@
       sx: 0,
       sy: 0,
       sr: 0,
-      spin: new THREE.Vector3(
-        0.16 + Math.random() * 0.25,
-        0.22 + Math.random() * 0.32,
-        Math.random() * 0.14,
-      ),
+      spin: new THREE.Vector3(0, 0.32 + (idx % 2) * 0.06, 0),
     };
   });
 
@@ -784,9 +1101,9 @@
         if (i === pinchIdx) s *= 1 - 0.16 * pinchS;
         it.mesh.scale.setScalar(Math.max(s, 0.001));
         if (!reduce) {
-          it.mesh.rotation.x += it.spin.x * dt;
           it.mesh.rotation.y += it.spin.y * dt;
-          it.mesh.rotation.z += it.spin.z * dt;
+          it.mesh.rotation.x = 0.08 + Math.sin(gt * 1.1 + i * 1.4) * 0.06;
+          it.mesh.position.y += Math.sin(gt * 1.6 + i * 1.2) * 0.08;
         }
         v.copy(it.mesh.position).project(camera);
         it.sx = (v.x * 0.5 + 0.5) * W;
