@@ -1,17 +1,25 @@
 /* ---------- Light theme tokens ---------- */
 :root[data-theme="light"] {
   --bg: #eef0f8;
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-strong: rgba(255, 255, 255, 0.96);
+  --border: rgba(20, 17, 43, 0.14);
+  --border-strong: rgba(20, 17, 43, 0.28);
   --fg: #14112b;
   --dim: #4c4678;
-  --ascii: #e5380a;
-  --ascii-text: #b82904; /* >= 5.5:1 small text contrast on #eef0f8 */
-  --btn-ink: #ffffff; /* >= 5.3:1 on #c42d05 */
-  --violet: #6a42e8;
-  --blue: #3a6cff;
+  --accent: #c42d05; /* orange: AA+ white text contrast */
+  --accent-text: #b82904; /* >= 5.5:1 small text contrast on #eef0f8 */
+  --btn-ink: #ffffff;
+  --glow: #6a42e8; /* violet: background glows only */
+
+  --ascii: var(--accent);
+  --ascii-text: var(--accent-text);
+  --violet: var(--glow);
+
   --glow-about: rgba(106, 66, 232, 0.09);
-  --glow-log: rgba(58, 108, 255, 0.08);
+  --glow-log: rgba(106, 66, 232, 0.08);
   --glow-contact-a: rgba(106, 66, 232, 0.08);
-  --glow-contact-b: rgba(229, 56, 10, 0.04);
+  --glow-contact-b: rgba(106, 66, 232, 0.04);
   --blog-ascii-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='96' viewBox='0 0 168 96'%3E%3Cg fill='%234c4678' fill-opacity='0.065' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='11'%3E%3Ctext x='6' y='16'%3E. : - = + : . : - =%3C/text%3E%3Ctext x='6' y='36'%3E: . - * = + . : - +%3C/text%3E%3Ctext x='6' y='56'%3E- = + %23 * = : . - :%3C/text%3E%3Ctext x='6' y='76'%3E. : - = @ * - : . =%3C/text%3E%3Ctext x='6' y='94'%3E: . + - = : . * - .%3C/text%3E%3C/g%3E%3C/svg%3E");
   color-scheme: light;
 }
@@ -70,9 +78,9 @@
   height: 38px;
   padding: 0;
   margin-left: 4px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--r-control);
+  border: 1px solid var(--border);
+  background: var(--surface);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: var(--fg);
@@ -280,9 +288,9 @@ header .tools {
   display: flex;
   align-items: center;
   height: 48px;
-  background: rgba(26, 26, 26, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-control);
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
   backdrop-filter: blur(14px) saturate(1.4);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
@@ -424,9 +432,9 @@ header .tools::before {
   transition: opacity 0.35s;
   background: radial-gradient(
     190px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(176, 120, 255, 1),
-    rgba(90, 140, 255, 0.55) 40%,
-    transparent 72%
+    rgba(176, 120, 255, 0.95),
+    rgba(253, 64, 12, 0.35) 45%,
+    transparent 74%
   );
   /* keep only the 1.5px edge of the gradient */
   -webkit-mask:
@@ -496,16 +504,16 @@ header nav.links a:focus-visible {
 }
 header .brand,
 header nav.links a {
-  font-family: "Arimo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   text-transform: uppercase;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
 }
 header .brand {
-  font-size: 13px;
-  font-weight: 500;
+  font-size: var(--text-xs);
+  font-weight: 600;
 }
 header nav.links a {
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 500;
   color: var(--dim);
 }
@@ -515,12 +523,12 @@ header nav.links a:focus-visible {
 }
 @media (max-width: 720px) {
   header nav.links a {
-    font-size: 9.5px;
-    letter-spacing: 0.08em;
+    font-size: 10px;
+    letter-spacing: 0.06em;
   }
   header .brand {
     font-size: 11px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
   }
 }
 

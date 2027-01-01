@@ -12,13 +12,12 @@ html.no-intro #loader {
   --ld-fg: var(--fg, #f2f0ff);
   --ld-dim: var(--dim, #a99fd0);
   --ld-accent: var(--ascii, #fd400c);
-  --ld-violet: 176, 120, 255; /* nav-glow purple */
-  --ld-blue: 90, 140, 255;
+  --ld-violet: 176, 120, 255;
   position: fixed;
   inset: 0;
   z-index: 10000;
   color: var(--ld-fg);
-  font-family: "Arimo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans, "Instrument Sans", system-ui, sans-serif);
   touch-action: none;
   user-select: none;
 }
@@ -98,7 +97,7 @@ html.no-intro #loader {
 .ld-bl {
   bottom: calc(26px + env(safe-area-inset-bottom, 0px));
   left: clamp(16px, 3vw, 32px);
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-family: var(--font-sans, "Instrument Sans", system-ui, sans-serif);
   color: var(--ld-accent);
 }
 #ld-donut {
@@ -143,22 +142,22 @@ html.no-intro #loader {
   0% {
     text-shadow:
       -8px 0 rgb(176, 120, 255),
-      8px 0 rgb(90, 140, 255);
+      8px 0 var(--ld-accent);
   }
   25% {
     text-shadow:
       6px 3px rgb(176, 120, 255),
-      -6px -3px rgb(90, 140, 255);
+      -6px -3px var(--ld-accent);
   }
   50% {
     text-shadow:
       -10px -2px rgb(176, 120, 255),
-      10px 2px rgb(90, 140, 255);
+      10px 2px var(--ld-accent);
   }
   75% {
     text-shadow:
       4px 0 rgb(176, 120, 255),
-      -4px 0 rgb(90, 140, 255);
+      -4px 0 var(--ld-accent);
   }
   100% {
     text-shadow: 0 0 12px color-mix(in srgb, var(--ld-accent) 55%, transparent);

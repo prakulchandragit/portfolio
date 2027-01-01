@@ -7,7 +7,7 @@
       try { if (!INTRO_EVERY_VISIT && sessionStorage.getItem("intro")) document.documentElement.classList.add("no-intro"); } catch (e) {}
       setTimeout(function () { if (document.body) document.body.classList.add("loaded"); }, 8000);
     </script>
-    <link rel="stylesheet" href="css/loader.css?v=21" />
+    <link rel="stylesheet" href="css/loader.css?v=22" />
     <noscript><style>#loader{display:none}body:not(.loaded) header>*{opacity:1}</style></noscript>
     <script>
       try {
@@ -60,15 +60,15 @@
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <title>Prakul Chandra — Frontend &amp; WebGL Developer</title>
-    <link rel="stylesheet" href="css/base.css?v=17" />
-    <link rel="stylesheet" href="css/sections.css?v=20" />
-    <link rel="stylesheet" href="css/about.css?v=19" />
-    <link rel="stylesheet" href="css/theme.css?v=20" />
-    <link rel="stylesheet" href="css/extras.css?v=34" />
+    <link rel="stylesheet" href="css/base.css?v=18" />
+    <link rel="stylesheet" href="css/sections.css?v=21" />
+    <link rel="stylesheet" href="css/about.css?v=20" />
+    <link rel="stylesheet" href="css/theme.css?v=21" />
+    <link rel="stylesheet" href="css/extras.css?v=36" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -139,12 +139,6 @@
         <div class="about-bg" aria-hidden="true"></div>
         <div class="about-head">
           <h2 class="big">About Me</h2>
-          <div class="about-ctl">
-            <span class="mono">Pattern</span>
-            <button id="mode" class="tgl" type="button" aria-label="Switch 3D pattern">
-              <i></i>
-            </button>
-          </div>
         </div>
         <div class="about-grid">
           <figure class="photo">
@@ -206,10 +200,10 @@
         <h2 class="big">Album</h2>
         <div class="car auto" data-n="9" data-label="Album image" data-h="250">
           <div class="track"></div>
-          <div class="ctl">
-            <button type="button" data-d="-1" aria-label="Previous album image">&larr; Prev</button>
-            <button type="button" data-d="1" aria-label="Next album image">Next &rarr;</button>
-          </div>
+            <div class="ctl">
+              <button class="btn-secondary" type="button" data-d="-1" aria-label="Previous album image">&larr; Prev</button>
+              <button class="btn-secondary" type="button" data-d="1" aria-label="Next album image">Next &rarr;</button>
+            </div>
         </div>
       </section>
       <section id="blog">
@@ -226,7 +220,7 @@
               spinning character-grid shader—the same idea behind the hero wheel.
             </p>
           </div>
-          <button class="post-read" type="button" data-post="donut">Read &rarr;</button>
+          <button class="btn-secondary post-read" type="button" data-post="donut">Read &rarr;</button>
         </article>
         <article class="post">
           <div class="post-meta">
@@ -240,7 +234,7 @@
               and safety notices in code instead of trusting the prompt alone.
             </p>
           </div>
-          <button class="post-read" type="button" data-post="fieldnotes">Read &rarr;</button>
+          <button class="btn-secondary post-read" type="button" data-post="fieldnotes">Read &rarr;</button>
         </article>
         <article class="post">
           <div class="post-meta">
@@ -254,7 +248,7 @@
               a full-page SVG displacement ripple across both themes.
             </p>
           </div>
-          <button class="post-read" type="button" data-post="droplet">Read &rarr;</button>
+          <button class="btn-secondary post-read" type="button" data-post="droplet">Read &rarr;</button>
         </article>
       </section>
       <section id="photography">
@@ -269,10 +263,10 @@
         </div>
         <div class="car wide" data-n="7" data-label="Photo" data-h="170">
           <div class="track"></div>
-          <div class="ctl">
-            <button type="button" data-d="-1" aria-label="Previous photo">&larr; Prev</button>
-            <button type="button" data-d="1" aria-label="Next photo">Next &rarr;</button>
-          </div>
+            <div class="ctl">
+              <button class="btn-secondary" type="button" data-d="-1" aria-label="Previous photo">&larr; Prev</button>
+              <button class="btn-secondary" type="button" data-d="1" aria-label="Next photo">Next &rarr;</button>
+            </div>
         </div>
       </section>
       <section id="log">
@@ -526,9 +520,9 @@
       integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu"
       crossorigin="anonymous"
     ></script>
-    <script src="js/hero.js?v=21"></script>
+    <script src="js/hero.js?v=22"></script>
     <script src="js/sections.js?v=16"></script>
-    <script src="js/about.js?v=17"></script>
+    <script src="js/about.js?v=18"></script>
     <script src="js/theme.js?v=18"></script>
     <script src="js/smooth.js?v=16"></script>
     <script src="js/extras.js?v=35"></script>

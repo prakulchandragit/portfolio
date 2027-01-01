@@ -64,13 +64,13 @@
           " vec2 b=vec2(fbm(q+3.*a+vec2(1.7,9.2)+t*.09),fbm(q+3.*a+vec2(8.3,2.8)-t*.07));",
           " float f=fbm(q+3.*b);",
           " float glow=pow(1.-abs(f-.5)*2.,7.);",
-          " vec3 mag=vec3(1.,.1,.7),cy=vec3(.05,.9,1.),vio=vec3(.45,.15,1.);",
-          " vec3 neon=mix(mix(mag,vio,smoothstep(.2,.5,f)),cy,smoothstep(.5,.8,f));",
-          " float e=clamp(glow*1.15+.07*length(a),0.,1.);",
-          " vec3 dk=vec3(.006,.006,.007)+neon*(glow*1.15+.07*length(a));",
-          " vec3 lt=mix(vec3(.95,.94,.99),neon*.78+.14,e*.68);",
+          " vec3 vio=vec3(.45,.20,.92),amb=vec3(.96,.28,.10),lav=vec3(.78,.70,.98);",
+          " vec3 neon=mix(mix(vio,lav,smoothstep(.22,.56,f)),amb,smoothstep(.58,.92,f)*.72);",
+          " float e=clamp(glow*1.05+.06*length(a),0.,1.);",
+          " vec3 dk=vec3(.02,.012,.05)+neon*(glow*1.05+.06*length(a));",
+          " vec3 lt=mix(vec3(.93,.94,.97),neon*.62+.20,e*.58);",
           " vec3 col=mix(dk,lt,uTheme);",
-          " col+=cy*ring*.55+mag*abs(uPinch)*exp(-r2*4.)*.45;",
+          " col+=amb*ring*.42+vio*abs(uPinch)*exp(-r2*4.)*.42;",
           " col*=1.-.09*vig;",
           " gl_FragColor=vec4(col*(1.-uFade),1.);}",
         ].join("\n"),
@@ -86,7 +86,7 @@
   var key = new THREE.DirectionalLight(0xffffff, 1.15);
   key.position.set(3, 4, 5);
   scene.add(key);
-  var rim = new THREE.DirectionalLight(0x9cb4ff, 0.65);
+  var rim = new THREE.DirectionalLight(0xd2caf0, 0.65);
   rim.position.set(-4, -2, -3);
   scene.add(rim);
 
@@ -120,10 +120,10 @@
   function buildFieldnotes() {
     // Optical field lens + compass rings + inner glowing bio-core
     var g = new THREE.Group();
-    var body = new THREE.Mesh(new THREE.TorusKnotGeometry(0.68, 0.21, 140, 20), mkMat(0x9ad0ff));
+    var body = new THREE.Mesh(new THREE.TorusKnotGeometry(0.68, 0.21, 140, 20), mkMat(0xc8c0e6));
     var ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.032, 16, 64), mkMat(0xfd400c, { metalness: 0.45 }));
     ring1.rotation.x = Math.PI / 2.4;
-    var ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.28, 0.022, 12, 64), mkMat(0xc3a3ff, { roughness: 0.25 }));
+    var ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.28, 0.022, 12, 64), mkMat(0xb078ff, { roughness: 0.25 }));
     ring2.rotation.y = Math.PI / 3;
     g.add(body, ring1, ring2);
     return { mesh: g, r0: 1.32 };
@@ -132,7 +132,7 @@
   function buildDonutLab() {
     // Dual-ring parametric ASCII torus with wireframe shell
     var g = new THREE.Group();
-    var solid = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.33, 28, 72), mkMat(0xff7ad9, { roughness: 0.28 }));
+    var solid = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.33, 28, 72), mkMat(0xb078ff, { roughness: 0.28 }));
     var wire = new THREE.Mesh(
       new THREE.TorusGeometry(0.84, 0.345, 14, 30),
       new THREE.MeshBasicMaterial({ color: 0xf2f0ff, wireframe: true, transparent: true, opacity: 0.25 }),
@@ -151,11 +151,11 @@
       var r = Math.sin(t * Math.PI) * Math.pow(1 - t, 0.62) * 0.88;
       pts.push(new THREE.Vector2(Math.max(0.002, r), y));
     }
-    var drop = new THREE.Mesh(new THREE.LatheGeometry(pts, 48), mkMat(0x7dffe6, { roughness: 0.14, metalness: 0.35 }));
-    var ripple = new THREE.Mesh(new THREE.TorusGeometry(1.06, 0.03, 12, 64), mkMat(0x9ad0ff));
+    var drop = new THREE.Mesh(new THREE.LatheGeometry(pts, 48), mkMat(0xd2caf0, { roughness: 0.14, metalness: 0.38 }));
+    var ripple = new THREE.Mesh(new THREE.TorusGeometry(1.06, 0.03, 12, 64), mkMat(0xb078ff));
     ripple.rotation.x = Math.PI / 2;
     ripple.position.y = -0.68;
-    var ripple2 = new THREE.Mesh(new THREE.TorusGeometry(1.28, 0.018, 10, 64), mkMat(0xc3a3ff));
+    var ripple2 = new THREE.Mesh(new THREE.TorusGeometry(1.28, 0.018, 10, 64), mkMat(0xfd400c));
     ripple2.rotation.x = Math.PI / 2;
     ripple2.position.y = -0.7;
     g.add(drop, ripple, ripple2);
@@ -173,9 +173,9 @@
     b1.position.set(-0.04, 0.44, 0.12);
     var b2 = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.14, 0.06), mkMat(0xb078ff, { roughness: 0.3 }));
     b2.position.set(0.08, 0.12, 0.16);
-    var b3 = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.16, 0.06), mkMat(0x7dffe6, { roughness: 0.25 }));
+    var b3 = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.16, 0.06), mkMat(0xd2caf0, { roughness: 0.25 }));
     b3.position.set(-0.02, -0.2, 0.2);
-    var b4 = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.1, 0.05), mkMat(0x9ad0ff, { roughness: 0.35 }));
+    var b4 = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.1, 0.05), mkMat(0xa99fd0, { roughness: 0.35 }));
     b4.position.set(-0.18, -0.5, 0.14);
     g.add(frame, b1, b2, b3, b4);
     g.rotation.y = -0.3;

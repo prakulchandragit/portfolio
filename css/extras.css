@@ -21,11 +21,11 @@ main section {
     padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px));
   }
   #work footer p {
-    font-size: 11px;
+    font-size: var(--text-xs);
     line-height: 1.4;
   }
   .panel.m {
-    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
     padding: 14px 16px;
   }
   .panel.m h2 {
@@ -53,7 +53,7 @@ main section {
     min-height: 36px;
     display: inline-flex;
     align-items: center;
-    font-size: 10.5px;
+    font-size: var(--text-xs);
   }
 }
 
@@ -80,13 +80,13 @@ header nav.links a {
 /* ---------- Crisp readable hero bottom hint pills ---------- */
 #work footer p {
   padding: 5px 11px;
-  border-radius: 999px;
+  border-radius: var(--r-control);
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(5, 3, 13, 0.62);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: var(--fg);
-  font-size: 11.5px;
+  font-size: var(--text-xs);
 }
 :root[data-theme="light"] #work footer p {
   background: rgba(255, 255, 255, 0.78);
@@ -104,14 +104,14 @@ header nav.links a {
   align-items: center;
   gap: 10px;
   padding: 6px 12px;
-  border-radius: 999px;
+  border-radius: var(--r-control);
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(5, 3, 13, 0.56);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--fg);
   pointer-events: none;
@@ -132,7 +132,7 @@ header nav.links a {
     top: calc(114px + env(safe-area-inset-top, 0px));
     left: 50%;
     transform: translateX(-50%);
-    font-size: 9.5px;
+    font-size: var(--text-xs);
     white-space: nowrap;
   }
 }
@@ -150,7 +150,7 @@ header nav.links a {
   justify-content: center;
   gap: 10px 14px;
   padding: 10px 16px;
-  border-radius: 999px;
+  border-radius: var(--r-control);
   border: 1px solid rgba(176, 120, 255, 0.45);
   background: rgba(5, 3, 13, 0.88);
   backdrop-filter: blur(14px);
@@ -184,13 +184,13 @@ header nav.links a {
 }
 #zb-actions a,
 #zb-actions button {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   text-decoration: none;
   padding: 7px 13px;
-  border-radius: 999px;
+  border-radius: var(--r-control);
   border: 1px solid rgba(169, 159, 208, 0.4);
   background: none;
   color: var(--fg);
@@ -244,9 +244,9 @@ header nav.links a {
   background: none;
 }
 .hero-rail .hr-num {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
   opacity: 0;
   transform: translateX(4px);
   transition: opacity 0.25s, transform 0.25s;
@@ -293,12 +293,12 @@ header nav.links a {
   gap: 8px;
 }
 .photo-filters button {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   padding: 8px 14px;
-  border-radius: 999px;
+  border-radius: var(--r-control);
   border: 1px solid rgba(169, 159, 208, 0.34);
   background: rgba(20, 16, 38, 0.48);
   color: var(--dim);
@@ -307,7 +307,7 @@ header nav.links a {
 }
 .photo-filters button:hover,
 .photo-filters button:focus-visible {
-  border-color: var(--violet);
+  border-color: var(--accent);
   color: var(--fg);
   background: rgba(176, 120, 255, 0.14);
 }
@@ -329,7 +329,7 @@ header nav.links a {
 /* ---------- Interactive gallery card hover ---------- */
 .ph.has {
   cursor: zoom-in;
-  border-radius: 10px;
+  border-radius: var(--r-control);
 }
 .ph.has img {
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
@@ -339,8 +339,8 @@ header nav.links a {
   transform: scale(1.045);
 }
 .card p {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--dim);
@@ -355,9 +355,9 @@ header nav.links a {
 .post-tag {
   display: inline-block;
   width: fit-content;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ascii-text);
   font-weight: 600;
@@ -366,15 +366,15 @@ header nav.links a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--fg);
   padding: 9px 16px;
-  border-radius: 999px;
-  border: 1px dashed rgba(169, 159, 208, 0.45);
+  border-radius: var(--r-control);
+  border: 1px solid var(--border-strong);
   background: none;
   cursor: pointer;
   transition: background 0.25s, border-color 0.25s, transform 0.25s;
@@ -412,13 +412,13 @@ header nav.links a {
 }
 .log-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 336px;
+  grid-template-columns: minmax(0, 1fr) 340px;
   gap: 18px;
   align-items: stretch;
 }
 .deck-shell {
   position: relative;
-  border-radius: 24px;
+  border-radius: var(--r-card);
   border: 1px solid rgba(255, 255, 255, 0.11);
   background: rgba(12, 9, 26, 0.7);
   overflow: hidden;
@@ -430,7 +430,7 @@ header nav.links a {
   outline: none;
 }
 .deck-shell:focus-visible {
-  border-color: var(--violet);
+  border-color: var(--accent);
 }
 :root[data-theme="light"] .deck-shell {
   background: rgba(255, 255, 255, 0.72);
@@ -459,7 +459,7 @@ header nav.links a {
   width: clamp(148px, 13vw, 180px);
   aspect-ratio: 2 / 3;
   margin: 0;
-  border-radius: 14px;
+  border-radius: var(--r-card);
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: #0d0a1c;
@@ -476,10 +476,7 @@ header nav.links a {
 }
 .deck-card.is-center {
   border-color: rgba(253, 64, 12, 0.72);
-  box-shadow:
-    0 26px 64px rgba(0, 0, 0, 0.62),
-    0 0 32px rgba(176, 120, 255, 0.28),
-    0 0 16px rgba(253, 64, 12, 0.22);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.54);
 }
 .deck-card img {
   position: relative;
@@ -533,15 +530,15 @@ header nav.links a {
   gap: 4px;
 }
 .deck-info h3 {
-  font-size: clamp(18px, 2vw, 23px);
+  font-size: var(--text-lg);
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.2;
   color: var(--fg);
 }
 .deck-info p {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 10.5px;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--dim);
@@ -570,14 +567,14 @@ header nav.links a {
   justify-content: center;
   flex-wrap: wrap;
   gap: 4px 12px;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--dim);
 }
 .deck-scrub-meta a {
-  font-size: 10px;
+  font-size: var(--text-xs);
   color: var(--ascii-text);
   text-decoration: none;
   white-space: nowrap;
@@ -590,12 +587,12 @@ header nav.links a {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 9px;
-  letter-spacing: 0.12em;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   padding: 3px 9px;
-  border-radius: 999px;
+  border-radius: var(--r-control);
   border: 1px solid rgba(169, 159, 208, 0.38);
   background: rgba(20, 16, 38, 0.65);
   color: var(--dim);
@@ -618,13 +615,13 @@ header nav.links a {
   box-shadow: 0 0 8px var(--ascii);
 }
 .poster-badge.is-upcoming {
-  border-color: rgba(176, 120, 255, 0.68);
-  color: var(--violet);
+  border-color: var(--border-strong);
+  color: var(--dim);
 }
 
 /* ---------- Live Steam Telemetry Rail ---------- */
 .steam-rail {
-  border-radius: 24px;
+  border-radius: var(--r-card);
   border: 1px solid rgba(255, 255, 255, 0.11);
   background: rgba(12, 9, 26, 0.72);
   padding: 18px 20px;
@@ -645,14 +642,14 @@ header nav.links a {
   justify-content: space-between;
   gap: 10px;
   padding-bottom: 12px;
-  border-bottom: 1px dashed rgba(169, 159, 208, 0.26);
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 :root[data-theme="light"] .sr-head {
-  border-bottom-color: rgba(40, 30, 100, 0.16);
+  border-bottom-color: var(--border);
 }
 .sr-signal {
   display: inline-flex;
@@ -668,8 +665,7 @@ header nav.links a {
   background: var(--dim);
 }
 .sr-signal.is-online i {
-  background: var(--violet);
-  box-shadow: 0 0 8px var(--violet);
+  background: var(--dim);
 }
 .sr-signal.is-ingame {
   color: var(--ascii-text);
@@ -698,7 +694,7 @@ a.sr-meta:focus-visible {
 .sr-avatar {
   width: 38px;
   height: 38px;
-  border-radius: 10px;
+  border-radius: var(--r-control);
   object-fit: cover;
   border: 1px solid rgba(255, 255, 255, 0.16);
   flex-shrink: 0;
@@ -707,7 +703,7 @@ a.sr-meta:focus-visible {
   border-color: rgba(40, 30, 100, 0.18);
 }
 .sr-name {
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 600;
   color: var(--fg);
   line-height: 1.2;
@@ -716,8 +712,8 @@ a.sr-meta:focus-visible {
   text-overflow: ellipsis;
 }
 .sr-sub {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 10px;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--dim);
@@ -725,7 +721,7 @@ a.sr-meta:focus-visible {
 }
 .sr-now {
   display: block;
-  border-radius: 14px;
+  border-radius: var(--r-card);
   overflow: hidden;
   border: 1px solid rgba(253, 64, 12, 0.42);
   background: rgba(253, 64, 12, 0.06);
@@ -751,25 +747,25 @@ a.sr-meta:focus-visible {
   padding: 10px 12px;
 }
 .sr-now-kicker {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 9.5px;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ascii-text);
   margin-bottom: 3px;
 }
 .sr-now-title {
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 600;
   color: var(--fg);
   line-height: 1.25;
 }
 .sr-idle {
   padding: 11px 12px;
-  border-radius: 12px;
-  border: 1px dashed rgba(169, 159, 208, 0.3);
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 10px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--border);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--dim);
@@ -782,9 +778,9 @@ a.sr-meta:focus-visible {
   min-height: 0;
 }
 .sr-recent-lbl {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 9.5px;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--dim);
   margin-bottom: 8px;
@@ -799,13 +795,13 @@ a.sr-meta:focus-visible {
   align-items: center;
   gap: 10px;
   padding: 8px 0;
-  border-top: 1px dashed rgba(169, 159, 208, 0.22);
+  border-top: 1px solid var(--border);
   text-decoration: none;
   color: inherit;
   transition: transform 0.2s, color 0.2s;
 }
 :root[data-theme="light"] .sr-row {
-  border-top-color: rgba(40, 30, 100, 0.14);
+  border-top-color: var(--border);
 }
 .sr-row:hover {
   transform: translateX(3px);
@@ -815,28 +811,28 @@ a.sr-meta:focus-visible {
   width: 58px;
   height: 27px;
   object-fit: cover;
-  border-radius: 5px;
+  border-radius: var(--r-control);
   display: block;
 }
 .sr-row-name {
-  font-size: 12.5px;
+  font-size: var(--text-xs);
   font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .sr-row-hrs {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 10px;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
   letter-spacing: 0.06em;
   color: var(--dim);
   white-space: nowrap;
 }
 .sr-note {
   padding: 14px;
-  border-radius: 12px;
-  border: 1px dashed rgba(169, 159, 208, 0.32);
-  font-size: 12.5px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--border);
+  font-size: var(--text-xs);
   line-height: 1.6;
   color: var(--dim);
   margin: auto 0;
@@ -845,11 +841,11 @@ a.sr-meta:focus-visible {
   color: var(--fg);
 }
 .sr-note code {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.88em;
   padding: 1px 5px;
-  border-radius: 5px;
-  background: rgba(176, 120, 255, 0.16);
+  border-radius: var(--r-control);
+  background: color-mix(in srgb, var(--glow) 16%, transparent);
   color: var(--fg);
 }
 @media (max-width: 960px) {
@@ -868,10 +864,10 @@ a.sr-meta:focus-visible {
     width: 152px;
   }
   .deck-scrub-meta {
-    font-size: 9.5px;
+    font-size: var(--text-xs);
   }
   .deck-scrub-meta a {
-    font-size: 9.5px;
+    font-size: var(--text-xs);
   }
 }
 
@@ -904,7 +900,7 @@ a.sr-meta:focus-visible {
   gap: clamp(20px, 4vw, 48px);
   align-items: center;
   padding: clamp(24px, 4vw, 42px);
-  border-radius: 22px;
+  border-radius: var(--r-card);
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(18, 15, 32, 0.68);
   backdrop-filter: blur(14px) saturate(1.4);
@@ -920,13 +916,13 @@ a.sr-meta:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--dim);
   padding: 6px 12px;
-  border-radius: 999px;
+  border-radius: var(--r-control);
   border: 1px solid rgba(169, 159, 208, 0.34);
   margin-bottom: 16px;
 }
@@ -938,7 +934,7 @@ a.sr-meta:focus-visible {
   box-shadow: 0 0 10px var(--ascii);
 }
 .contact-card h3 {
-  font-size: clamp(22px, 3vw, 34px);
+  font-size: var(--text-xl);
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.22;
@@ -946,7 +942,7 @@ a.sr-meta:focus-visible {
   margin-bottom: 10px;
 }
 .contact-card p {
-  font-size: 15px;
+  font-size: var(--text-base);
   line-height: 1.65;
   color: var(--dim);
   max-width: 54ch;
@@ -957,52 +953,7 @@ a.sr-meta:focus-visible {
   gap: 12px;
   justify-content: flex-end;
 }
-.btn-solid,
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  white-space: nowrap;
-  text-decoration: none;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-weight: 600;
-  padding: 13px 20px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: transform 0.25s, box-shadow 0.25s, background 0.25s, border-color 0.25s;
-}
-.btn-solid {
-  border: 1px solid transparent;
-  background: var(--ascii);
-  color: var(--btn-ink);
-  box-shadow: 0 10px 26px rgba(253, 64, 12, 0.28);
-}
-:root[data-theme="light"] .btn-solid {
-  background: #c42d05; /* 5.35:1 white text contrast */
-  color: #ffffff;
-}
-.btn-solid:hover,
-.btn-solid:focus-visible {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 32px rgba(253, 64, 12, 0.42);
-}
-.btn-ghost {
-  border: 1px solid rgba(169, 159, 208, 0.44);
-  background: none;
-  color: var(--fg);
-}
-.btn-ghost:hover,
-.btn-ghost:focus-visible {
-  background: rgba(176, 120, 255, 0.14);
-  border-color: rgba(176, 120, 255, 0.7);
-  transform: translateY(-2px);
-}
-:root[data-theme="light"] .btn-ghost {
-  border-color: rgba(40, 30, 100, 0.28);
-}
+
 .contact-card.contact-grid {
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   align-items: start;
@@ -1018,14 +969,14 @@ a.sr-meta:focus-visible {
   margin-top: 20px;
 }
 .social-row a {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--dim);
   padding: 7px 13px;
-  border-radius: 999px;
+  border-radius: var(--r-control);
   border: 1px solid rgba(169, 159, 208, 0.3);
   background: rgba(5, 3, 13, 0.35);
   transition: color 0.2s, border-color 0.2s, background 0.2s, transform 0.2s;
@@ -1053,9 +1004,9 @@ a.sr-meta:focus-visible {
   gap: 6px;
 }
 .contact-form label span {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--dim);
 }
@@ -1063,12 +1014,12 @@ a.sr-meta:focus-visible {
 .contact-form textarea {
   width: 100%;
   padding: 11px 13px;
-  border-radius: 10px;
+  border-radius: var(--r-control);
   border: 1px solid rgba(169, 159, 208, 0.28);
   background: rgba(5, 3, 13, 0.62);
   color: var(--fg);
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--text-base);
   line-height: 1.5;
   resize: vertical;
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -1113,9 +1064,9 @@ a.sr-meta:focus-visible {
 }
 .foot-links a,
 .foot-top {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--dim);
@@ -1184,7 +1135,7 @@ body.modal-open {
   width: auto;
   height: auto;
   object-fit: contain;
-  border-radius: 14px;
+  border-radius: var(--r-card);
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
   background: rgba(12, 9, 28, 0.6);
@@ -1202,9 +1153,9 @@ body.modal-open {
   justify-content: space-between;
   width: min(88vw, 1080px);
   gap: 16px;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--dim);
 }
@@ -1213,14 +1164,14 @@ body.modal-open {
   width: 42px;
   height: 42px;
   padding: 0;
-  border-radius: 50%;
+  border-radius: var(--r-control);
   border: 1px solid rgba(255, 255, 255, 0.22);
   background: rgba(20, 16, 40, 0.74);
   color: var(--fg);
   display: grid;
   place-items: center;
   cursor: pointer;
-  font-size: 18px;
+  font-size: var(--text-lg);
   transition: background 0.2s, border-color 0.2s, transform 0.2s;
 }
 :root[data-theme="light"] .lb-nav,
@@ -1310,7 +1261,7 @@ body.modal-open {
   .reader-card {
     padding: 22px 18px;
     max-height: 84vh;
-    border-radius: 18px;
+    border-radius: var(--r-card);
   }
   .modal-close {
     top: 14px;
@@ -1325,7 +1276,7 @@ body.modal-open {
   max-height: 86vh;
   overflow-y: auto;
   padding: clamp(24px, 4vw, 44px);
-  border-radius: 22px;
+  border-radius: var(--r-card);
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(14, 10, 28, 0.95);
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
@@ -1340,9 +1291,9 @@ body.modal-open {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 16px;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--dim);
   margin-bottom: 14px;
@@ -1352,7 +1303,7 @@ body.modal-open {
   font-weight: 600;
 }
 .reader-card h2 {
-  font-size: clamp(24px, 3.6vw, 38px);
+  font-size: var(--text-xl);
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.18;
@@ -1360,14 +1311,14 @@ body.modal-open {
   margin-bottom: 20px;
 }
 .reader-body p {
-  font-size: 15.5px;
+  font-size: var(--text-base);
   line-height: 1.76;
   color: var(--fg);
   opacity: 0.92;
   margin-bottom: 16px;
 }
 .reader-body h3 {
-  font-size: 18px;
+  font-size: var(--text-lg);
   font-weight: 600;
   letter-spacing: -0.015em;
   color: var(--fg);
@@ -1376,12 +1327,12 @@ body.modal-open {
 .reader-body pre {
   margin: 14px 0 20px;
   padding: 16px 18px;
-  border-radius: 12px;
+  border-radius: var(--r-control);
   overflow-x: auto;
   border: 1px solid rgba(169, 159, 208, 0.25);
   background: rgba(5, 3, 13, 0.78);
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 12.5px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
   line-height: 1.6;
   color: #e6e2ff;
 }
@@ -1391,11 +1342,11 @@ body.modal-open {
   color: #1c173d;
 }
 .reader-body code {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.9em;
   padding: 2px 6px;
-  border-radius: 6px;
-  background: rgba(176, 120, 255, 0.16);
+  border-radius: var(--r-control);
+  background: color-mix(in srgb, var(--glow) 16%, transparent);
 }
 .reader-body pre code {
   padding: 0;
@@ -1407,7 +1358,7 @@ body.modal-open {
   opacity: 0.92;
 }
 .reader-body li {
-  font-size: 15px;
+  font-size: var(--text-base);
   line-height: 1.72;
   margin-bottom: 6px;
 }
@@ -1419,27 +1370,27 @@ body.modal-open {
 }
 .cs-stat {
   padding: 12px 14px;
-  border-radius: 12px;
-  border: 1px dashed rgba(169, 159, 208, 0.32);
+  border-radius: var(--r-control);
+  border: 1px solid var(--border);
 }
 .cs-stat span {
   display: block;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--dim);
   margin-bottom: 4px;
 }
 .cs-stat strong {
-  font-size: 13.5px;
+  font-size: var(--text-xs);
   color: var(--fg);
 }
 .cs-todo {
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: var(--r-control);
   border: 1px dashed var(--ascii);
-  font-size: 13.5px;
+  font-size: var(--text-xs);
   line-height: 1.6;
   color: var(--dim);
   margin-top: 18px;
@@ -1449,11 +1400,11 @@ body.modal-open {
 .donut-out {
   margin: 8px 0 20px;
   padding: 18px 12px;
-  border-radius: 14px;
-  border: 1px dashed rgba(169, 159, 208, 0.32);
+  border-radius: var(--r-card);
+  border: 1px solid var(--border);
   background: rgba(5, 3, 13, 0.85);
   color: var(--ascii);
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: clamp(7px, 1.4vw, 11.5px);
   line-height: 1.15;
   text-align: center;
@@ -1462,7 +1413,7 @@ body.modal-open {
 }
 :root[data-theme="light"] .donut-out {
   background: rgba(238, 240, 248, 0.9);
-  color: #b82904;
+  color: var(--accent-text);
 }
 .donut-controls {
   display: grid;
@@ -1474,9 +1425,9 @@ body.modal-open {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--dim);
 }
@@ -1490,8 +1441,8 @@ body.modal-open {
   border: 1px solid rgba(169, 159, 208, 0.38);
   background: rgba(18, 14, 34, 0.8);
   color: var(--fg);
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 12px;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
 }
 :root[data-theme="light"] .donut-controls select {
   background: #ffffff;
@@ -1518,8 +1469,8 @@ body.modal-open {
   width: 40px;
   height: 40px;
   margin: -20px 0 0 -20px;
-  border-color: var(--violet);
-  background: rgba(176, 120, 255, 0.08);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
   #opt-cursor {

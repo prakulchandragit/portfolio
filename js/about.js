@@ -3,12 +3,10 @@
     cv = document.getElementById("evac"),
     stage = cv ? cv.parentNode : null,
     tagsEl = document.getElementById("tags"),
-    tele = document.getElementById("tele"),
-    mode = document.getElementById("mode");
+    tele = document.getElementById("tele");
   if (!sec || !cv || !stage) return;
 
   var visible = false,
-    pattern = 0,
     curTheme = document.documentElement.dataset.theme === "light" ? "light" : "dark",
     yaw = 0,
     energy = 0,
@@ -63,7 +61,7 @@
     var m = new THREE.Mesh(
       new THREE.RingGeometry(rad, rad + 0.036, 6),
       new THREE.MeshBasicMaterial({
-        color: k === 1 ? 0xfd400c : k === 2 ? 0x5a8cff : 0xb078ff,
+        color: k === 1 ? 0xfd400c : k === 2 ? 0xd2caf0 : 0xb078ff,
         side: THREE.DoubleSide,
         transparent: true,
         opacity: 0.85,
@@ -121,37 +119,21 @@
     });
   }
 
-  // Palette matches the rest of the portfolio in both dark & light themes
+  // Palette matches the rest of the portfolio in both dark & light themes (no blue)
   function applyColors() {
     var light = curTheme === "light";
-    var accent = light ? 0xe5380a : 0xfd400c;
+    var accent = light ? 0xc42d05 : 0xfd400c;
     var violet = light ? 0x6a42e8 : 0xb078ff;
-    var blue = light ? 0x3a6cff : 0x5a8cff;
+    var neutral = light ? 0x4c4678 : 0xd2caf0;
 
-    if (pattern === 0) {
-      edges.material.color.setHex(violet);
-      body.material.color.setHex(light ? 0x6a42e8 : 0x7a4cff);
-      body.material.opacity = light ? 0.1 : 0.15;
-      core.material.color.setHex(accent);
-      rings[0].material.color.setHex(violet);
-      rings[1].material.color.setHex(accent);
-      rings[2].material.color.setHex(blue);
-    } else {
-      edges.material.color.setHex(accent);
-      body.material.color.setHex(accent);
-      body.material.opacity = light ? 0.08 : 0.12;
-      core.material.color.setHex(blue);
-      rings[0].material.color.setHex(accent);
-      rings[1].material.color.setHex(blue);
-      rings[2].material.color.setHex(violet);
-    }
+    edges.material.color.setHex(violet);
+    body.material.color.setHex(violet);
+    body.material.opacity = light ? 0.1 : 0.15;
+    core.material.color.setHex(accent);
+    rings[0].material.color.setHex(violet);
+    rings[1].material.color.setHex(accent);
+    rings[2].material.color.setHex(neutral);
     if (visible) r.render(scene, cam);
-  }
-
-  function setPattern(p) {
-    pattern = p;
-    if (mode) mode.classList.toggle("on", !!p);
-    applyColors();
   }
 
   window.__aboutTheme = function (next) {
@@ -159,14 +141,7 @@
     applyColors();
   };
 
-  if (mode) {
-    mode.addEventListener("click", function () {
-      setPattern(1 - pattern);
-      pulse = 1;
-    });
-  }
   cv.addEventListener("click", function () {
-    setPattern(1 - pattern);
     pulse = 1;
   });
 
@@ -247,9 +222,7 @@
             Math.round(spin * 57.2958) +
             "\u00b0/s</span><span>DET " +
             ("0" + (a + 1)) +
-            "/06</span><span>" +
-            (pattern ? "PATTERN ORANGE" : "PATTERN VIOLET") +
-            "</span>";
+            "/06</span>";
         }
       }
     }
