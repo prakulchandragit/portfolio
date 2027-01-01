@@ -1,55 +1,92 @@
 (function () {
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches,
     cars = [],
-    hero = document.getElementById("work"),
     q = false;
   var sp = [0.1, -0.05, 0.14, -0.08];
 
-  // Real dimensions & orientation metadata (no invented locations or camera EXIF)
-  var ALBUM_META = [
-    ["1.webp", 1400, 2100], ["2.webp", 1650, 2200], ["3.webp", 1424, 2200],
-    ["4.webp", 1424, 2200], ["5.webp", 1080, 1350], ["6.webp", 1424, 2200],
-    ["7.webp", 1424, 2200], ["8.webp", 1424, 2200], ["9.webp", 1424, 2200],
-  ].map(function (it, i) {
-    return {
-      src: "images/album/" + it[0],
-      w: it[1],
-      h: it[2],
-      orient: it[2] > it[1] ? "portrait" : "landscape",
-      caption: "Album \u00b7 " + String(i + 1).padStart(2, "0"),
-      meta: it[1] + "\u00d7" + it[2],
-    };
-  });
+  // Merged gallery: all 31 photography images + all 9 album images = 40 total (zero lost).
+  // Real orientation metadata only — no invented locations or camera EXIF, no pixel dimensions shown.
+  var RAW_PHOTOS = [
+    ["images/photography/2.webp", 2200, 1467, "s1"],
+    ["images/photography/3.webp", 2200, 1467, "s1"],
+    ["images/photography/4.webp", 2200, 1467, "s1"],
+    ["images/photography/5.webp", 2200, 1466, "s1"],
+    ["images/photography/6.webp", 2200, 1467, "s1"],
+    ["images/photography/7.webp", 2200, 1467, "s1"],
+    ["images/photography/8.webp", 2200, 1467, "s1"],
+    ["images/photography/9.webp", 2200, 1467, "s1"],
+    ["images/photography/10.webp", 2200, 1238, "s1"],
+    ["images/photography/11.webp", 2200, 1467, "s1"],
+    ["images/photography/12.webp", 2200, 1467, "s1"],
+    ["images/photography/13.webp", 2200, 1467, "s1"],
+    ["images/photography/14.webp", 2400, 1600, "s2"],
+    ["images/photography/15.webp", 1600, 2400, "s2"],
+    ["images/photography/16.webp", 1600, 2400, "s2"],
+    ["images/photography/17.webp", 1600, 2400, "s2"],
+    ["images/photography/18.webp", 1600, 2400, "s2"],
+    ["images/photography/19.webp", 1485, 2227, "s2"],
+    ["images/photography/20.webp", 1600, 2400, "s2"],
+    ["images/photography/21.webp", 1600, 2400, "s2"],
+    ["images/photography/22.webp", 1600, 2400, "s2"],
+    ["images/photography/23.webp", 1600, 2400, "s2"],
+    ["images/photography/24.webp", 1600, 2400, "s2"],
+    ["images/photography/25.webp", 1600, 2400, "s2"],
+    ["images/photography/26.webp", 2400, 1600, "s2"],
+    ["images/photography/27.webp", 2400, 1600, "s2"],
+    ["images/photography/28.webp", 1600, 2400, "s2"],
+    ["images/photography/29.webp", 1600, 2400, "s2"],
+    ["images/photography/30.webp", 1600, 2400, "s2"],
+    ["images/photography/31.webp", 1600, 2400, "s2"],
+    ["images/photography/32.webp", 1600, 2400, "s2"],
+    ["images/album/1.webp", 1400, 2100, "album"],
+    ["images/album/2.webp", 1650, 2200, "album"],
+    ["images/album/3.webp", 1424, 2200, "album"],
+    ["images/album/4.webp", 1424, 2200, "album"],
+    ["images/album/5.webp", 1080, 1350, "album"],
+    ["images/album/6.webp", 1424, 2200, "album"],
+    ["images/album/7.webp", 1424, 2200, "album"],
+    ["images/album/8.webp", 1424, 2200, "album"],
+    ["images/album/9.webp", 1424, 2200, "album"],
+  ];
 
-  var PHOTO_META = [
-    ["2.webp", 2200, 1467, "s1"], ["3.webp", 2200, 1467, "s1"], ["4.webp", 2200, 1467, "s1"],
-    ["5.webp", 2200, 1466, "s1"], ["6.webp", 2200, 1467, "s1"], ["7.webp", 2200, 1467, "s1"],
-    ["8.webp", 2200, 1467, "s1"], ["9.webp", 2200, 1467, "s1"], ["10.webp", 2200, 1238, "s1"],
-    ["11.webp", 2200, 1467, "s1"], ["12.webp", 2200, 1467, "s1"], ["13.webp", 2200, 1467, "s1"],
-    ["14.webp", 2400, 1600, "s2"], ["15.webp", 1600, 2400, "s2"], ["16.webp", 1600, 2400, "s2"],
-    ["17.webp", 1600, 2400, "s2"], ["18.webp", 1600, 2400, "s2"], ["19.webp", 1485, 2227, "s2"],
-    ["20.webp", 1600, 2400, "s2"], ["21.webp", 1600, 2400, "s2"], ["22.webp", 1600, 2400, "s2"],
-    ["23.webp", 1600, 2400, "s2"], ["24.webp", 1600, 2400, "s2"], ["25.webp", 1600, 2400, "s2"],
-    ["26.webp", 2400, 1600, "s2"], ["27.webp", 2400, 1600, "s2"], ["28.webp", 1600, 2400, "s2"],
-    ["29.webp", 1600, 2400, "s2"], ["30.webp", 1600, 2400, "s2"], ["31.webp", 1600, 2400, "s2"],
-    ["32.webp", 1600, 2400, "s2"],
-  ].map(function (it, i) {
+  var landCount = 0;
+  var portCount = 0;
+  var PHOTO_META = RAW_PHOTOS.map(function (it) {
+    var orient = it[2] > it[1] ? "portrait" : "landscape";
+    var alt =
+      orient === "portrait"
+        ? "Portrait photograph " + ++portCount + " by Prakul Chandra"
+        : "Landscape photograph " + ++landCount + " by Prakul Chandra";
     return {
-      src: "images/photography/" + it[0],
+      src: it[0],
       w: it[1],
       h: it[2],
       set: it[3],
-      orient: it[2] > it[1] ? "portrait" : "landscape",
-      caption: "Frame \u00b7 " + String(i + 1).padStart(2, "0"),
-      meta: (it[2] > it[1] ? "Portrait" : "Landscape") + " \u00b7 " + it[1] + "\u00d7" + it[2],
+      orient: orient,
+      alt: alt,
+      label: orient === "portrait" ? "Portrait" : "Landscape",
     };
   });
 
   var PHOTOS = {
-    album: ALBUM_META,
     photography: PHOTO_META,
   };
   window.__portfolioPhotos = PHOTOS;
+
+  // Keep filter button counts synced to real merged dataset
+  var filterBar = document.getElementById("photo-filters");
+  if (filterBar) {
+    var s2Count = PHOTO_META.filter(function (x) { return x.set === "s2"; }).length;
+    var counts = {
+      all: "All \u00b7 " + PHOTO_META.length,
+      landscape: "Landscape \u00b7 " + landCount,
+      portrait: "Portrait \u00b7 " + portCount,
+      s2: "Series 02 \u00b7 " + s2Count,
+    };
+    filterBar.querySelectorAll("button[data-filter]").forEach(function (b) {
+      if (counts[b.dataset.filter]) b.textContent = counts[b.dataset.filter];
+    });
+  }
 
   function renderCarousel(c, list) {
     var tr = c.tr,
@@ -74,7 +111,7 @@
           '" role="button" tabindex="' +
           (s ? -1 : 0) +
           '" aria-label="Open ' +
-          item.caption +
+          item.alt +
           '"><img src="' +
           item.src +
           '" width="' +
@@ -82,12 +119,8 @@
           '" height="' +
           item.h +
           '" alt="' +
-          item.caption +
-          ' (' +
-          item.orient +
-          ')" loading="lazy" decoding="async"></div><p>' +
-          item.caption +
-          "</p>";
+          item.alt +
+          '" loading="lazy" decoding="async"></div>';
         tr.appendChild(d);
         cards.push(d);
       }
@@ -181,7 +214,6 @@
         if (!c.activeLoop || c.cards.length <= c.n) return;
         var setW = c.cards[c.n].offsetLeft - c.cards[0].offsetLeft;
         if (setW <= 0) return;
-        // Start cleanly at the first card inside middle set (no sliver on mobile!)
         if (c.pos < 0) {
           c.pos = setW;
           c.tr.scrollLeft = setW;

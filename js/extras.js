@@ -109,9 +109,9 @@
     if (!lbList.length) return;
     var item = lbList[lbIdx];
     lbImg.src = item.src;
-    lbImg.alt = item.caption || "";
-    lbCap.textContent = item.caption || "";
-    if (lbMeta) lbMeta.textContent = item.meta || "";
+    lbImg.alt = item.alt || "";
+    lbCap.textContent = item.label || "";
+    if (lbMeta) lbMeta.textContent = "";
     lbCount.textContent =
       String(lbIdx + 1).padStart(2, "0") +
       " / " +

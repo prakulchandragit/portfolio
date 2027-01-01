@@ -401,7 +401,7 @@ header .tools .theme-btn:focus-visible {
   }
   header nav.links a {
     height: 100%;
-    padding: 0 4px;
+    padding: 0 2px;
     display: inline-flex;
     align-items: center;
   }
@@ -523,8 +523,9 @@ header nav.links a:focus-visible {
 }
 @media (max-width: 720px) {
   header nav.links a {
-    font-size: 10px;
-    letter-spacing: 0.06em;
+    font-size: 10.5px;
+    text-transform: none;
+    letter-spacing: 0;
   }
   header .brand {
     font-size: 11px;
@@ -537,7 +538,7 @@ header nav.links a:focus-visible {
   margin-top: clamp(36px, 5vw, 60px);
   padding: 24px 0 4px;
   border: 0;
-  border-top: 1px dashed rgba(169, 159, 208, 0.28);
+  border-top: 1px solid var(--border);
   border-radius: 0;
   background: none;
   -webkit-backdrop-filter: none;
@@ -560,7 +561,7 @@ header nav.links a:focus-visible {
 :root[data-theme="light"] .site-foot {
   background: none;
   border: 0;
-  border-top: 1px dashed rgba(40, 30, 100, 0.22);
+  border-top: 1px solid var(--border);
   box-shadow: none;
 }
 :root[data-theme="light"] .site-foot:hover {
