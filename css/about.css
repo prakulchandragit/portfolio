@@ -34,7 +34,7 @@
   position: absolute;
   inset: -12%;
   background: radial-gradient(
-    36% 42% at 22% 50%,
+    36% 42% at 27% 38%,
     var(--glow-about),
     transparent 70%
   );
@@ -43,7 +43,7 @@
 @media (max-width: 860px) {
   .about-bg::before {
     background: radial-gradient(
-      64% 32% at 50% 28%,
+      62% 30% at 50% 24%,
       var(--glow-about),
       transparent 72%
     );
@@ -60,30 +60,90 @@
   }
 }
 
+/* Header row: About Me + pattern toggle */
 .about-head {
   position: relative;
   z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
   margin-bottom: clamp(18px, 2.6vw, 28px);
 }
 .about-head .big {
   margin-bottom: 0;
 }
+.about-ctl {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(26, 26, 26, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--dim);
+}
+:root[data-theme="light"] .about-ctl {
+  background: rgba(255, 255, 255, 0.65);
+  border-color: rgba(40, 30, 100, 0.16);
+}
+.tgl {
+  width: 42px;
+  height: 20px;
+  padding: 0;
+  border-radius: 20px;
+  border: 1px solid rgba(169, 159, 208, 0.45);
+  background: rgba(5, 3, 13, 0.45);
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.25s, background 0.25s;
+}
+:root[data-theme="light"] .tgl {
+  background: rgba(40, 30, 100, 0.1);
+  border-color: rgba(40, 30, 100, 0.3);
+}
+.tgl i {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--violet);
+  box-shadow: 0 0 10px rgba(176, 120, 255, 0.65);
+  transition: transform 0.3s cubic-bezier(0.34, 1.35, 0.64, 1), background 0.3s, box-shadow 0.3s;
+}
+.tgl.on i {
+  transform: translateX(22px);
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(253, 64, 12, 0.7);
+}
+.tgl:hover,
+.tgl:focus-visible {
+  background: rgba(176, 120, 255, 0.14);
+  border-color: var(--violet);
+}
 
-/* Balanced two-column layout: portrait on left, bio + tech stack on right */
+/* Main two-column layout: photo & abstract 3D frame share exact same height */
 .about-grid {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(260px, 380px) minmax(0, 1fr);
-  gap: clamp(28px, 4.5vw, 64px);
-  align-items: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+  align-items: stretch;
 }
 
 /* Portrait frame */
 #about .photo {
   margin: 0;
-  aspect-ratio: 4/5;
+  aspect-ratio: 16/10;
   width: 100%;
+  height: 100%;
   border-radius: 18px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -102,20 +162,14 @@
   display: block;
 }
 
-/* Right column: bio + tech stack */
-.about-copy {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(24px, 3vw, 36px);
-  min-width: 0;
-}
+/* Bio sits cleanly under the photo frame, Tech Stack pairs beside it under the 3D stage */
 #about .left.about-bio {
   position: relative;
   min-width: 0;
-  max-width: 52ch;
+  max-width: none;
 }
 #about .left h3 {
-  font-size: clamp(22px, 2.2vw, 32px);
+  font-size: clamp(22px, 2.2vw, 34px);
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.25;
@@ -133,11 +187,6 @@
 .about-stack {
   position: relative;
   min-width: 0;
-  padding-top: clamp(20px, 2.6vw, 28px);
-  border-top: 1px solid rgba(169, 159, 208, 0.2);
-}
-:root[data-theme="light"] .about-stack {
-  border-top-color: rgba(40, 30, 100, 0.14);
 }
 .stack-groups {
   display: flex;
@@ -146,7 +195,7 @@
 }
 .stack-group {
   display: grid;
-  grid-template-columns: 128px minmax(0, 1fr);
+  grid-template-columns: 122px minmax(0, 1fr);
   align-items: start;
   gap: 8px 14px;
 }
@@ -188,13 +237,93 @@
   background: rgba(229, 56, 10, 0.08);
 }
 
+/* Right column: interactive 3D wireframe stage */
+.about-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: 18px;
+  border: 1px dashed rgba(169, 159, 208, 0.28);
+  background: rgba(5, 3, 13, 0.22);
+  overflow: hidden;
+}
+:root[data-theme="light"] .about-stage {
+  border-color: rgba(40, 30, 100, 0.22);
+  background: rgba(255, 255, 255, 0.35);
+}
+#evac {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  filter: drop-shadow(0 0 18px rgba(150, 90, 255, 0.36));
+}
+:root[data-theme="light"] #evac {
+  filter: drop-shadow(0 0 16px rgba(106, 66, 232, 0.22));
+}
+#tags {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tag {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-size: 10px !important;
+  color: rgba(210, 202, 240, 0.8);
+  pointer-events: none;
+  transition: color 0.3s, text-shadow 0.3s;
+}
+:root[data-theme="light"] .tag {
+  color: rgba(52, 44, 102, 0.86);
+}
+.tag.on {
+  color: var(--ascii-text);
+  text-shadow: 0 0 10px rgba(253, 64, 12, 0.45);
+}
+:root[data-theme="light"] .tag.on {
+  text-shadow: none;
+}
+#about .tele {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  color: rgba(210, 202, 240, 0.84);
+  font-size: 10px !important;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 22px;
+  pointer-events: none;
+}
+:root[data-theme="light"] #about .tele {
+  color: rgba(52, 44, 102, 0.88);
+}
+
 @media (max-width: 860px) {
   .about-grid {
     grid-template-columns: 1fr;
-    align-items: start;
   }
   #about .photo {
-    max-width: 380px;
+    height: auto;
+    order: 1;
+  }
+  #about .left.about-bio {
+    max-width: none;
+    order: 2;
+  }
+  .about-stack {
+    order: 3;
+  }
+  .about-stage {
+    aspect-ratio: 3/2;
+    height: auto;
+    min-height: 260px;
+    order: 4;
   }
   .stack-group {
     grid-template-columns: 1fr;
@@ -202,5 +331,23 @@
   }
   .stack-label {
     padding-top: 0;
+  }
+  .tag {
+    font-size: 9px !important;
+  }
+  .tgl::before {
+    content: "";
+    position: absolute;
+    inset: -11px -8px;
+  }
+}
+@media (max-width: 560px) {
+  #tags {
+    display: none;
+  }
+  #about .tele {
+    font-size: 9.5px !important;
+    gap: 6px 14px;
+    bottom: 12px;
   }
 }

@@ -941,7 +941,7 @@
           cShown = true;
           curEl.style.opacity = "1";
         }
-        var interactive = e.target.closest && e.target.closest("a, button, .ph.has");
+        var interactive = e.target.closest && e.target.closest("a, button, .ph.has, #evac");
         curEl.classList.toggle("hover", !!interactive);
       },
       { passive: true },

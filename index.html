@@ -62,8 +62,8 @@
     <title>Prakul Chandra — Frontend &amp; WebGL Developer</title>
     <link rel="stylesheet" href="css/base.css?v=17" />
     <link rel="stylesheet" href="css/sections.css?v=20" />
-    <link rel="stylesheet" href="css/about.css?v=18" />
-    <link rel="stylesheet" href="css/theme.css?v=19" />
+    <link rel="stylesheet" href="css/about.css?v=19" />
+    <link rel="stylesheet" href="css/theme.css?v=20" />
     <link rel="stylesheet" href="css/extras.css?v=34" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -139,6 +139,12 @@
         <div class="about-bg" aria-hidden="true"></div>
         <div class="about-head">
           <h2 class="big">About Me</h2>
+          <div class="about-ctl">
+            <span class="mono">Pattern</span>
+            <button id="mode" class="tgl" type="button" aria-label="Switch 3D pattern">
+              <i></i>
+            </button>
+          </div>
         </div>
         <div class="about-grid">
           <figure class="photo">
@@ -150,44 +156,47 @@
               onerror="this.style.display = 'none'"
             />
           </figure>
-          <div class="about-copy">
-            <div class="left about-bio">
-              <h3>Frontend Developer</h3>
-              <p>
-                I build interactive 3D interfaces for the web, and offline AI tools.
-              </p>
-            </div>
-            <div class="about-stack" aria-label="Tech stack">
-              <div class="stack-groups">
-                <div class="stack-group">
-                  <span class="stack-label mono">Frontend</span>
-                  <ul class="stack-list">
-                    <li>HTML</li>
-                    <li>CSS</li>
-                    <li>JavaScript</li>
-                    <li>React</li>
-                    <li>Vite</li>
-                  </ul>
-                </div>
-                <div class="stack-group">
-                  <span class="stack-label mono">3D &amp; Graphics</span>
-                  <ul class="stack-list">
-                    <li>Three.js</li>
-                    <li>WebGL</li>
-                    <li>GLSL</li>
-                    <li>Canvas</li>
-                    <li>SVG Filters</li>
-                  </ul>
-                </div>
-                <div class="stack-group">
-                  <span class="stack-label mono">Local AI &amp; Tools</span>
-                  <ul class="stack-list">
-                    <li>Ollama</li>
-                    <li>Gemma 4</li>
-                    <li>Git</li>
-                    <li>GitHub</li>
-                  </ul>
-                </div>
+          <div class="about-stage">
+            <canvas id="evac"></canvas>
+            <div id="tags" aria-hidden="true"></div>
+            <div id="tele" class="mono tele"></div>
+          </div>
+          <div class="left about-bio">
+            <h3>Frontend Developer</h3>
+            <p>
+              I build interactive 3D interfaces for the web, and offline AI tools.
+            </p>
+          </div>
+          <div class="about-stack" aria-label="Tech stack">
+            <div class="stack-groups">
+              <div class="stack-group">
+                <span class="stack-label mono">Frontend</span>
+                <ul class="stack-list">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                  <li>React</li>
+                  <li>Vite</li>
+                </ul>
+              </div>
+              <div class="stack-group">
+                <span class="stack-label mono">3D &amp; Graphics</span>
+                <ul class="stack-list">
+                  <li>Three.js</li>
+                  <li>WebGL</li>
+                  <li>GLSL</li>
+                  <li>Canvas</li>
+                  <li>SVG Filters</li>
+                </ul>
+              </div>
+              <div class="stack-group">
+                <span class="stack-label mono">Local AI &amp; Tools</span>
+                <ul class="stack-list">
+                  <li>Ollama</li>
+                  <li>Gemma 4</li>
+                  <li>Git</li>
+                  <li>GitHub</li>
+                </ul>
               </div>
             </div>
           </div>
@@ -519,8 +528,9 @@
     ></script>
     <script src="js/hero.js?v=21"></script>
     <script src="js/sections.js?v=16"></script>
-    <script src="js/theme.js?v=17"></script>
+    <script src="js/about.js?v=17"></script>
+    <script src="js/theme.js?v=18"></script>
     <script src="js/smooth.js?v=16"></script>
-    <script src="js/extras.js?v=34"></script>
+    <script src="js/extras.js?v=35"></script>
   </body>
 </html>
