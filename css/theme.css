@@ -402,97 +402,16 @@ header .tools .theme-btn:focus-visible {
   }
 }
 
-/* ---------- Glowing edges on hover (follows the cursor) ---------- */
+/* ---------- Nav link interactions ---------- */
 header .brand,
 header nav.links,
 header .tools {
   position: relative;
-  transition:
-    box-shadow 0.35s,
-    border-color 0.35s;
+  transition: border-color 0.2s;
 }
-header .brand::before,
-header nav.links::before,
-header .tools::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 1.5px;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.35s;
-  background: radial-gradient(
-    190px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(176, 120, 255, 1),
-    rgba(90, 140, 255, 0.55) 40%,
-    transparent 72%
-  );
-  /* keep only the 1.5px edge of the gradient */
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-}
-header .brand:hover::before,
-header nav.links:hover::before,
-header .tools:hover::before,
-header .brand:focus-within::before,
-header nav.links:focus-within::before,
-header .tools:focus-within::before {
-  opacity: 1;
-}
-header .brand:hover,
-header nav.links:hover,
-header .tools:hover {
-  border-color: rgba(176, 120, 255, 0.35);
-  box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.25),
-    0 0 26px rgba(150, 90, 255, 0.3),
-    inset 0 0 20px rgba(150, 90, 255, 0.08);
-}
-:root[data-theme="light"] header .brand:hover,
-:root[data-theme="light"] header nav.links:hover,
-:root[data-theme="light"] header .tools:hover {
-  box-shadow:
-    0 10px 30px rgba(60, 40, 140, 0.12),
-    0 0 22px rgba(130, 80, 255, 0.28);
-}
-/* ---------- Slot-machine roll on nav links ---------- */
 header nav.links a {
   display: inline-flex;
   align-items: center;
-}
-header nav.links a:hover,
-header nav.links a:focus-visible {
-  opacity: 1;
-}
-.roll {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  height: 1.4em;
-  line-height: 1.4em;
-}
-.roll > span {
-  display: block;
-  white-space: nowrap;
-  transition: transform 0.65s cubic-bezier(0.34, 1.25, 0.64, 1);
-  will-change: transform;
-}
-.roll > span:last-child {
-  position: absolute;
-  left: 0;
-  top: 100%;
-}
-@media (hover: hover) {
-  header nav.links a:hover .roll > span,
-  header nav.links a:focus-visible .roll > span {
-    transform: translateY(-100%);
-  }
 }
 header .brand,
 header nav.links a {

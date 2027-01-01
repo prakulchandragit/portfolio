@@ -110,8 +110,7 @@
       target = Math.min(te, loaded ? 1 : 0.92);
     shown += (target - shown) * (1 - Math.exp(-dt * 8.5));
     if (!finishing && loaded && tp >= 1 && shown > 0.985) { shown = 1; finish(); }
-    var label = shown < 0.35 ? "Calibrating optics" : shown < 0.7 ? "Compiling shaders" : shown < 1 ? "Syncing field" : "Ready";
-    if (statusEl.textContent !== label) statusEl.textContent = label;
+    if (statusEl.textContent !== "Loading") statusEl.textContent = "Loading";
     decode(shown, now);
     donutEl.textContent = drawDonut(A, B, finishing ? 1 : Math.max(0.06, shown));
     raf = requestAnimationFrame(frame);

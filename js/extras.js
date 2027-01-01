@@ -920,26 +920,6 @@
 
   addEventListener("resize", layoutDeck, { passive: true });
 
-  // ---------- Scroll-reveal entrance animations ----------
-  var revEls = document.querySelectorAll(
-    "main section .lbl, main section .big, .about-grid, .post, .deck-shell, .steam-rail, .contact-card",
-  );
-  if (!reduce && "IntersectionObserver" in window) {
-    revEls.forEach(function (el) { el.classList.add("reveal"); });
-    var revObs = new IntersectionObserver(
-      function (entries, obs) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) {
-            en.target.classList.add("in");
-            obs.unobserve(en.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" },
-    );
-    revEls.forEach(function (el) { revObs.observe(el); });
-  }
-
   // ---------- Subtle desktop optical cursor reticle ----------
   var finePtr = matchMedia("(hover: hover) and (pointer: fine)").matches;
   if (finePtr && !reduce) {
@@ -961,7 +941,7 @@
           cShown = true;
           curEl.style.opacity = "1";
         }
-        var interactive = e.target.closest && e.target.closest("a, button, .ph.has, #evac");
+        var interactive = e.target.closest && e.target.closest("a, button, .ph.has");
         curEl.classList.toggle("hover", !!interactive);
       },
       { passive: true },

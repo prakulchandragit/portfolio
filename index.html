@@ -61,10 +61,10 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <title>Prakul Chandra — Frontend &amp; WebGL Developer</title>
     <link rel="stylesheet" href="css/base.css?v=17" />
-    <link rel="stylesheet" href="css/sections.css?v=19" />
-    <link rel="stylesheet" href="css/about.css?v=17" />
-    <link rel="stylesheet" href="css/theme.css?v=18" />
-    <link rel="stylesheet" href="css/extras.css?v=33" />
+    <link rel="stylesheet" href="css/sections.css?v=20" />
+    <link rel="stylesheet" href="css/about.css?v=18" />
+    <link rel="stylesheet" href="css/theme.css?v=19" />
+    <link rel="stylesheet" href="css/extras.css?v=34" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -79,13 +79,13 @@
       <div class="ld-half ld-bot"></div>
       <div class="ld-ui">
         <div class="ld-corner ld-tl"><span>Prakul Chandra</span><span>Creative Developer</span></div>
-        <div class="ld-corner ld-tr"><span id="ld-status">Calibrating optics</span><span>2026 &copy;</span></div>
+        <div class="ld-corner ld-tr"><span id="ld-status">Loading</span><span>2026 &copy;</span></div>
         <pre id="ld-donut"></pre>
         <div class="ld-corner ld-bl"><span id="ld-decode">PRAKUL CHANDRA</span></div>
       </div>
       <div class="ld-line"></div>
     </div>
-    <script src="js/loader.js?v=21"></script>
+    <script src="js/loader.js?v=22"></script>
     <div id="work">
       <div
         id="stage"
@@ -137,18 +137,8 @@
     <main>
       <section id="about">
         <div class="about-bg" aria-hidden="true"></div>
-        <div class="about-frame" aria-hidden="true"></div>
         <div class="about-head">
-          <div>
-            <div class="lbl">01 / About</div>
-            <h2 class="big">About Me</h2>
-          </div>
-          <div class="about-ctl">
-            <span class="mono">Pattern</span>
-            <button id="mode" class="tgl" type="button" aria-label="Switch 3D pattern">
-              <i></i>
-            </button>
-          </div>
+          <h2 class="big">About Me</h2>
         </div>
         <div class="about-grid">
           <figure class="photo">
@@ -160,64 +150,50 @@
               onerror="this.style.display = 'none'"
             />
           </figure>
-          <div class="about-stage">
-            <canvas id="evac"></canvas>
-            <div id="tags" aria-hidden="true"></div>
-            <div id="tele" class="mono tele"></div>
-          </div>
-          <div class="left about-bio">
-            <div class="meta mono">
-              <span>Section 01 / 06</span>
-              <hr />
-              <span>About</span>
+          <div class="about-copy">
+            <div class="left about-bio">
+              <h3>Frontend Developer</h3>
+              <p>
+                I build interactive 3D interfaces for the web, and offline AI tools.
+              </p>
             </div>
-            <h3>Frontend Developer</h3>
-            <p>
-              I build interactive 3D interfaces for the web, and offline AI tools.
-            </p>
-          </div>
-          <div class="about-stack" aria-label="Tech stack">
-            <div class="meta mono">
-              <span>Tech Stack</span>
-              <hr />
-              <span>Tools</span>
-            </div>
-            <div class="stack-groups">
-              <div class="stack-group">
-                <span class="stack-label mono">Frontend</span>
-                <ul class="stack-list">
-                  <li>HTML</li>
-                  <li>CSS</li>
-                  <li>JavaScript</li>
-                  <li>React</li>
-                  <li>Vite</li>
-                </ul>
-              </div>
-              <div class="stack-group">
-                <span class="stack-label mono">3D &amp; Graphics</span>
-                <ul class="stack-list">
-                  <li>Three.js</li>
-                  <li>WebGL</li>
-                  <li>GLSL</li>
-                  <li>Canvas</li>
-                  <li>SVG Filters</li>
-                </ul>
-              </div>
-              <div class="stack-group">
-                <span class="stack-label mono">Local AI &amp; Tools</span>
-                <ul class="stack-list">
-                  <li>Ollama</li>
-                  <li>Gemma 4</li>
-                  <li>Git</li>
-                  <li>GitHub</li>
-                </ul>
+            <div class="about-stack" aria-label="Tech stack">
+              <div class="stack-groups">
+                <div class="stack-group">
+                  <span class="stack-label mono">Frontend</span>
+                  <ul class="stack-list">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                    <li>React</li>
+                    <li>Vite</li>
+                  </ul>
+                </div>
+                <div class="stack-group">
+                  <span class="stack-label mono">3D &amp; Graphics</span>
+                  <ul class="stack-list">
+                    <li>Three.js</li>
+                    <li>WebGL</li>
+                    <li>GLSL</li>
+                    <li>Canvas</li>
+                    <li>SVG Filters</li>
+                  </ul>
+                </div>
+                <div class="stack-group">
+                  <span class="stack-label mono">Local AI &amp; Tools</span>
+                  <ul class="stack-list">
+                    <li>Ollama</li>
+                    <li>Gemma 4</li>
+                    <li>Git</li>
+                    <li>GitHub</li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
       <section id="album">
-        <div class="lbl">02 / Album</div>
         <h2 class="big">Album</h2>
         <div class="car auto" data-n="9" data-label="Album image" data-h="250">
           <div class="track"></div>
@@ -228,7 +204,6 @@
         </div>
       </section>
       <section id="blog">
-        <div class="lbl">03 / Blog</div>
         <h2 class="big">Writing</h2>
         <article class="post">
           <div class="post-meta">
@@ -275,10 +250,7 @@
       </section>
       <section id="photography">
         <div class="sec-head">
-          <div>
-            <div class="lbl">04 / Photography</div>
-            <h2 class="big">Photography</h2>
-          </div>
+          <h2 class="big">Photography</h2>
           <div id="photo-filters" class="photo-filters" role="group" aria-label="Filter photos">
             <button type="button" class="on" data-filter="all" aria-pressed="true">All &middot; 31</button>
             <button type="button" data-filter="landscape" aria-pressed="false">Landscape &middot; 15</button>
@@ -296,10 +268,7 @@
       </section>
       <section id="log">
         <div class="sec-head">
-          <div>
-            <div class="lbl">05 / Log</div>
-            <h2 class="big">Off the clock</h2>
-          </div>
+          <h2 class="big">Off the clock</h2>
           <div id="log-filters" class="photo-filters" role="group" aria-label="Filter games, movies, and anime">
             <button type="button" class="on" data-log="all" aria-pressed="true">All &middot; 46</button>
             <button type="button" data-log="games" aria-pressed="false">Games &middot; 14</button>
@@ -341,7 +310,6 @@
         </div>
       </section>
       <section id="contact">
-        <div class="lbl">06 / Contact</div>
         <h2 class="big">Get in touch</h2>
         <div class="contact-card contact-grid">
           <div class="contact-info">
@@ -551,9 +519,8 @@
     ></script>
     <script src="js/hero.js?v=21"></script>
     <script src="js/sections.js?v=16"></script>
-    <script src="js/about.js?v=16"></script>
-    <script src="js/theme.js?v=16"></script>
+    <script src="js/theme.js?v=17"></script>
     <script src="js/smooth.js?v=16"></script>
-    <script src="js/extras.js?v=33"></script>
+    <script src="js/extras.js?v=34"></script>
   </body>
 </html>

@@ -42,7 +42,6 @@
       localStorage.setItem("theme", next);
     } catch (e) {}
     if (window.__heroTheme) window.__heroTheme(next); // shader + ASCII colour
-    if (window.__aboutTheme) window.__aboutTheme(next); // About 3D wireframe colour
     label();
   }
 
@@ -590,32 +589,6 @@
 
   // Keep filter bounds matched to viewport on resize
   addEventListener("resize", syncFilterBounds, { passive: true });
-
-  // Nav glow: the lit edge follows the cursor inside each box
-  document
-    .querySelectorAll("header .brand, header nav.links, header .tools, .site-foot")
-    .forEach(function (el) {
-      el.addEventListener("pointermove", function (e) {
-        var r = el.getBoundingClientRect();
-        el.style.setProperty("--mx", e.clientX - r.left + "px");
-        el.style.setProperty("--my", e.clientY - r.top + "px");
-      });
-      el.addEventListener("pointerleave", function () {
-        el.style.removeProperty("--mx");
-        el.style.removeProperty("--my");
-      });
-    });
-
-  document.querySelectorAll("header nav.links a").forEach(function (a) {
-    var t = a.textContent.trim();
-    a.setAttribute("aria-label", t);
-    a.innerHTML =
-      '<span class="roll"><span>' +
-      t +
-      '</span><span aria-hidden="true">' +
-      t +
-      "</span></span>";
-  });
 
   label();
 })();

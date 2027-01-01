@@ -44,7 +44,7 @@ main section {
   border-top: 0;
   overflow: visible;
 }
-main section > :where(:not(.about-bg):not(.about-frame)) {
+main section > :where(:not(.about-bg)) {
   position: relative;
   z-index: 1;
 }
