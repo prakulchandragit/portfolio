@@ -4,7 +4,7 @@
     q = false;
   var sp = [0.1, -0.05, 0.14, -0.08];
 
-  // Photography gallery: 31 images (15 landscape, 16 portrait; 19 Series 02).
+  // Photography gallery: 46 images (29 landscape, 17 portrait; 19 Series 02, 15 Series 03).
   // Real orientation metadata only — no invented locations or camera EXIF, no pixel dimensions shown.
   var RAW_PHOTOS = [
     ["images/photography/2.webp", 2200, 1467, "s1"],
@@ -38,6 +38,21 @@
     ["images/photography/30.webp", 1600, 2400, "s2"],
     ["images/photography/31.webp", 1600, 2400, "s2"],
     ["images/photography/32.webp", 1600, 2400, "s2"],
+    ["images/photography/33.webp", 2400, 1600, "s3"],
+    ["images/photography/34.webp", 2400, 1600, "s3"],
+    ["images/photography/35.webp", 2400, 1600, "s3"],
+    ["images/photography/36.webp", 2400, 1600, "s3"],
+    ["images/photography/37.webp", 2400, 1600, "s3"],
+    ["images/photography/38.webp", 2400, 1600, "s3"],
+    ["images/photography/39.webp", 2400, 1600, "s3"],
+    ["images/photography/40.webp", 2400, 1600, "s3"],
+    ["images/photography/41.webp", 2400, 1600, "s3"],
+    ["images/photography/42.webp", 2400, 1600, "s3"],
+    ["images/photography/43.webp", 2400, 1600, "s3"],
+    ["images/photography/44.webp", 1600, 2400, "s3"],
+    ["images/photography/45.webp", 2400, 1600, "s3"],
+    ["images/photography/46.webp", 2400, 1600, "s3"],
+    ["images/photography/47.webp", 2400, 1600, "s3"],
   ];
 
   var landCount = 0;
@@ -68,11 +83,13 @@
   var filterBar = document.getElementById("photo-filters");
   if (filterBar) {
     var s2Count = PHOTO_META.filter(function (x) { return x.set === "s2"; }).length;
+    var s3Count = PHOTO_META.filter(function (x) { return x.set === "s3"; }).length;
     var counts = {
       all: "All \u00b7 " + PHOTO_META.length,
       landscape: "Landscape \u00b7 " + landCount,
       portrait: "Portrait \u00b7 " + portCount,
       s2: "Series 02 \u00b7 " + s2Count,
+      s3: "Series 03 \u00b7 " + s3Count,
     };
     filterBar.querySelectorAll("button[data-filter]").forEach(function (b) {
       if (counts[b.dataset.filter]) b.textContent = counts[b.dataset.filter];
@@ -176,7 +193,9 @@
           ? base.filter(function (x) { return x.orient === "portrait"; })
           : mode === "s2"
             ? base.filter(function (x) { return x.set === "s2"; })
-            : base;
+            : mode === "s3"
+              ? base.filter(function (x) { return x.set === "s3"; })
+              : base;
     PHOTOS.photography = filtered;
     cars.forEach(function (c) {
       if (c.sec.id === "photography") renderCarousel(c, filtered);
