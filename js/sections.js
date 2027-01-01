@@ -4,7 +4,7 @@
     q = false;
   var sp = [0.1, -0.05, 0.14, -0.08];
 
-  // Merged gallery: all 31 photography images + all 9 album images = 40 total (zero lost).
+  // Photography gallery: 31 images (15 landscape, 16 portrait; 19 Series 02).
   // Real orientation metadata only — no invented locations or camera EXIF, no pixel dimensions shown.
   var RAW_PHOTOS = [
     ["images/photography/2.webp", 2200, 1467, "s1"],
@@ -38,15 +38,6 @@
     ["images/photography/30.webp", 1600, 2400, "s2"],
     ["images/photography/31.webp", 1600, 2400, "s2"],
     ["images/photography/32.webp", 1600, 2400, "s2"],
-    ["images/album/1.webp", 1400, 2100, "album"],
-    ["images/album/2.webp", 1650, 2200, "album"],
-    ["images/album/3.webp", 1424, 2200, "album"],
-    ["images/album/4.webp", 1424, 2200, "album"],
-    ["images/album/5.webp", 1080, 1350, "album"],
-    ["images/album/6.webp", 1424, 2200, "album"],
-    ["images/album/7.webp", 1424, 2200, "album"],
-    ["images/album/8.webp", 1424, 2200, "album"],
-    ["images/album/9.webp", 1424, 2200, "album"],
   ];
 
   var landCount = 0;
