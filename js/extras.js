@@ -780,16 +780,125 @@
     });
   }
 
+  var steamPanel = document.getElementById("steam-panel");
+  var steamLoaded = false;
+
+  function renderSteam(data) {
+    if (!steamPanel) return;
+    if (!data || data.error) {
+      steamPanel.innerHTML =
+        '<div class="steam-note"><strong>Steam status unavailable.</strong> ' +
+        escHtml((data && data.error) || "Could not reach the Steam endpoint right now.") +
+        "</div>";
+      return;
+    }
+    if (!data.configured) {
+      steamPanel.innerHTML =
+        '<div class="steam-note"><strong>Live Steam sync ready to connect.</strong><br/>' +
+        "Add <code>STEAM_API_KEY</code> and <code>STEAM_ID</code> (your 17-digit SteamID64) in " +
+        "<strong>Netlify &rarr; Site configuration &rarr; Environment variables</strong>, then redeploy " +
+        "<code>prakul.tech</code>. Your API key stays server-side inside <code>netlify/functions/steam.js</code> " +
+        "and is never exposed to the browser.</div>";
+      return;
+    }
+
+    var p = data.profile || {};
+    var np = data.nowPlaying;
+    var recent = data.recentGames || [];
+    var tabBtn = logFilters && logFilters.querySelector('button[data-log="steam"]');
+    if (tabBtn) tabBtn.classList.toggle("is-live", !!np);
+
+    var stateCls = np ? " is-ingame" : p.stateCode > 0 ? " is-online" : "";
+    var html =
+      '<div class="steam-top">' +
+      '<div class="steam-profile">' +
+      (p.avatar ? '<img class="steam-avatar" src="' + escHtml(p.avatar) + '" alt="' + escHtml(p.name) + ' Steam avatar" />' : "") +
+      "<div><h3>" + escHtml(p.name || "Steam") + "</h3>" +
+      '<span class="steam-state' + stateCls + '"><i aria-hidden="true"></i>' + escHtml(p.state || "Offline") + "</span></div>" +
+      "</div>" +
+      (p.url
+        ? '<a class="btn-ghost" href="' + escHtml(p.url) + '" target="_blank" rel="noopener noreferrer">View Steam Profile &rarr;</a>'
+        : "") +
+      "</div>";
+
+    if (np) {
+      html +=
+        '<div class="steam-now">' +
+        '<img src="' + escHtml(np.header) + '" alt="' + escHtml(np.name) + '" />' +
+        '<div><div class="steam-now-label">&#9679; Now Playing</div>' +
+        "<h4>" + escHtml(np.name) + "</h4>" +
+        "<p>Live directly from Steam.</p></div></div>";
+    } else {
+      html +=
+        '<div class="steam-note" style="margin-bottom:20px"><strong>Not currently in-game.</strong> ' +
+        "Check out what&rsquo;s been played recently below.</div>";
+    }
+
+    if (recent.length) {
+      html +=
+        '<div class="steam-recent-head">Recently Played &middot; Last 2 weeks</div>' +
+        '<div class="steam-recent-grid">' +
+        recent
+          .map(function (g) {
+            return (
+              '<a class="steam-game" href="https://store.steampowered.com/app/' +
+              encodeURIComponent(g.appid) +
+              '/" target="_blank" rel="noopener noreferrer">' +
+              '<img src="' + escHtml(g.header) + '" alt="' + escHtml(g.name) + '" loading="lazy" />' +
+              '<div class="steam-game-body">' +
+              '<div class="steam-game-name">' + escHtml(g.name) + "</div>" +
+              '<div class="steam-game-hrs">' + escHtml(g.hours2Weeks) + " hrs (2w) &middot; " + escHtml(g.hoursTotal) + " hrs total</div>" +
+              "</div></a>"
+            );
+          })
+          .join("") +
+        "</div>";
+    }
+
+    steamPanel.innerHTML = html;
+  }
+
+  function loadSteam() {
+    if (!steamPanel) return;
+    if (!steamLoaded) {
+      steamPanel.innerHTML = '<div class="steam-note">Fetching live Steam profile&hellip;</div>';
+    }
+    fetch("/.netlify/functions/steam")
+      .then(function (r) {
+        if (!r.ok) throw new Error("not-deployed");
+        return r.json();
+      })
+      .then(function (data) {
+        steamLoaded = true;
+        renderSteam(data);
+      })
+      .catch(function () {
+        steamPanel.innerHTML =
+          '<div class="steam-note"><strong>Steam Live runs on Netlify (<code>prakul.tech</code>).</strong><br/>' +
+          "Local static previews can&rsquo;t execute <code>/.netlify/functions/steam</code>. Once deployed with " +
+          "<code>STEAM_API_KEY</code> and <code>STEAM_ID</code> set in Netlify environment variables, this tab shows " +
+          "your live <strong>Now Playing</strong> game, online status, avatar, and recent playtime automatically.</div>";
+      });
+  }
+
   if (logFilters) {
     logFilters.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("button[data-log]");
       if (!b) return;
+      var mode = b.dataset.log;
       logFilters.querySelectorAll("button").forEach(function (btn) {
         var on = btn === b;
         btn.classList.toggle("on", on);
         btn.setAttribute("aria-pressed", String(on));
       });
-      renderDeck(b.dataset.log);
+      var isSteam = mode === "steam";
+      if (deckShell) deckShell.hidden = isSteam;
+      if (steamPanel) steamPanel.hidden = !isSteam;
+      if (isSteam) {
+        loadSteam();
+      } else {
+        renderDeck(mode);
+      }
     });
   }
 

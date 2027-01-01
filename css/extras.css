@@ -613,6 +613,216 @@ header nav.links a {
   }
 }
 
+/* ---------- Steam Live Now-Playing Tab ---------- */
+.photo-filters button.tab-steam {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.photo-filters button.tab-steam::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--violet);
+  box-shadow: 0 0 8px var(--violet);
+}
+.photo-filters button.tab-steam.is-live::before {
+  background: var(--ascii);
+  box-shadow: 0 0 10px var(--ascii);
+}
+.steam-panel {
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(12, 9, 26, 0.72);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  padding: clamp(20px, 3vw, 32px);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.42);
+}
+:root[data-theme="light"] .steam-panel {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(40, 30, 100, 0.14);
+  box-shadow: 0 22px 60px rgba(50, 35, 130, 0.12);
+}
+.steam-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px dashed rgba(169, 159, 208, 0.28);
+}
+:root[data-theme="light"] .steam-top {
+  border-bottom-color: rgba(40, 30, 100, 0.18);
+}
+.steam-profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.steam-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.steam-profile h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--fg);
+  line-height: 1.2;
+}
+.steam-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.steam-state i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dim);
+}
+.steam-state.is-online i {
+  background: var(--violet);
+  box-shadow: 0 0 8px var(--violet);
+}
+.steam-state.is-ingame {
+  color: var(--ascii-text);
+}
+.steam-state.is-ingame i {
+  background: var(--ascii);
+  box-shadow: 0 0 10px var(--ascii);
+}
+.steam-now {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 28px);
+  align-items: center;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(253, 64, 12, 0.36);
+  background: rgba(253, 64, 12, 0.06);
+  margin-bottom: 24px;
+}
+:root[data-theme="light"] .steam-now {
+  background: rgba(229, 56, 10, 0.06);
+  border-color: rgba(196, 45, 5, 0.28);
+}
+.steam-now img {
+  width: 100%;
+  aspect-ratio: 460 / 215;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+.steam-now-label {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ascii-text);
+  margin-bottom: 6px;
+}
+.steam-now h4 {
+  font-size: clamp(20px, 2.6vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  margin-bottom: 6px;
+}
+.steam-now p {
+  font-size: 13px;
+  color: var(--dim);
+}
+.steam-recent-head {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 14px;
+}
+.steam-recent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+}
+.steam-game {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(169, 159, 208, 0.2);
+  background: rgba(5, 3, 13, 0.42);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.25s, border-color 0.2s;
+}
+:root[data-theme="light"] .steam-game {
+  background: rgba(238, 240, 248, 0.72);
+  border-color: rgba(40, 30, 100, 0.14);
+}
+.steam-game:hover {
+  transform: translateY(-3px);
+  border-color: var(--ascii);
+}
+.steam-game img {
+  width: 100%;
+  aspect-ratio: 460 / 215;
+  object-fit: cover;
+  display: block;
+}
+.steam-game-body {
+  padding: 10px 12px 12px;
+}
+.steam-game-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--fg);
+  line-height: 1.3;
+}
+.steam-game-hrs {
+  margin-top: 4px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.steam-note {
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px dashed rgba(169, 159, 208, 0.34);
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: var(--dim);
+}
+.steam-note strong {
+  color: var(--fg);
+}
+.steam-note code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(176, 120, 255, 0.16);
+  color: var(--fg);
+}
+@media (max-width: 720px) {
+  .steam-now {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- Contact section ---------- */
 #contact {
   padding-top: clamp(52px, 6vw, 78px);
