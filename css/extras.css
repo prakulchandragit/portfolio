@@ -393,10 +393,28 @@ header nav.links a {
   background: rgba(106, 66, 232, 0.1);
 }
 
-/* ---------- 05 / Log: Curved 3D Optical Coverflow Carousel ---------- */
+/* ---------- 05 / Log: Compact Coverflow + Live Steam Telemetry Rail ---------- */
 #log {
   padding-top: clamp(56px, 6vw, 84px);
   padding-bottom: clamp(56px, 6vw, 84px);
+}
+#log::before {
+  content: "";
+  position: absolute;
+  inset: -110px 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    54% 58% at 52% 52%,
+    var(--glow-log),
+    transparent 72%
+  );
+}
+.log-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 336px;
+  gap: 18px;
+  align-items: stretch;
 }
 .deck-shell {
   position: relative;
@@ -404,8 +422,11 @@ header nav.links a {
   border: 1px solid rgba(255, 255, 255, 0.11);
   background: rgba(12, 9, 26, 0.7);
   overflow: hidden;
-  padding: clamp(22px, 3.2vw, 38px) 0 clamp(22px, 3vw, 32px);
+  padding: clamp(18px, 2.4vw, 24px) 0 clamp(16px, 2vw, 22px);
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.42);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   outline: none;
 }
 .deck-shell:focus-visible {
@@ -419,8 +440,8 @@ header nav.links a {
 .deck-stage {
   position: relative;
   z-index: 1;
-  height: clamp(320px, 42vw, 410px);
-  perspective: 1400px;
+  height: clamp(248px, 22vw, 296px);
+  perspective: 1300px;
   perspective-origin: 50% 48%;
   transform-style: preserve-3d;
   cursor: grab;
@@ -435,14 +456,14 @@ header nav.links a {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: clamp(190px, 19vw, 248px);
+  width: clamp(148px, 13vw, 180px);
   aspect-ratio: 2 / 3;
   margin: 0;
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: #0d0a1c;
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.52);
   transform-origin: center center;
   will-change: transform, opacity, filter;
   cursor: pointer;
@@ -451,14 +472,14 @@ header nav.links a {
 :root[data-theme="light"] .deck-card {
   border-color: rgba(40, 30, 100, 0.18);
   background: #dfe2f2;
-  box-shadow: 0 20px 46px rgba(45, 32, 120, 0.2);
+  box-shadow: 0 18px 40px rgba(45, 32, 120, 0.2);
 }
 .deck-card.is-center {
   border-color: rgba(253, 64, 12, 0.72);
   box-shadow:
-    0 30px 76px rgba(0, 0, 0, 0.65),
-    0 0 38px rgba(176, 120, 255, 0.3),
-    0 0 18px rgba(253, 64, 12, 0.22);
+    0 26px 64px rgba(0, 0, 0, 0.62),
+    0 0 32px rgba(176, 120, 255, 0.28),
+    0 0 16px rgba(253, 64, 12, 0.22);
 }
 .deck-card img {
   position: relative;
@@ -483,7 +504,7 @@ header nav.links a {
 }
 .deck-card.is-wide img {
   object-fit: contain;
-  padding: 8px;
+  padding: 6px;
 }
 /* Subtle glossy sheen across center poster */
 .deck-card.is-center::after {
@@ -497,22 +518,22 @@ header nav.links a {
 .deck-hud {
   position: relative;
   z-index: 2;
-  padding: 18px clamp(18px, 3.5vw, 40px) 0;
+  padding: 12px clamp(16px, 2.6vw, 28px) 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 12px;
   text-align: center;
 }
 .deck-info {
-  min-height: 76px;
+  min-height: 62px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 .deck-info h3 {
-  font-size: clamp(20px, 2.6vw, 28px);
+  font-size: clamp(18px, 2vw, 23px);
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.2;
@@ -520,22 +541,24 @@ header nav.links a {
 }
 .deck-info p {
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 11px;
+  font-size: 10.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--dim);
 }
 .deck-controls {
-  width: min(460px, 100%);
+  width: min(400px, 100%);
   display: grid;
-  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  grid-template-columns: 38px minmax(0, 1fr) 38px;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 .deck-arrow {
   position: static;
   transform: none;
   flex-shrink: 0;
+  width: 38px;
+  height: 38px;
 }
 .deck-arrow:hover,
 .deck-arrow:focus-visible {
@@ -546,15 +569,15 @@ header nav.links a {
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 6px 14px;
+  gap: 4px 12px;
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 10.5px;
+  font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--dim);
 }
 .deck-scrub-meta a {
-  font-size: 10.5px;
+  font-size: 10px;
   color: var(--ascii-text);
   text-decoration: none;
   white-space: nowrap;
@@ -568,10 +591,10 @@ header nav.links a {
   align-items: center;
   gap: 5px;
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 9.5px;
+  font-size: 9px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  padding: 4px 10px;
+  padding: 3px 9px;
   border-radius: 999px;
   border: 1px solid rgba(169, 159, 208, 0.38);
   background: rgba(20, 16, 38, 0.65);
@@ -598,12 +621,251 @@ header nav.links a {
   border-color: rgba(176, 120, 255, 0.68);
   color: var(--violet);
 }
+
+/* ---------- Live Steam Telemetry Rail ---------- */
+.steam-rail {
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(12, 9, 26, 0.72);
+  padding: 18px 20px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+:root[data-theme="light"] .steam-rail {
+  background: rgba(255, 255, 255, 0.76);
+  border-color: rgba(40, 30, 100, 0.14);
+  box-shadow: 0 22px 60px rgba(50, 35, 130, 0.12);
+}
+.sr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(169, 159, 208, 0.26);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+:root[data-theme="light"] .sr-head {
+  border-bottom-color: rgba(40, 30, 100, 0.16);
+}
+.sr-signal {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--fg);
+  font-weight: 600;
+}
+.sr-signal i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dim);
+}
+.sr-signal.is-online i {
+  background: var(--violet);
+  box-shadow: 0 0 8px var(--violet);
+}
+.sr-signal.is-ingame {
+  color: var(--ascii-text);
+}
+.sr-signal.is-ingame i {
+  background: var(--ascii);
+  box-shadow: 0 0 10px var(--ascii);
+}
+.sr-meta {
+  color: var(--dim);
+  text-decoration: none;
+  white-space: nowrap;
+}
+a.sr-meta:hover,
+a.sr-meta:focus-visible {
+  color: var(--ascii-text);
+  text-decoration: underline;
+}
+.sr-profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: inherit;
+}
+.sr-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  flex-shrink: 0;
+}
+:root[data-theme="light"] .sr-avatar {
+  border-color: rgba(40, 30, 100, 0.18);
+}
+.sr-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--fg);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sr-sub {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-top: 2px;
+}
+.sr-now {
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(253, 64, 12, 0.42);
+  background: rgba(253, 64, 12, 0.06);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.25s, border-color 0.2s;
+}
+:root[data-theme="light"] .sr-now {
+  background: rgba(229, 56, 10, 0.05);
+  border-color: rgba(196, 45, 5, 0.3);
+}
+.sr-now:hover {
+  transform: translateY(-2px);
+  border-color: var(--ascii);
+}
+.sr-now img {
+  width: 100%;
+  aspect-ratio: 460 / 215;
+  object-fit: cover;
+  display: block;
+}
+.sr-now-body {
+  padding: 10px 12px;
+}
+.sr-now-kicker {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ascii-text);
+  margin-bottom: 3px;
+}
+.sr-now-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--fg);
+  line-height: 1.25;
+}
+.sr-idle {
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px dashed rgba(169, 159, 208, 0.3);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+  line-height: 1.5;
+}
+.sr-recent-wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.sr-recent-lbl {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 8px;
+}
+.sr-recent {
+  display: flex;
+  flex-direction: column;
+}
+.sr-row {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px dashed rgba(169, 159, 208, 0.22);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s, color 0.2s;
+}
+:root[data-theme="light"] .sr-row {
+  border-top-color: rgba(40, 30, 100, 0.14);
+}
+.sr-row:hover {
+  transform: translateX(3px);
+  color: var(--ascii-text);
+}
+.sr-row img {
+  width: 58px;
+  height: 27px;
+  object-fit: cover;
+  border-radius: 5px;
+  display: block;
+}
+.sr-row-name {
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sr-row-hrs {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.sr-note {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px dashed rgba(169, 159, 208, 0.32);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--dim);
+  margin: auto 0;
+}
+.sr-note strong {
+  color: var(--fg);
+}
+.sr-note code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(176, 120, 255, 0.16);
+  color: var(--fg);
+}
+@media (max-width: 960px) {
+  .log-layout {
+    grid-template-columns: 1fr;
+  }
+  .steam-rail {
+    padding: 16px 18px;
+  }
+}
 @media (max-width: 600px) {
   .deck-stage {
-    height: 300px;
+    height: 248px;
   }
   .deck-card {
-    width: 174px;
+    width: 152px;
   }
   .deck-scrub-meta {
     font-size: 9.5px;
@@ -613,220 +875,28 @@ header nav.links a {
   }
 }
 
-/* ---------- Steam Live Now-Playing Tab ---------- */
-.photo-filters button.tab-steam {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-.photo-filters button.tab-steam::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--violet);
-  box-shadow: 0 0 8px var(--violet);
-}
-.photo-filters button.tab-steam.is-live::before {
-  background: var(--ascii);
-  box-shadow: 0 0 10px var(--ascii);
-}
-.steam-panel {
-  border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  background: rgba(12, 9, 26, 0.72);
-  backdrop-filter: blur(14px) saturate(1.3);
-  -webkit-backdrop-filter: blur(14px) saturate(1.3);
-  padding: clamp(20px, 3vw, 32px);
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.42);
-}
-:root[data-theme="light"] .steam-panel {
-  background: rgba(255, 255, 255, 0.78);
-  border-color: rgba(40, 30, 100, 0.14);
-  box-shadow: 0 22px 60px rgba(50, 35, 130, 0.12);
-}
-.steam-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 18px;
-  margin-bottom: 20px;
-  border-bottom: 1px dashed rgba(169, 159, 208, 0.28);
-}
-:root[data-theme="light"] .steam-top {
-  border-bottom-color: rgba(40, 30, 100, 0.18);
-}
-.steam-profile {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.steam-avatar {
-  width: 52px;
-  height: 52px;
-  border-radius: 12px;
-  object-fit: cover;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-}
-.steam-profile h3 {
-  font-size: 20px;
-  font-weight: 600;
-  color: var(--fg);
-  line-height: 1.2;
-}
-.steam-state {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 4px;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--dim);
-}
-.steam-state i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--dim);
-}
-.steam-state.is-online i {
-  background: var(--violet);
-  box-shadow: 0 0 8px var(--violet);
-}
-.steam-state.is-ingame {
-  color: var(--ascii-text);
-}
-.steam-state.is-ingame i {
-  background: var(--ascii);
-  box-shadow: 0 0 10px var(--ascii);
-}
-.steam-now {
-  display: grid;
-  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
-  gap: clamp(16px, 3vw, 28px);
-  align-items: center;
-  padding: 16px;
-  border-radius: 16px;
-  border: 1px solid rgba(253, 64, 12, 0.36);
-  background: rgba(253, 64, 12, 0.06);
-  margin-bottom: 24px;
-}
-:root[data-theme="light"] .steam-now {
-  background: rgba(229, 56, 10, 0.06);
-  border-color: rgba(196, 45, 5, 0.28);
-}
-.steam-now img {
-  width: 100%;
-  aspect-ratio: 460 / 215;
-  object-fit: cover;
-  border-radius: 10px;
-  display: block;
-}
-.steam-now-label {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ascii-text);
-  margin-bottom: 6px;
-}
-.steam-now h4 {
-  font-size: clamp(20px, 2.6vw, 28px);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--fg);
-  margin-bottom: 6px;
-}
-.steam-now p {
-  font-size: 13px;
-  color: var(--dim);
-}
-.steam-recent-head {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--dim);
-  margin-bottom: 14px;
-}
-.steam-recent-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 14px;
-}
-.steam-game {
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid rgba(169, 159, 208, 0.2);
-  background: rgba(5, 3, 13, 0.42);
-  text-decoration: none;
-  color: inherit;
-  transition: transform 0.25s, border-color 0.2s;
-}
-:root[data-theme="light"] .steam-game {
-  background: rgba(238, 240, 248, 0.72);
-  border-color: rgba(40, 30, 100, 0.14);
-}
-.steam-game:hover {
-  transform: translateY(-3px);
-  border-color: var(--ascii);
-}
-.steam-game img {
-  width: 100%;
-  aspect-ratio: 460 / 215;
-  object-fit: cover;
-  display: block;
-}
-.steam-game-body {
-  padding: 10px 12px 12px;
-}
-.steam-game-name {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--fg);
-  line-height: 1.3;
-}
-.steam-game-hrs {
-  margin-top: 4px;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--dim);
-}
-.steam-note {
-  padding: 18px 20px;
-  border-radius: 14px;
-  border: 1px dashed rgba(169, 159, 208, 0.34);
-  font-size: 13.5px;
-  line-height: 1.68;
-  color: var(--dim);
-}
-.steam-note strong {
-  color: var(--fg);
-}
-.steam-note code {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 0.9em;
-  padding: 2px 6px;
-  border-radius: 6px;
-  background: rgba(176, 120, 255, 0.16);
-  color: var(--fg);
-}
-@media (max-width: 720px) {
-  .steam-now {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* ---------- Contact section ---------- */
 #contact {
   padding-top: clamp(52px, 6vw, 78px);
   padding-bottom: clamp(24px, 3vw, 36px);
+}
+#contact::before {
+  content: "";
+  position: absolute;
+  inset: -160px 0 0 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(
+      76% 68% at 50% 100%,
+      var(--glow-contact-a),
+      transparent 72%
+    ),
+    radial-gradient(
+      46% 52% at 72% 100%,
+      var(--glow-contact-b),
+      transparent 70%
+    );
 }
 .contact-card {
   display: grid;

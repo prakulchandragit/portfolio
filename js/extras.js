@@ -602,9 +602,10 @@
   function layoutDeck() {
     var n = dkCards.length;
     if (!n) return;
-    var narrow = innerWidth < 640;
-    var spacing = narrow ? 128 : 192;
-    var maxShown = narrow ? 3 : 4;
+    var sw = (deckStage && deckStage.clientWidth) || innerWidth;
+    var narrow = sw < 560;
+    var spacing = narrow ? Math.max(106, sw * 0.3) : Math.min(162, sw * 0.21);
+    var maxShown = narrow ? 2 : 3;
     var center = Math.round(dkCur);
     if (center !== dkActiveIdx) {
       dkActiveIdx = center;
@@ -625,10 +626,10 @@
       card.style.pointerEvents = "auto";
       var sign = d < 0 ? -1 : 1;
       // Smooth non-linear curved rail: center pops forward, neighbors fan backward in 3D
-      var x = d * spacing - sign * Math.pow(Math.min(ad, 3), 1.35) * (narrow ? 14 : 18);
-      var z = ad < 0.01 ? 92 : 92 - Math.min(ad, 3.6) * (narrow ? 72 : 92);
+      var x = d * spacing - sign * Math.pow(Math.min(ad, 3), 1.32) * (narrow ? 12 : 16);
+      var z = ad < 0.01 ? 76 : 76 - Math.min(ad, 3.2) * (narrow ? 68 : 84);
       var ry = -Math.max(-44, Math.min(44, d * (narrow ? 24 : 26)));
-      var sc = ad < 1 ? 1.05 - ad * 0.19 : Math.max(0.56, 0.86 - (ad - 1) * 0.12);
+      var sc = ad < 1 ? 1.04 - ad * 0.2 : Math.max(0.56, 0.84 - (ad - 1) * 0.12);
       var op = ad < 0.5 ? 1 : Math.max(0.18, 1 - Math.pow((ad - 0.3) / (maxShown + 0.4), 1.15));
       var br = ad < 0.25 ? 1 : Math.max(0.42, 0.86 - ad * 0.14);
 
@@ -780,125 +781,142 @@
     });
   }
 
-  var steamPanel = document.getElementById("steam-panel");
+  var steamWidget = document.getElementById("steam-widget");
   var steamLoaded = false;
 
   function renderSteam(data) {
-    if (!steamPanel) return;
+    if (!steamWidget) return;
     if (!data || data.error) {
-      steamPanel.innerHTML =
-        '<div class="steam-note"><strong>Steam status unavailable.</strong> ' +
-        escHtml((data && data.error) || "Could not reach the Steam endpoint right now.") +
+      steamWidget.innerHTML =
+        '<div class="sr-head">' +
+        '<span class="sr-signal"><i aria-hidden="true"></i>Steam</span>' +
+        '<span class="sr-meta">Offline</span>' +
+        "</div>" +
+        '<div class="sr-note"><strong>Signal unavailable.</strong> ' +
+        escHtml((data && data.error) || "Could not reach Steam right now.") +
         "</div>";
       return;
     }
     if (!data.configured) {
-      steamPanel.innerHTML =
-        '<div class="steam-note"><strong>Live Steam sync ready to connect.</strong><br/>' +
-        "Add <code>STEAM_API_KEY</code> and <code>STEAM_ID</code> (your 17-digit SteamID64) in " +
-        "<strong>Netlify &rarr; Site configuration &rarr; Environment variables</strong>, then redeploy " +
-        "<code>prakul.tech</code>. Your API key stays server-side inside <code>netlify/functions/steam.js</code> " +
-        "and is never exposed to the browser.</div>";
+      steamWidget.innerHTML =
+        '<div class="sr-head">' +
+        '<span class="sr-signal"><i aria-hidden="true"></i>Steam</span>' +
+        '<span class="sr-meta">Unconfigured</span>' +
+        "</div>" +
+        '<div class="sr-note">Add <code>STEAM_API_KEY</code> and <code>STEAM_ID</code> in Netlify env vars to stream live activity.</div>';
       return;
     }
 
     var p = data.profile || {};
     var np = data.nowPlaying;
-    var recent = data.recentGames || [];
-    var tabBtn = logFilters && logFilters.querySelector('button[data-log="steam"]');
-    if (tabBtn) tabBtn.classList.toggle("is-live", !!np);
-
+    var recent = (data.recentGames || []).slice(0, np ? 3 : 4);
     var stateCls = np ? " is-ingame" : p.stateCode > 0 ? " is-online" : "";
+    var signalTxt = np ? "In-Game" : p.state || "Offline";
+
     var html =
-      '<div class="steam-top">' +
-      '<div class="steam-profile">' +
-      (p.avatar ? '<img class="steam-avatar" src="' + escHtml(p.avatar) + '" alt="' + escHtml(p.name) + ' Steam avatar" />' : "") +
-      "<div><h3>" + escHtml(p.name || "Steam") + "</h3>" +
-      '<span class="steam-state' + stateCls + '"><i aria-hidden="true"></i>' + escHtml(p.state || "Offline") + "</span></div>" +
-      "</div>" +
+      '<div class="sr-head">' +
+      '<span class="sr-signal' + stateCls + '"><i aria-hidden="true"></i>Steam &middot; ' + escHtml(signalTxt) + "</span>" +
       (p.url
-        ? '<a class="btn-ghost" href="' + escHtml(p.url) + '" target="_blank" rel="noopener noreferrer">View Steam Profile &rarr;</a>'
-        : "") +
+        ? '<a class="sr-meta" href="' + escHtml(p.url) + '" target="_blank" rel="noopener noreferrer">Profile &#8599;</a>'
+        : '<span class="sr-meta">Live</span>') +
       "</div>";
+
+    html +=
+      '<a class="sr-profile" href="' + escHtml(p.url || "#") + '" target="_blank" rel="noopener noreferrer">' +
+      (p.avatar ? '<img class="sr-avatar" src="' + escHtml(p.avatar) + '" alt="' + escHtml(p.name) + ' Steam avatar" loading="lazy" />' : "") +
+      '<div style="min-width:0">' +
+      '<div class="sr-name">' + escHtml(p.name || "Steam") + "</div>" +
+      '<div class="sr-sub">' + (np ? "Playing live" : escHtml(p.state || "Offline")) + "</div>" +
+      "</div></a>";
 
     if (np) {
       html +=
-        '<div class="steam-now">' +
+        '<a class="sr-now" href="https://store.steampowered.com/app/' +
+        encodeURIComponent(np.appid) +
+        '/" target="_blank" rel="noopener noreferrer">' +
         '<img src="' + escHtml(np.header) + '" alt="' + escHtml(np.name) + '" />' +
-        '<div><div class="steam-now-label">&#9679; Now Playing</div>' +
-        "<h4>" + escHtml(np.name) + "</h4>" +
-        "<p>Live directly from Steam.</p></div></div>";
+        '<div class="sr-now-body">' +
+        '<div class="sr-now-kicker">&#9679; Now Playing</div>' +
+        '<div class="sr-now-title">' + escHtml(np.name) + "</div>" +
+        "</div></a>";
     } else {
       html +=
-        '<div class="steam-note" style="margin-bottom:20px"><strong>Not currently in-game.</strong> ' +
-        "Check out what&rsquo;s been played recently below.</div>";
+        '<div class="sr-idle">Not currently in-game &mdash; latest sessions below.</div>';
     }
 
     if (recent.length) {
       html +=
-        '<div class="steam-recent-head">Recently Played &middot; Last 2 weeks</div>' +
-        '<div class="steam-recent-grid">' +
+        '<div class="sr-recent-wrap">' +
+        '<div class="sr-recent-lbl">Recently Played &middot; 2W</div>' +
+        '<div class="sr-recent">' +
         recent
           .map(function (g) {
             return (
-              '<a class="steam-game" href="https://store.steampowered.com/app/' +
+              '<a class="sr-row" href="https://store.steampowered.com/app/' +
               encodeURIComponent(g.appid) +
               '/" target="_blank" rel="noopener noreferrer">' +
-              '<img src="' + escHtml(g.header) + '" alt="' + escHtml(g.name) + '" loading="lazy" />' +
-              '<div class="steam-game-body">' +
-              '<div class="steam-game-name">' + escHtml(g.name) + "</div>" +
-              '<div class="steam-game-hrs">' + escHtml(g.hours2Weeks) + " hrs (2w) &middot; " + escHtml(g.hoursTotal) + " hrs total</div>" +
-              "</div></a>"
+              '<img src="' + escHtml(g.header) + '" alt="" loading="lazy" />' +
+              '<span class="sr-row-name">' + escHtml(g.name) + "</span>" +
+              '<span class="sr-row-hrs">' + escHtml(g.hours2Weeks) + "h</span>" +
+              "</a>"
             );
           })
           .join("") +
-        "</div>";
+        "</div></div>";
     }
 
-    steamPanel.innerHTML = html;
+    steamWidget.innerHTML = html;
   }
 
   function loadSteam() {
-    if (!steamPanel) return;
-    if (!steamLoaded) {
-      steamPanel.innerHTML = '<div class="steam-note">Fetching live Steam profile&hellip;</div>';
-    }
+    if (!steamWidget || steamLoaded) return;
+    steamLoaded = true;
     fetch("/.netlify/functions/steam")
       .then(function (r) {
         if (!r.ok) throw new Error("not-deployed");
         return r.json();
       })
-      .then(function (data) {
-        steamLoaded = true;
-        renderSteam(data);
-      })
+      .then(renderSteam)
       .catch(function () {
-        steamPanel.innerHTML =
-          '<div class="steam-note"><strong>Steam Live runs on Netlify (<code>prakul.tech</code>).</strong><br/>' +
-          "Local static previews can&rsquo;t execute <code>/.netlify/functions/steam</code>. Once deployed with " +
-          "<code>STEAM_API_KEY</code> and <code>STEAM_ID</code> set in Netlify environment variables, this tab shows " +
-          "your live <strong>Now Playing</strong> game, online status, avatar, and recent playtime automatically.</div>";
+        steamWidget.innerHTML =
+          '<div class="sr-head">' +
+          '<span class="sr-signal is-online"><i aria-hidden="true"></i>Steam</span>' +
+          '<span class="sr-meta">Local</span>' +
+          "</div>" +
+          '<div class="sr-note"><strong>Live on prakul.tech</strong><br/>' +
+          "Shows live game status, avatar &amp; recent playtime once served by Netlify Functions.</div>";
       });
+  }
+
+  if (steamWidget) {
+    if ("IntersectionObserver" in window) {
+      var steamObs = new IntersectionObserver(
+        function (entries, obs) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              loadSteam();
+              obs.unobserve(en.target);
+            }
+          });
+        },
+        { rootMargin: "200px 0px" },
+      );
+      steamObs.observe(steamWidget);
+    } else {
+      loadSteam();
+    }
   }
 
   if (logFilters) {
     logFilters.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("button[data-log]");
       if (!b) return;
-      var mode = b.dataset.log;
       logFilters.querySelectorAll("button").forEach(function (btn) {
         var on = btn === b;
         btn.classList.toggle("on", on);
         btn.setAttribute("aria-pressed", String(on));
       });
-      var isSteam = mode === "steam";
-      if (deckShell) deckShell.hidden = isSteam;
-      if (steamPanel) steamPanel.hidden = !isSteam;
-      if (isSteam) {
-        loadSteam();
-      } else {
-        renderDeck(mode);
-      }
+      renderDeck(b.dataset.log);
     });
   }
 
@@ -906,7 +924,7 @@
 
   // ---------- Scroll-reveal entrance animations ----------
   var revEls = document.querySelectorAll(
-    "main section .lbl, main section .big, .about-grid, .post, .deck-shell, .contact-card",
+    "main section .lbl, main section .big, .about-grid, .post, .deck-shell, .steam-rail, .contact-card",
   );
   if (!reduce && "IntersectionObserver" in window) {
     revEls.forEach(function (el) { el.classList.add("reveal"); });

@@ -60,11 +60,11 @@
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <title>Prakul Chandra — Frontend &amp; WebGL Developer</title>
-    <link rel="stylesheet" href="css/base.css?v=16" />
-    <link rel="stylesheet" href="css/sections.css?v=16" />
-    <link rel="stylesheet" href="css/about.css?v=16" />
-    <link rel="stylesheet" href="css/theme.css?v=16" />
-    <link rel="stylesheet" href="css/extras.css?v=31" />
+    <link rel="stylesheet" href="css/base.css?v=17" />
+    <link rel="stylesheet" href="css/sections.css?v=19" />
+    <link rel="stylesheet" href="css/about.css?v=17" />
+    <link rel="stylesheet" href="css/theme.css?v=18" />
+    <link rel="stylesheet" href="css/extras.css?v=33" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -309,31 +309,38 @@
             <button type="button" data-log="playing" aria-pressed="false">Playing Now</button>
             <button type="button" data-log="movies" aria-pressed="false">Movies &middot; 9</button>
             <button type="button" data-log="anime" aria-pressed="false">Anime &middot; 23</button>
-            <button type="button" data-log="steam" aria-pressed="false" class="tab-steam">Steam Live</button>
           </div>
         </div>
-        <div id="steam-panel" class="steam-panel" hidden aria-live="polite"></div>
-        <div id="log-deck" class="deck-shell" tabindex="0" role="region" aria-label="Games, movies, and anime coverflow carousel">
-          <div class="deck-stage" id="deck-stage"></div>
-          <div class="deck-hud">
-            <div class="deck-info">
-              <div id="deck-badge"></div>
-              <h3 id="deck-title"></h3>
-              <p id="deck-sub"></p>
-            </div>
-            <div class="deck-controls">
-              <button id="deck-prev" class="lb-nav deck-arrow" type="button" aria-label="Previous title">&larr;</button>
-              <div class="deck-scrub-meta">
-                <span id="deck-count">01 / 46</span>
-                <a
-                  href="https://myanimelist.net/animelist/crudeoil0101"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >Full MAL list (80) &#8599;</a>
+        <div class="log-layout">
+          <div id="log-deck" class="deck-shell" tabindex="0" role="region" aria-label="Games, movies, and anime coverflow carousel">
+            <div class="deck-stage" id="deck-stage"></div>
+            <div class="deck-hud">
+              <div class="deck-info">
+                <div id="deck-badge"></div>
+                <h3 id="deck-title"></h3>
+                <p id="deck-sub"></p>
               </div>
-              <button id="deck-next" class="lb-nav deck-arrow" type="button" aria-label="Next title">&rarr;</button>
+              <div class="deck-controls">
+                <button id="deck-prev" class="lb-nav deck-arrow" type="button" aria-label="Previous title">&larr;</button>
+                <div class="deck-scrub-meta">
+                  <span id="deck-count">01 / 46</span>
+                  <a
+                    href="https://myanimelist.net/animelist/crudeoil0101"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >Full MAL list (80) &#8599;</a>
+                </div>
+                <button id="deck-next" class="lb-nav deck-arrow" type="button" aria-label="Next title">&rarr;</button>
+              </div>
             </div>
           </div>
+          <aside id="steam-widget" class="steam-rail" aria-label="Live Steam status" aria-live="polite">
+            <div class="sr-head">
+              <span class="sr-signal"><i aria-hidden="true"></i>Steam</span>
+              <span class="sr-meta">Syncing&hellip;</span>
+            </div>
+            <div class="sr-note">Connecting to live Steam activity&hellip;</div>
+          </aside>
         </div>
       </section>
       <section id="contact">
@@ -551,6 +558,6 @@
     <script src="js/about.js?v=16"></script>
     <script src="js/theme.js?v=16"></script>
     <script src="js/smooth.js?v=16"></script>
-    <script src="js/extras.js?v=31"></script>
+    <script src="js/extras.js?v=32"></script>
   </body>
 </html>

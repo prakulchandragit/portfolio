@@ -1,7 +1,7 @@
 /* ---------- Inline About section (matches site dark & light palette) ---------- */
 #about {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   padding-top: clamp(56px, 6vw, 82px);
   padding-bottom: clamp(56px, 6vw, 82px);
   --accent: var(--ascii);
@@ -20,11 +20,12 @@
   text-transform: uppercase;
 }
 
-/* Subtle drifting ambient glow matching the hero purple / orange palette */
+/* Faint accent glow anchored behind the portrait (continuous with main bg) */
 .about-bg {
   position: absolute;
   inset: 0;
-  overflow: hidden;
+  overflow: visible;
+  clip-path: inset(0 0 -140px 0);
   pointer-events: none;
   z-index: 0;
 }
@@ -32,46 +33,21 @@
   content: "";
   position: absolute;
   inset: -12%;
-  background:
-    radial-gradient(
-      36% 38% at 78% 52%,
-      rgba(150, 90, 255, 0.28),
-      transparent 72%
-    ),
-    radial-gradient(
-      28% 30% at 18% 78%,
-      rgba(90, 140, 255, 0.18),
-      transparent 70%
-    ),
-    radial-gradient(
-      24% 26% at 88% 18%,
-      rgba(253, 64, 12, 0.16),
-      transparent 70%
-    ),
-    radial-gradient(
-      32% 32% at 38% 14%,
-      rgba(110, 50, 200, 0.16),
-      transparent 70%
-    );
+  background: radial-gradient(
+    36% 42% at 27% 38%,
+    var(--glow-about),
+    transparent 70%
+  );
   animation: about-drift 26s ease-in-out infinite alternate;
 }
-:root[data-theme="light"] .about-bg::before {
-  background:
-    radial-gradient(
-      38% 40% at 78% 52%,
-      rgba(130, 90, 255, 0.16),
+@media (max-width: 860px) {
+  .about-bg::before {
+    background: radial-gradient(
+      62% 30% at 50% 24%,
+      var(--glow-about),
       transparent 72%
-    ),
-    radial-gradient(
-      30% 32% at 18% 78%,
-      rgba(90, 140, 255, 0.14),
-      transparent 70%
-    ),
-    radial-gradient(
-      26% 28% at 88% 18%,
-      rgba(229, 56, 10, 0.1),
-      transparent 70%
     );
+  }
 }
 @keyframes about-drift {
   to {

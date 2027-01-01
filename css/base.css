@@ -7,6 +7,11 @@
   --btn-ink: #05030d; /* 5.77:1 on #fd400c */
   --violet: #b078ff;
   --blue: #5a8cff;
+  --glow-about: rgba(176, 120, 255, 0.16);
+  --glow-log: rgba(90, 140, 255, 0.13);
+  --glow-contact-a: rgba(176, 120, 255, 0.2);
+  --glow-contact-b: rgba(253, 64, 12, 0.11);
+  --blog-ascii-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='96' viewBox='0 0 168 96'%3E%3Cg fill='%23a99fd0' fill-opacity='0.065' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='11'%3E%3Ctext x='6' y='16'%3E. : - = + : . : - =%3C/text%3E%3Ctext x='6' y='36'%3E: . - * = + . : - +%3C/text%3E%3Ctext x='6' y='56'%3E- = + %23 * = : . - :%3C/text%3E%3Ctext x='6' y='76'%3E. : - = @ * - : . =%3C/text%3E%3Ctext x='6' y='94'%3E: . + - = : . * - .%3C/text%3E%3C/g%3E%3C/svg%3E");
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
